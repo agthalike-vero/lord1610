@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>尋寶練習1206</title>
+<style>
+
+/* Layout: one screen — the whole scene scales to fit the space left on any screen, six names sit under it like the in-game tray */
+:root{--wood:#2a1a10;--wood2:#3c2717;--plank:#57391f;--parch:#f1dfb9;--ink:#2d1c0e;--gold:#f2b53a;--bad:#e2543f;color-scheme:dark;
+--f:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0}
+body{background:var(--wood);color:var(--parch);font-family:var(--f);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:100%;overflow:hidden}
+#top{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;font-variant-numeric:tabular-nums;font-size:15px}
+#top b{color:var(--gold);font-size:17px}
+#top .sp{flex:1}
+#lang{flex:none;font:inherit;font-size:14px;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:5px 26px 5px 10px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+#lang:focus-visible{outline:2px solid var(--parch);outline-offset:2px}
+#lang option{background:var(--parch);color:var(--ink)}
+#scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,100cqh * var(--arn,0.6157));aspect-ratio:var(--ar,1100 / 1787);border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--plank)}
+#top,#tray,#acts,#scnrow{flex:none}
+#credit{font-size:12px;opacity:.85;margin-left:auto;align-self:center}
+.cheer{color:var(--gold);font-weight:700;font-size:13px;align-self:center;white-space:nowrap}
+#end .cheer{font-size:16px}
+#credit a{color:var(--gold)}
+#acts{display:flex;flex-wrap:wrap;row-gap:4px;align-items:center;gap:8px;width:100%;max-width:520px;justify-content:flex-start}
+button{white-space:nowrap;font:inherit;cursor:pointer;border:0;border-radius:8px;padding:6px 12px;background:var(--plank);color:var(--parch)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#stage{position:relative;flex:1 1 0;min-height:0;width:100%;container-type:size;touch-action:manipulation}
+#stage img,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#fx{pointer-events:none}
+#tray{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:520px}
+.slot{background:var(--parch);color:var(--ink);border-radius:8px;padding:2px 4px;height:40px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;font-weight:700;font-size:15px;transition:transform .25s,opacity .25s}
+.slot{cursor:pointer}
+.slot.got{transform:scale(.8);opacity:0}
+.slot.empty{background:var(--wood2)}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(30,18,10,.82);text-align:center;padding:16px}
+#end h2{margin:0;font-size:26px;color:var(--gold)}
+#end button{background:var(--gold);color:var(--ink);font-weight:700;padding:10px 22px}
+@media (max-width:600px){
+body{padding-left:0;padding-right:0;padding-block:4px;gap:4px;overflow-x:hidden;overflow-y:auto}
+#top,#tray,#acts{box-sizing:border-box;max-width:none;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+#tray{gap:4px}
+#top{gap:8px}
+.slot{height:34px}
+#acts button{padding:4px 12px}
+/* edge to edge: the empty ceiling is what gets cropped when the screen is short */
+#scene{border-radius:6px}
+body{overflow:hidden}
+}
+
+/* review mode: spotlight one item at a time, in reading order */
+#rv{z-index:2}
+#top>span{white-space:nowrap}
+#credit{white-space:nowrap}
+@media (max-width:600px){#top{font-size:13px;gap:6px}#top b{font-size:15px}}
+body.reviewing #hint,body.reviewing #re,body.reviewing #rvopen{display:none}
+#rvl{position:absolute;z-index:3;transform:translate(-50%,0);background:var(--parch);color:var(--ink);border:2px solid var(--gold);border-radius:10px;padding:4px 10px;box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;line-height:1.15;transition:left .35s,top .35s}
+#rvl b{font-size:11px;background:var(--gold);color:var(--ink);border-radius:999px;padding:0 7px;font-variant-numeric:tabular-nums}
+#rva{font-size:17px;font-weight:800;padding:2px 0}
+#rvb{font-size:12px;opacity:.8}
+#rvbar{flex:none;display:flex;flex-direction:column;gap:6px;width:100%;max-width:520px;box-sizing:border-box}
+#rvinfo{display:flex;align-items:baseline;justify-content:center;gap:10px;background:var(--parch);color:var(--ink);border-radius:8px;height:40px;padding:0 10px;box-sizing:border-box;overflow:hidden}
+#rvc{font-size:13px;font-variant-numeric:tabular-nums;opacity:.7;align-self:center}
+#rvz{font-size:18px;align-self:center}
+#rve{font-size:14px;align-self:center;opacity:.8}
+#rvbtns{display:grid;grid-template-columns:44px 1fr 44px auto 1.3fr;gap:6px}
+#rvbtns button{height:40px;padding:0 10px}
+#rvbtns .pri,#rvopen{background:var(--gold);color:var(--ink);font-weight:700}
+@media (max-width:600px){#rvbar{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));gap:4px}#rvinfo,#rvbtns button{height:34px}#rvbtns{gap:4px}}
+@media (prefers-reduced-motion:reduce){.slot{transition:none}#rvl{transition:none}}
+
+#scnrow{width:100%;max-width:520px;box-sizing:border-box}
+#scn{width:100%;font:inherit;font-size:14px;font-weight:700;background:var(--wood2);color:var(--parch);border:2px solid var(--plank);border-radius:8px;padding:5px 30px 5px 10px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+#scn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#scn option{background:var(--parch);color:var(--ink)}
+#ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);z-index:5}
+#ld[hidden]{display:none!important}
+#acts .cheer{margin-left:4px}
+@media (max-width:600px){#scnrow{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}#scn{font-size:13px;padding-block:3px}}
+
+#gate{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
+#gf{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--wood2);border:2px solid var(--plank);border-radius:14px;padding:24px 20px;width:min(320px,100%);box-sizing:border-box;text-align:center}
+#gf h1{margin:0;font-size:22px;color:var(--gold)}#gf p{margin:0}
+#pw{font:inherit;font-size:22px;letter-spacing:.3em;text-align:center;width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:2px solid var(--plank);background:var(--parch);color:var(--ink)}
+#pw:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#go{background:var(--gold);color:var(--ink);font-weight:700;padding:10px 28px;font-size:16px}
+#err{color:var(--bad);font-weight:700}
+#gsrc{color:var(--parch);font-size:14px}
+#glang{align-self:flex-end;font:inherit;font-size:14px;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:5px 26px 5px 10px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+#glang:focus-visible{outline:2px solid var(--parch);outline-offset:2px}
+#glang option{background:var(--parch);color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="gate"><form id="gf" autocomplete="off"><select id="glang" aria-label="語言 Language"><option value="zh">中文</option><option value="en">English</option><option value="fr">Français</option><option value="ko">한국어</option></select><a id="gsrc" href="https://kingshotmastery.com/guides/kingshot-finders-fortune-guide" target="_blank" rel="noopener">Kingshot Finder's Fortune Fusion</a><h1 data-g="title"></h1><p data-g="ask"></p><input id="pw" type="password" autocomplete="off" autofocus><button id="go" type="submit" data-g="go"></button><p id="err" role="alert" data-g="err" hidden></p><p class="cheer" data-g="cheer"></p></form></div><div id="app" hidden></div>
+<template id="apptpl"><div id="top"><span><span data-t="found"></span> <b id="c">0</b>/<span id="t"></span></span><span><span data-t="time"></span> <b id="tm">0:00</b></span><span><span data-t="miss"></span> <b id="m">0</b></span><span class="sp"></span><select id="lang" aria-label="語言 Language"><option value="zh">中文</option><option value="en">English</option><option value="fr">Français</option><option value="ko">한국어</option></select></div>
+<div id="scnrow"><select id="scn"></select></div>
+<div id="stage"><div id="ld" hidden></div><div id="scene"><img id="bg" alt="" src=""><canvas id="cv" aria-label="Game scene"></canvas><canvas id="fx"></canvas><canvas id="rv" hidden></canvas><div id="rvl" hidden><span id="rva"></span></div></div><div id="end" hidden><h2 data-t="done"></h2><div id="sum"></div><div class="cheer" data-t="cheer"></div><button id="again" data-t="again"></button></div></div>
+<div id="tray"></div>
+<div id="rvbar" hidden><div id="rvinfo"><span id="rvc"></span><b id="rvz"></b></div><div id="rvbtns"><button type="button" id="rvprev" aria-label="上一個">◀</button><button type="button" id="rvplay"></button><button type="button" id="rvnext" aria-label="下一個">▶</button><button type="button" id="rvspd"></button><button type="button" id="rvgo" class="pri"></button></div></div>
+<div id="acts"><button id="rvopen" type="button"></button><button id="hint" data-t="hint"></button><button id="re" data-t="re"></button>
+<span class="cheer" data-t="cheer"></span><div id="credit"><span data-t="thanks"></span> <a href="https://kingshotmastery.com/tools/finders-fortune" target="_blank" rel="noopener">kingshotmastery.com</a></div></div>
+</template>
+<script>
+(function(){
+const SCENES=[{"id": "harbor", "file": "s/harbor.txt", "name": {"zh": "港口", "en": "Harbor", "fr": "Port", "ko": "항구"}, "date": {"zh": "12/6", "en": "Dec 6", "fr": "6 déc.", "ko": "12/6"}, "title": {"zh": "尋寶練習1206", "en": "1206 Harbor", "fr": "1206 Harbor", "ko": "1206 Harbor"}}, {"id": "monument", "file": "s/monument.txt", "name": {"zh": "雕像廣場", "en": "Monument", "fr": "Monument", "ko": "기념비 광장"}, "date": {"zh": "11/10", "en": "Nov 10", "fr": "10 nov.", "ko": "11/10"}, "title": {"zh": "尋寶練習1110", "en": "1110 Monument", "fr": "1110 Monument", "ko": "1110 Monument"}}];
+const WRAP=[{"s": "pai/MXfWIdF8RF7Hq1VaFQ==", "i": "MJcwfquH8BF7ZC/W", "n": 250000, "c": "jBwbQ9RkSkEpK1sOKa6CFsfrYwUk1NP3NuHBJvA+62bZ+6tH/6oH3iATmd+j6IwrwRyfmw=="}, {"s": "DztkFMN7Nfg+iH/FEDAfAw==", "i": "xgEGprk0l7hy/Qv1", "n": 250000, "c": "RCpe95JEYe9k6lFeffjlS0SYtAZj4A3ZK3OHIGQ33Hx6HkU5oRT/BsrNWVgiVqgOER5V+A=="}];
+const T0=SCENES[0].title;
+const G={zh:{title:T0.zh,ask:'請輸入密碼',go:'進入',busy:'解鎖中…',err:'密碼不對，再試一次',cheer:'女王 Ellie 萬歲',pw:'密碼'},en:{title:T0.en,ask:'Enter the password',go:'Enter',busy:'Unlocking…',err:'Wrong password, try again',cheer:'Long live Queen Ellie!',pw:'Password'},fr:{title:T0.fr,ask:'Entrez le mot de passe',go:'Entrer',busy:'Déverrouillage…',err:'Mot de passe incorrect, réessayez',cheer:'Vive la reine Ellie !',pw:'Mot de passe'},ko:{title:T0.ko,ask:'비밀번호를 입력하세요',go:'입장',busy:'여는 중…',err:'비밀번호가 틀렸어요. 다시 입력해 주세요',cheer:'엘리 여왕 만세!',pw:'비밀번호'}};
+const $=i=>document.getElementById(i);
+let gl='zh';try{const s=localStorage.getItem('lang');if(G[s])gl=s;else{const n=(navigator.language||'zh').slice(0,2).toLowerCase();gl=G[n]?n:'en'}}catch(e){}
+function gLang(){document.documentElement.lang={zh:'zh-Hant',en:'en',fr:'fr',ko:'ko'}[gl];document.title=G[gl].title;$('glang').value=gl;document.querySelectorAll('[data-g]').forEach(e=>e.textContent=G[gl][e.dataset.g]);$('gsrc').hidden=gl==='zh';$('pw').setAttribute('aria-label',G[gl].pw)}
+$('glang').onchange=e=>{gl=e.target.value;try{localStorage.setItem('lang',gl)}catch(_){}gLang()};gLang();
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unwrap(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  for(const w of WRAP){
+    try{
+      const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(w.s),iterations:w.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(w.i)},k,u(w.c)));
+      return {key:await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-GCM',false,['decrypt']),mode:new TextDecoder().decode(raw.slice(32))};
+    }catch(e){}
+  }
+  return null;
+}
+$('gf').addEventListener('submit',async ev=>{ev.preventDefault();const go=$('go'),err=$('err');go.disabled=true;go.textContent=G[gl].busy;err.hidden=true;
+  const r=await unwrap($('pw').value.trim());
+  if(!r){go.disabled=false;go.textContent=G[gl].go;err.hidden=false;$('pw').select();return}
+  try{localStorage.setItem('lang',gl)}catch(_){}
+  window.__SCENES=SCENES;window.__INLINE=null;window.__MODE=r.mode;window.__KEY=r.key;
+  $('gate').remove();const app=$('app');app.replaceWith($('apptpl').content.cloneNode(true));
+  const sc=document.createElement('script');sc.textContent="/* Finder's Fortune practice player — one page, many scenes.\n   Game logic is the 1110 version; scene data (images + item outlines) is loaded per scene. */\n(function(){\nconst $=i=>document.getElementById(i);\nconst SCENES=window.__SCENES, MODE=window.__MODE, KEY=window.__KEY;\nconst cv=$('cv'),fx=$('fx'),ctx=cv.getContext('2d'),fc=fx.getContext('2d'),tray=$('tray');\nlet ITEMS=[],ORDER=[],full=null,W,H,queue,slots,left,found,miss,t0,tick,marks=[],cur=null;\nconst SIZE=6;\nconst TX={zh:{cheer:'女王 Ellie 萬歲',thanks:'參考來源：',found:'找到',time:'時間',miss:'點錯',hint:'提示',re:'重來',done:'全部找到了',again:'再玩一次',scene:'場景',loading:'載入中…',loadErr:'場景載入失敗，請重新整理',sum:(n,t,m)=>`${n} 個道具，用時 ${t}，點錯 ${m} 次`},\nen:{cheer:'Long live Queen Ellie!',thanks:'Source:',found:'Found',time:'Time',miss:'Misses',hint:'Hint',re:'Restart',done:'All found!',again:'Play again',scene:'Scene',loading:'Loading…',loadErr:'Could not load the scene. Please reload.',sum:(n,t,m)=>`${n} items in ${t}, ${m} misses`},\nfr:{cheer:'Vive la reine Ellie !',thanks:'Source :',found:'Trouvés',time:'Temps',miss:'Erreurs',hint:'Indice',re:'Recommencer',done:'Tout est trouvé !',again:'Rejouer',scene:'Scène',loading:'Chargement…',loadErr:'Impossible de charger la scène. Rechargez la page.',sum:(n,t,m)=>`${n} objets en ${t}, ${m} erreurs`},\nko:{cheer:'엘리 여왕 만세!',thanks:'출처:',found:'찾음',time:'시간',miss:'실수',hint:'힌트',re:'다시 시작',done:'모두 찾았어요!',again:'다시 하기',scene:'장면',loading:'불러오는 중…',loadErr:'장면을 불러오지 못했어요. 새로고침해 주세요.',sum:(n,t,m)=>`아이템 ${n}개, ${t} 걸림, 실수 ${m}번`}};\nconst LANGS=['zh','en','fr','ko'],HL={zh:'zh-Hant',en:'en',fr:'fr',ko:'ko'};\nlet lang='zh',endS=null;try{const s=localStorage.getItem('lang');if(LANGS.includes(s))lang=s}catch(e){}\nfunction sceneLabel(s){return s.name[lang]+' · '+s.date[lang]}\nfunction fillScenes(){const sel=$('scn');sel.replaceChildren(...SCENES.map(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=sceneLabel(s);return o}));if(cur)sel.value=cur.id;sel.setAttribute('aria-label',TX[lang].scene)}\nfunction applyLang(){document.documentElement.lang=HL[lang];$('lang').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=TX[lang][e.dataset.t]);fillScenes();if(cur)document.title=cur.title[lang];if(slots)renderSlots();if(endS)$('sum').textContent=TX[lang].sum(...endS)}\n$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('lang',lang)}catch(_){}applyLang();rvText()};\nfunction shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction path(c,it){c.beginPath();for(const p of it.p){p.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath()}}\nfunction inside(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r}\nfunction dist(p,x,y){let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){let[a,b]=p[i],[c,d]=p[j];a*=W;c*=W;b*=H;d*=H;const X=x*W,Y=y*H,l=(c-a)**2+(d-b)**2||1;const t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Y-b)*(d-b))/l));m=Math.min(m,Math.hypot(X-a-t*(c-a),Y-b-t*(d-b)))}return m}\nfunction hit(x,y){let near=null,nd=W*.018;for(const it of left){for(const p of it.p){if(inside(p,x,y))return it;const d=dist(p,x,y);if(d<nd){nd=d;near=it}}}return near}\nfunction renderSlots(){tray.replaceChildren(...slots.map((it,i)=>{const d=document.createElement('div');d.className='slot'+(it?'':' empty');d.textContent=it?it[lang]:'';d.dataset.i=i;return d}))}\nfunction fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}\nfunction start(){clearInterval(tick);if(!full)return;W=cv.width=fx.width=full.naturalWidth;H=cv.height=fx.height=full.naturalHeight;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(full,0,0,W,H);queue=shuffle(ITEMS.slice());left=ITEMS.slice();slots=queue.splice(0,SIZE);found=miss=0;marks=[];endS=null;$('c').textContent=0;$('m').textContent=0;$('t').textContent=ITEMS.length;$('tm').textContent='0:00';$('end').hidden=true;renderSlots();t0=Date.now();tick=setInterval(()=>$('tm').textContent=fmt(Math.floor((Date.now()-t0)/1000)),500)}\nfunction erase(it){let a=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;(function step(){a+=reduce?1:.14;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=Math.min(1,a);path(ctx,it);ctx.fill();ctx.restore();if(a<1)requestAnimationFrame(step);else{ctx.save();ctx.globalCompositeOperation='destination-out';path(ctx,it);ctx.lineWidth=2;ctx.fill();ctx.restore()}})()}\nfunction drawFx(){fc.clearRect(0,0,W,H);const n=performance.now();marks=marks.filter(m=>n-m.t<m.d);for(const m of marks){const k=(n-m.t)/m.d;if(m.it){fc.save();path(fc,m.it);fc.lineJoin='round';fc.lineWidth=W*.008;fc.strokeStyle=`rgba(242,181,58,${.5+.5*Math.sin(k*18)})`;fc.stroke();fc.restore()}else{const r=W*.035;fc.save();fc.globalAlpha=1-k;fc.strokeStyle='#e2543f';fc.lineWidth=W*.009;fc.lineCap='round';fc.beginPath();fc.moveTo(m.x-r,m.y-r);fc.lineTo(m.x+r,m.y+r);fc.moveTo(m.x+r,m.y-r);fc.lineTo(m.x-r,m.y+r);fc.stroke();fc.restore()}}if(marks.length)requestAnimationFrame(drawFx);else fc.clearRect(0,0,W,H)}\nfunction mark(m){m.t=performance.now();const idle=!marks.length;marks.push(m);if(idle)requestAnimationFrame(drawFx)}\nfunction take(it){const i=slots.indexOf(it);found++;$('c').textContent=found;left=left.filter(x=>x!==it);erase(it);const el=tray.children[i];el.classList.add('got');setTimeout(()=>{slots[i]=queue.shift()||null;renderSlots();if(!left.length)finish()},260);slots[i]={...it,gone:true}}\nfunction finish(){clearInterval(tick);endS=[ITEMS.length,fmt(Math.floor((Date.now()-t0)/1000)),miss];$('sum').textContent=TX[lang].sum(...endS);$('end').hidden=false}\ncv.addEventListener('pointerdown',e=>{if(!W||rOn)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,it=hit(x,y);if(it&&slots.includes(it))take(it);else{miss++;$('m').textContent=miss;mark({x:x*W,y:y*H,d:450})}});\ntray.addEventListener('click',e=>{const d=e.target.closest('.slot');if(!d)return;const it=slots[+d.dataset.i];if(it&&!it.gone)mark({it,d:1400})});\n$('hint').onclick=()=>{const it=slots.find(s=>s&&!s.gone);if(it)mark({it,d:1400})};\n$('re').onclick=start;$('again').onclick=start;\n\n/* ---------- review mode (allies only) ---------- */\nconst RT={zh:{open:'預習',play:'⏸ 暫停',paused:'▶ 播放',go:'開始練習',spd:'速度',prev:'上一個',next:'下一個'},en:{open:'Review',play:'⏸ Pause',paused:'▶ Play',go:'Start practice',spd:'Speed',prev:'Previous',next:'Next'},fr:{open:'Révision',play:'⏸ Pause',paused:'▶ Lecture',go:'Commencer',spd:'Vitesse',prev:'Précédent',next:'Suivant'},ko:{open:'미리 보기',play:'⏸ 일시정지',paused:'▶ 재생',go:'연습 시작',spd:'속도',prev:'이전',next:'다음'}};\nconst SPD=[1,2,3,4,5].map(n=>4000/n);\nconst rv=$('rv'),rc=rv.getContext('2d'),rvl=$('rvl');\nfunction makeOrder(){const a=ITEMS.map(it=>{let x0=1,y0=1,x1=0,y1=0;for(const p of it.p)for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return{it,x0,y0,x1,y1,cx:(x0+x1)/2,cy:(y0+y1)/2}});\na.sort((p,q)=>p.cy-q.cy);const rows=[];for(const b of a){const r=rows[rows.length-1];if(r&&b.cy-r[0].cy<.075)r.push(b);else rows.push([b])}\nreturn rows.flatMap(r=>r.sort((p,q)=>p.cx-q.cx))}\nlet ri=0,rplay=true,rspd=1,rtimer=null,ranim=0,rOn=false;\nfunction rvText(){const T=RT[lang];if($('rvopen'))$('rvopen').textContent=T.open;$('rvplay').textContent=rplay?T.play:T.paused;$('rvspd').textContent=T.spd+' '+(rspd+1)+'x';$('rvgo').textContent=T.go;$('rvprev').setAttribute('aria-label',T.prev);$('rvnext').setAttribute('aria-label',T.next);if(rOn)rvLabel()}\nfunction rvLabel(){const o=ORDER[ri],a=o.it[lang];\n$('rvc').textContent=(ri+1)+' / '+ORDER.length;$('rvz').textContent=a;$('rva').textContent=a;\nconst below=o.y0<.14;rvl.style.left=Math.min(88,Math.max(12,o.cx*100))+'%';\nrvl.style.top=below?((o.y1*100+1.2)+'%'):'';rvl.style.bottom=below?'':((100-o.y0*100+1.2)+'%')}\nfunction rvDraw(t0){const o=ORDER[ri],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;cancelAnimationFrame(ranim);\n(function fr(){const k=reduce?1:Math.min(1,(performance.now()-t0)/450),e=1-Math.pow(1-k,3);\nrc.clearRect(0,0,W,H);rc.drawImage(full,0,0,W,H);rc.fillStyle=`rgba(18,10,4,${.66*e})`;rc.fillRect(0,0,W,H);\nrc.save();path(rc,o.it);rc.clip();rc.drawImage(full,0,0,W,H);rc.restore();\nconst pulse=reduce?1:.75+.25*Math.sin(performance.now()/180);\nrc.save();path(rc,o.it);rc.lineJoin='round';rc.lineWidth=W*.012;rc.strokeStyle=`rgba(242,181,58,${.35*e})`;rc.stroke();rc.lineWidth=W*.005;rc.strokeStyle=`rgba(255,214,110,${e*pulse})`;rc.stroke();rc.restore();\nif(rOn&&!reduce)ranim=requestAnimationFrame(fr)})()}\nfunction rvGo(i){ri=(i+ORDER.length)%ORDER.length;rvLabel();rvDraw(performance.now());rvSched()}\nfunction rvSched(){clearTimeout(rtimer);if(rplay&&rOn)rtimer=setTimeout(()=>{if(ri===ORDER.length-1){rplay=false;rvText()}else rvGo(ri+1)},SPD[rspd])}\nfunction rvOpen(){if(MODE!=='full'||!W)return;rOn=true;clearInterval(tick);rv.width=W;rv.height=H;rv.hidden=false;rvl.hidden=false;$('rvbar').hidden=false;tray.hidden=true;document.body.classList.add('reviewing');$('end').hidden=true;rplay=true;rvText();rvGo(0)}\nfunction rvClose(){rOn=false;clearTimeout(rtimer);cancelAnimationFrame(ranim);rv.hidden=true;rvl.hidden=true;$('rvbar').hidden=true;tray.hidden=false;document.body.classList.remove('reviewing');start()}\nfunction rvStop(){if(!rOn)return;rOn=false;clearTimeout(rtimer);cancelAnimationFrame(ranim);rv.hidden=true;rvl.hidden=true;$('rvbar').hidden=true;tray.hidden=false;document.body.classList.remove('reviewing')}\nif($('rvopen'))$('rvopen').onclick=rvOpen;$('rvgo').onclick=rvClose;\n$('rvprev').onclick=()=>rvGo(ri-1);$('rvnext').onclick=()=>rvGo(ri+1);\n$('rvplay').onclick=()=>{rplay=!rplay;if(rplay&&ri===ORDER.length-1)ri=-1;rvText();if(rplay)rvGo(ri+1);else clearTimeout(rtimer)};\n$('rvspd').onclick=()=>{rspd=(rspd+1)%5;rvText();rvSched()};\ndocument.addEventListener('keydown',e=>{if(!rOn)return;if(e.key==='ArrowRight')rvGo(ri+1);else if(e.key==='ArrowLeft')rvGo(ri-1);else if(e.key===' '){e.preventDefault();$('rvplay').click()}});\nif(MODE!=='full')$('rvopen').remove();\n\n/* ---------- scenes: each one is its own encrypted file, loaded when picked ---------- */\nconst b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));\nconst cache={};\nasync function fetchScene(s){\n  if(cache[s.id])return cache[s.id];\n  let txt=window.__INLINE&&window.__INLINE[s.id];\n  if(!txt){const r=await fetch(s.file,{cache:'no-cache'});if(!r.ok)throw new Error('http '+r.status);txt=await r.text()}\n  const buf=b64(txt.trim());\n  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12));\n  const d=JSON.parse(new TextDecoder().decode(pt));\n  const img=src=>new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=src});\n  d.fullImg=await img(d.full);d.bgSrc=d.bg;\n  return cache[s.id]=d;\n}\nasync function loadScene(id){\n  const s=SCENES.find(x=>x.id===id)||SCENES[0];\n  rvStop();clearInterval(tick);$('end').hidden=true;\n  $('ld').textContent=TX[lang].loading;$('ld').hidden=false;\n  try{\n    const d=await fetchScene(s);\n    cur=s;ITEMS=d.items;full=d.fullImg;ORDER=makeOrder();\n    $('bg').src=d.bgSrc;\n    $('scene').style.setProperty('--ar',full.naturalWidth+' / '+full.naturalHeight);$('scene').style.setProperty('--arn',String(full.naturalWidth/full.naturalHeight));\n    $('scn').value=s.id;document.title=s.title[lang];\n    try{localStorage.setItem('finderScene',s.id)}catch(_){}\n    $('ld').hidden=true;\n    start();\n    if(MODE==='full'){rplay=true;rvOpen()}\n  }catch(e){$('ld').textContent=TX[lang].loadErr;console.error(e)}\n}\n$('scn').onchange=()=>loadScene($('scn').value);\n$('scnrow').hidden=SCENES.length<2;\napplyLang();rvText();\nloadScene(SCENES[0].id);\nwindow.__g={get ITEMS(){return ITEMS},get slots(){return slots},get left(){return left},get W(){return W},get H(){return H},loadScene,get rOn(){return rOn}};\n})();\n";document.body.appendChild(sc);
+});
+})();
+</script>
+</body>
+</html>
