@@ -80,6 +80,7 @@ body.reviewing #hint,body.reviewing #re,body.reviewing #rvopen{display:none}
 #ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);z-index:5}
 #ld[hidden]{display:none!important}
 #acts .cheer{margin-left:4px}
+#scnl[hidden]{display:none}
 @media (max-width:600px){#scnrow{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}#scn{font-size:13px;padding-block:3px}}
 
 #gate{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
@@ -93,18 +94,484 @@ body.reviewing #hint,body.reviewing #re,body.reviewing #rvopen{display:none}
 #glang{align-self:flex-end;font:inherit;font-size:14px;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:5px 26px 5px 10px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 #glang:focus-visible{outline:2px solid var(--parch);outline-offset:2px}
 #glang option{background:var(--parch);color:var(--ink)}
+
+/* 選單全部收進右上角 ☰（12/6 17:32 若若） */
+#top .mb{flex:none;font-size:20px;line-height:1;padding:6px 12px;background:var(--gold);color:var(--ink);font-weight:800}
+#menu{position:fixed;inset:0;z-index:40;background:rgba(20,12,6,.6);display:flex;justify-content:center;align-items:flex-start}
+#menu .ms{width:min(440px,100%);margin-top:max(8px,env(safe-area-inset-top,0px));background:var(--wood2);border:2px solid var(--plank);border-radius:14px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;max-height:calc(100% - 16px);overflow-y:auto}
+#menu .mh{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--gold);font-size:17px}
+#menu .mh button{font-size:18px;padding:4px 12px}
+#menu .ml{font-size:13px;opacity:.9;margin-bottom:-6px}
+#menu #lang{align-self:stretch;font-size:16px;padding:8px 30px 8px 12px}
+#menu #scnrow{max-width:none;padding:0}
+#menu #scn{font-size:16px;padding:8px 30px 8px 12px}
+#menu #modrow{max-width:none;padding:0}
+#menu #modrow button{font-size:16px;padding:10px 4px}
+#menu .mact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#menu .mact button{font-size:16px;padding:10px 4px}
+#menu .mact button:empty,#menu .mact [hidden]{display:none}
+#menu .mfoot{display:flex;flex-direction:column;gap:4px;align-items:flex-start;font-size:13px}
+#menu .mfoot #credit{margin-left:0}
+#menu .mnote{font-size:13px;opacity:.85}
+body.reviewing #menu .mact{display:grid}
+
+/* 預習列：小螢幕（含英文）不超出畫面 */
+@media (max-width:600px){#rvbtns{grid-template-columns:40px minmax(0,1fr) 40px auto minmax(0,1.3fr)}#rvbtns button{padding:0 6px;font-size:14px;white-space:normal;line-height:1.1;min-width:0}}
+/* 模式切換：練習／計分挑戰／AI 隊友（只在最新場景出現） */
+#modrow{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:520px;box-sizing:border-box}
+#modrow button{font-weight:800;font-size:15px;padding:6px 4px;border:2px solid var(--plank);background:var(--wood2)}
+#modrow button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+@media (max-width:600px){#modrow{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));gap:4px}#modrow button{padding:4px}}
+
+/* ---------- 計分挑戰（單人／AI 隊友） ---------- */
+#kg{--wood:#2a1a10;--wood2:#3c2717;--plank:#57391f;--parch:#f1dfb9;--ink:#2d1c0e;--gold:#f2b53a;--bad:#ff7a63;--me:#6cc4ff;--ai:#ff8fc8;
+position:fixed;inset:0;z-index:20;background:var(--wood);color:var(--parch);font-family:var(--f);padding:6px 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:hidden}
+#kg .ov{z-index:30}
+#kg .kmb{flex:none;font-size:20px;line-height:1;padding:6px 12px;background:var(--gold);color:var(--ink);font-weight:800}
+#kg .row{width:100%;max-width:520px;box-sizing:border-box;padding:0 max(8px,env(safe-area-inset-left,0px))}
+#kg #ktop{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;flex:none}
+#kg #ktm{font-size:26px;font-weight:800;color:var(--gold);min-width:3.2em}
+#kg #ktm.low{color:var(--bad)}
+#kg #kmult{flex:1;display:flex;align-items:center;gap:8px}
+#kg #kmx{font-size:22px;font-weight:800;color:var(--gold);min-width:2.2em;text-align:right}
+#kg #kmbar{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+#kg #kmbar span{position:relative;height:20px;border-radius:4px;background:#1c120b;overflow:hidden;font-size:11px;font-weight:800;line-height:20px;text-align:center;color:#c9b48d}
+#kg #kmbar span i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(180deg,#ffd56a,#e9a12a)}
+#kg #kmbar span b{position:relative}
+#kg #kmbar span.on{color:var(--ink)}
+#kg #kerrs{font-size:15px;white-space:nowrap}
+#kg #kerrs b{color:var(--bad);font-size:18px}
+#kg #kwho{display:flex;align-items:center;gap:10px;font-size:15px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+#kg #ktop .sp{flex:1}
+#kg #fnd{font-size:16px;white-space:nowrap}
+#kg #fnd b{font-size:19px}
+#kg .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:1px}
+#kg .dme{background:var(--me)}
+#kg .dai{background:var(--ai)}
+#kg #kwho b{font-size:19px}
+#kg #kstage{position:relative;flex:1 1 0;min-height:0;width:100%;container-type:size;touch-action:manipulation}
+#kg #kscene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,100cqh * var(--arn,0.6157));aspect-ratio:var(--ar,1100 / 1787);border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px var(--plank)}
+#kg #kscene img,#kg #kscene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#kg #kfx{pointer-events:none}
+#kg #ktray{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:none}
+#kg .slot{position:relative;background:var(--parch);color:var(--ink);border-radius:8px;padding:2px 4px;height:40px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;font-weight:800;font-size:17px;transition:transform .25s,opacity .25s}
+#kg .slot.got{transform:scale(.8);opacity:0}
+#kg .slot.empty{background:var(--wood2)}
+#kg #acts{display:flex;gap:8px;flex:none;align-items:center}
+#kg #acts .note{font-size:12px;opacity:.8;margin-left:auto}
+#kg button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:6px 14px;background:var(--plank);color:var(--parch);white-space:nowrap}
+#kg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#kg .pri{background:var(--gold);color:var(--ink);font-weight:800}
+#kg .ov{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-start;justify-content:center;background:rgba(30,18,10,.94);overflow-y:auto;padding:14px 10px;box-sizing:border-box}
+#kg .card{width:min(440px,100%);margin:auto;background:var(--wood2);border:2px solid var(--plank);border-radius:14px;padding:16px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+#kg .card h2{margin:0;font-size:22px;color:var(--gold);text-align:center}
+#kg .card .sub{margin:0;text-align:center;font-size:15px;opacity:.9}
+#kg .lbl{font-weight:800;font-size:16px;margin-bottom:-4px}
+#kg #kspd{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#kg #kspd button{display:flex;flex-direction:column;align-items:center;padding:8px 6px;border:2px solid var(--plank);background:var(--wood);font-size:17px;font-weight:800;white-space:normal}
+#kg #kspd button small{font-size:12px;font-weight:400;opacity:.85;margin-top:2px}
+#kg #kspd button[aria-pressed=true]{border-color:var(--gold);background:var(--plank)}
+#kg .chk{display:flex;align-items:center;gap:10px;font-size:16px;cursor:pointer}
+#kg .chk input{width:22px;height:22px;accent-color:var(--gold)}
+#kg .rules{margin:0;padding:10px 12px 10px 28px;background:var(--wood);border-radius:10px;font-size:14px;line-height:1.55}
+#kg .rules b{color:var(--gold)}
+#kg .card .pri{font-size:20px;padding:12px}
+#kg #kcd{align-items:center;background:rgba(30,18,10,.55)}
+#kg #kcdn{font-size:110px;font-weight:900;color:var(--gold);text-shadow:0 4px 20px rgba(0,0,0,.6);margin:auto}
+#kg #kres .big{font-size:40px;font-weight:900;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+#kg #kres .why{text-align:center;font-size:15px;margin-top:-6px}
+#kg .sc{display:grid;grid-template-columns:1fr auto;gap:6px 10px;background:var(--wood);border-radius:10px;padding:12px;font-size:17px;font-variant-numeric:tabular-nums}
+#kg .sc>span:nth-child(even){text-align:right;font-weight:800}
+#kg .sc small{display:block;font-size:12px;opacity:.8;font-weight:400}
+#kg .sc .tot{border-top:1px solid var(--plank);padding-top:6px;color:var(--gold);font-size:19px}
+#kg .facts{font-size:15px;line-height:1.6;margin:0}
+#kg .facts b{color:var(--gold)}
+#kg .tip{background:var(--parch);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700;line-height:1.45}
+#kg #kmode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#kg #kmode button{padding:10px 6px;border:2px solid var(--plank);background:var(--wood);font-size:18px;font-weight:800}
+#kg #kmode button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--ink)}
+#kg .goal{background:var(--wood);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.5}
+#kg .goal b{color:var(--gold)}
+#kg .gbar{height:10px;border-radius:99px;background:var(--wood2);overflow:hidden;margin-top:6px;box-shadow:inset 0 0 0 1px var(--plank)}
+#kg .gbar i{display:block;height:100%;background:linear-gradient(90deg,#c98a1e,var(--gold))}
+#kg .chartbox{background:var(--wood);border-radius:10px;padding:8px 10px}
+#kg .chartbox .cap{font-size:13px;opacity:.9;margin-bottom:4px;display:flex;gap:10px;flex-wrap:wrap}
+#kg #krchart{width:100%;height:90px;display:block}
+#kg .hist{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#kg .hist th,#kg .hist td{padding:4px 3px;text-align:right;border-bottom:1px solid var(--plank)}
+#kg .hist th{font-weight:400;font-size:12px;opacity:.9}
+#kg .hist th:first-child,#kg .hist td:first-child{text-align:left}
+#kg .hist tr.now td{color:var(--gold);font-weight:800}
+#kg .up{color:#7fe08a}
+#kg .dn{color:var(--bad)}
+#kg .btns{display:flex;gap:8px}
+#kg .btns button{flex:1 1 0;padding:10px 6px;font-size:16px;white-space:normal;line-height:1.2;min-width:0}
+#kg .hist{table-layout:fixed}
+#kg .hist td,#kg .hist th{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){#kg .slot{transition:none}}
+#kg.hideq #kscene,#kg.hideq #ktray{visibility:hidden}
 </style>
 </head>
 <body>
 <div id="gate"><form id="gf" autocomplete="off"><select id="glang" aria-label="語言 Language"><option value="zh">中文</option><option value="en">English</option><option value="fr">Français</option><option value="ko">한국어</option></select><a id="gsrc" href="https://kingshotmastery.com/guides/kingshot-finders-fortune-guide" target="_blank" rel="noopener">Kingshot Finder's Fortune Fusion</a><h1 data-g="title"></h1><p data-g="ask"></p><input id="pw" type="password" autocomplete="off" autofocus><button id="go" type="submit" data-g="go"></button><p id="err" role="alert" data-g="err" hidden></p><p class="cheer" data-g="cheer"></p></form></div><div id="app" hidden></div>
-<template id="apptpl"><div id="top"><span><span data-t="found"></span> <b id="c">0</b>/<span id="t"></span></span><span><span data-t="time"></span> <b id="tm">0:00</b></span><span><span data-t="miss"></span> <b id="m">0</b></span><span class="sp"></span><select id="lang" aria-label="語言 Language"><option value="zh">中文</option><option value="en">English</option><option value="fr">Français</option><option value="ko">한국어</option></select></div>
-<div id="scnrow"><select id="scn"></select></div>
+<template id="apptpl"><div id="top"><span><span data-t="found"></span> <b id="c">0</b>/<span id="t"></span></span><span><span data-t="time"></span> <b id="tm">0:00</b></span><span><span data-t="miss"></span> <b id="m">0</b></span><span class="sp"></span><button type="button" class="mb" id="menubtn" aria-label="選單 Menu">☰</button></div>
+
+<div id="menu" hidden><div class="ms"><div class="mh"><span>☰</span><button type="button" id="mclose" aria-label="關閉 Close">✕</button></div><div class="ml">語言 Language</div><select id="lang" aria-label="語言 Language"><option value="zh">中文</option><option value="en">English</option><option value="fr">Français</option><option value="ko">한국어</option></select><div class="ml" id="scnl">場景</div><div id="scnrow"><select id="scn"></select></div><div class="ml" id="modl">模式</div><div id="modrow" hidden><button type="button" data-cm="prac" aria-pressed="true">練習</button><button type="button" data-cm="solo">計分挑戰</button><button type="button" data-cm="ai">AI 隊友</button></div><div class="mact" id="mact"><button id="rvopen" type="button"></button><button id="hint" data-t="hint"></button><button id="re" data-t="re"></button><button type="button" id="kquit" hidden>結束這局</button></div><div class="mnote" id="mnote">點清單上的名字，也會提示位置</div><div class="mfoot"><span class="cheer" data-t="cheer"></span><div id="credit"><span data-t="thanks"></span> <a href="https://kingshotmastery.com/tools/finders-fortune" target="_blank" rel="noopener">kingshotmastery.com</a></div></div></div></div>
 <div id="stage"><div id="ld" hidden></div><div id="scene"><img id="bg" alt="" src=""><canvas id="cv" aria-label="Game scene"></canvas><canvas id="fx"></canvas><canvas id="rv" hidden></canvas><div id="rvl" hidden><span id="rva"></span></div></div><div id="end" hidden><h2 data-t="done"></h2><div id="sum"></div><div class="cheer" data-t="cheer"></div><button id="again" data-t="again"></button></div></div>
 <div id="tray"></div>
 <div id="rvbar" hidden><div id="rvinfo"><span id="rvc"></span><b id="rvz"></b></div><div id="rvbtns"><button type="button" id="rvprev" aria-label="上一個">◀</button><button type="button" id="rvplay"></button><button type="button" id="rvnext" aria-label="下一個">▶</button><button type="button" id="rvspd"></button><button type="button" id="rvgo" class="pri"></button></div></div>
-<div id="acts"><button id="rvopen" type="button"></button><button id="hint" data-t="hint"></button><button id="re" data-t="re"></button>
-<span class="cheer" data-t="cheer"></span><div id="credit"><span data-t="thanks"></span> <a href="https://kingshotmastery.com/tools/finders-fortune" target="_blank" rel="noopener">kingshotmastery.com</a></div></div>
+
 </template>
+<div id="kg" class="hideq" hidden>
+<div id="ktop" class="row"><b id="ktm">1:15</b><span class="sp"></span><span id="fnd"><span data-i="found">找到</span> <b id="knall">0</b>/26</span><span id="kerrs"><span data-i="err">錯誤</span> <b id="ker">0</b></span></div>
+<div id="kwho" class="row"><div id="kmult"><b id="kmx">1X</b><div id="kmbar"></div></div><span><i class="dot dme"></i><span data-i="you">你</span> <b id="knme">0</b></span><span id="kwhoai"><i class="dot dai"></i><span data-i="ai">AI</span> <b id="knai">0</b></span></div>
+<div id="kstage"><div id="kscene"><img id="kbg" alt=""><canvas id="kcv" aria-label="遊戲場景"></canvas><canvas id="kfx"></canvas></div></div>
+<div id="ktray" class="row"></div>
+<button id="kback" type="button" hidden>回練習</button>
+
+<div id="kpre" class="ov"><div class="card">
+<h2 data-i="title">尋寶練習｜計分挑戰</h2>
+<p class="sub" id="ksub"></p>
+<div id="kmode"><button type="button" data-m="ai" data-i="modeAI">AI 隊友</button><button type="button" data-m="solo" data-i="modeSolo">單人</button></div>
+<div id="kaiopts" style="display:flex;flex-direction:column;gap:12px"><div class="lbl" data-i="spdLbl">AI 隊友速度</div>
+<div id="kspd"></div>
+<label class="chk"><input type="checkbox" id="kaimiss"><span data-i="aimiss">AI 偶爾按錯（錯誤算全隊）</span></label></div>
+<ul class="rules">
+<li id="kr1"></li>
+<li data-ih="r2"></li>
+<li data-i="r3"></li>
+<li data-ih="r4"></li>
+<li data-ih="r5"></li>
+</ul>
+<button id="kready" class="pri" type="button" data-i="ready">準備</button>
+<button class="kbk" type="button" data-i="back">回練習</button>
+</div></div>
+
+<div id="kcd" class="ov" hidden><div id="kcdn">3</div></div>
+
+<div id="kres" class="ov" hidden><div class="card">
+<h2 id="krh">全部找到了！</h2>
+<div class="big" id="krtot">0</div>
+<div class="why" id="krbest"></div>
+<div class="sc">
+<span><span data-i="items">物品總分</span><small id="kritx"></small></span><span id="krit">0</span>
+<span><span id="kaccl"></span><small id="kracx"></small></span><span id="krac">0</span>
+<span><span id="kspdl"></span><small id="krspx"></small></span><span id="krsp">0</span>
+<span class="tot" id="ktotl">協同積分</span><span class="tot" id="krtot2">0</span>
+</div>
+<div class="goal" id="krgoal"></div>
+<p class="facts" id="krfacts"></p>
+<div class="chartbox"><div class="cap"><span data-i="chart"></span><span><i class="dot dme"></i><span data-i="youFound"></span></span><span id="kcapai"><i class="dot dai"></i><span data-i="aiFound"></span></span></div><canvas id="krchart"></canvas></div>
+<div class="tip" id="krtip"></div>
+<div class="chartbox"><div class="cap" id="krhcap"></div><table class="hist" id="krhist"></table></div>
+<div class="btns"><button id="kagain" class="pri" type="button" data-i="again">再一局</button><button id="ktoset" type="button" data-i="toset">換設定</button><button class="kbk" type="button" data-i="back">回練習</button></div>
+</div></div>
+
+</div>
+<script>
+/* 計分挑戰模組 */
+
+(function(){
+const I18N={
+zh:{found:'找到',err:'錯誤',you:'你',ai:'AI',title:'尋寶練習｜計分挑戰',sub:s=>`${s} · 隨機 26 個 · 75 秒 · 目標 30,000`,
+ modeAI:'AI 隊友',modeSolo:'單人',spdLbl:'AI 隊友速度',
+ sp_slow:'慢',sp_normal:'普通',sp_fast:'快',sp_mate:'模擬真人',
+ sps_slow:'每 2.5～3.5 秒找一個',sps_normal:'每 1.8～2.5 秒',sps_fast:'每 1.3～1.6 秒',sps_mate:'快＋AI 找 55～70%',
+ aimiss:'AI 偶爾按錯（錯誤算全隊）',
+ r1ai:'清單一次 6 個，你和 AI 共用，誰找到都算；倍率和錯誤都算全隊',r1solo:'清單一次 6 個，找到一個補一個，跟遊戲一樣每局隨機 26 個',
+ r2:'<b>物品分</b>＝100 × 當下倍率（最高 7X）',r3:'連續快找倍率上升，停太久會往下掉',r4:'<b>精準分</b>＝2,000 − 錯誤次數 × 200',r5:'<b>迅捷分</b>＝剩餘秒數 × 200',
+ ready:'準備',back:'回練習',done:'全部找到了！',timeup:'時間到',
+ items:'物品總分',itx:(n,a)=>`${n} 個，平均每個 ${a}`,accT:'隊伍精準分',acc:'精準分',spdT:'隊伍迅捷分',spdS:'迅捷分',totT:'協同積分',totS:'總分',
+ accx:e=>`2,000 − ${e} × 200`,acc0:'一個都沒找到不計分',spdx:s=>`剩 ${s} 秒 × 200`,
+ goalHit:o=>`🏆 達到 <b>30,000</b>！超過 ${o} 分`,goal:g=>`目標 <b>30,000</b>，還差 <b>${g}</b>`,goalSec:s=>`（約等於再快 ${s} 秒）`,
+ fAI:(m,s,a)=>`你 <b>${m}</b> 個（${s}%）　AI <b>${a}</b> 個`,fSolo:m=>`你找到 <b>${m}</b> 個`,
+ f2:(p,e)=>`你的速度 <b>${p}</b> 秒／個 · 按錯 <b>${e}</b> 次`,f3:(k,d)=>`最高倍率 <b>${k}X</b> · 倍率掉了 <b>${d}</b> 格`,
+ chart:'倍率變化（75 秒）',youFound:'你找到',aiFound:'AI 找到',hcap:n=>`最近 5 局（${n}）`,hh:['局','總分','你找','按錯','秒／個'],hnow:'這局',hprev:n=>`前 ${n}`,
+ again:'再一局',toset:'換設定',first:'第一局',vsPrev:'比上一局',newRec:'新紀錄！',solo:'單人',
+ tTime:(n,slow)=>`時間到還差 ${n} 個，迅捷分是 0。`+(slow?'先把整張圖的位置記熟，多練幾局。':'先選慢一檔，把整張圖的位置記熟。'),
+ tErr:(e,p)=>`按錯 ${e} 次＝少 ${p} 分，等於少 ${e} 秒。看清楚再按，但手不要停。`,
+ tDrop:d=>`中間停頓讓倍率掉了 ${d} 格，後面每個少 100 分。找不到眼前的，就換清單上另一個。`,
+ tLow:p=>`AI 找了 ${p}%，你練到的不多。試試慢一檔，自己多找幾個。`,tHigh:'你找了大部分，節奏很好！試試快一檔。',tOk:'節奏很好！倍率有撐住，繼續保持不停手。',
+ mScene:'場景',mMode:'模式',mPrac:'練習',mSolo:'計分挑戰',mAI:'AI 隊友',mNote:'點清單上的名字，也會提示位置',mQuit:'結束這局'},
+en:{found:'Found',err:'Misses',you:'You',ai:'AI',title:'Score Challenge',sub:s=>`${s} · 26 random items · 75 s · Goal 30,000`,
+ modeAI:'AI teammate',modeSolo:'Solo',spdLbl:'AI teammate speed',
+ sp_slow:'Slow',sp_normal:'Normal',sp_fast:'Fast',sp_mate:'Human-like',
+ sps_slow:'One every 2.5–3.5 s',sps_normal:'Every 1.8–2.5 s',sps_fast:'Every 1.3–1.6 s',sps_mate:'Fast, AI finds 55–70%',
+ aimiss:'AI sometimes misses (counts for the team)',
+ r1ai:'6 names at a time, shared with the AI; anyone’s find counts. Multiplier and misses are shared.',r1solo:'6 names at a time, refilled as you find them; 26 random items per round, like the game.',
+ r2:'<b>Item points</b> = 100 × current multiplier (max 7X)',r3:'Quick finds raise the multiplier; pausing drops it',r4:'<b>Accuracy</b> = 2,000 − misses × 200',r5:'<b>Speed</b> = seconds left × 200',
+ ready:'Ready',back:'Back to practice',done:'All found!',timeup:'Time’s up',
+ items:'Item points',itx:(n,a)=>`${n} items, avg ${a} each`,accT:'Team accuracy',acc:'Accuracy',spdT:'Team speed',spdS:'Speed',totT:'Co-op score',totS:'Total',
+ accx:e=>`2,000 − ${e} × 200`,acc0:'No items found, no points',spdx:s=>`${s} s left × 200`,
+ goalHit:o=>`🏆 Reached <b>30,000</b>! ${o} over`,goal:g=>`Goal <b>30,000</b>: <b>${g}</b> to go`,goalSec:s=>` (about ${s} s faster)`,
+ fAI:(m,s,a)=>`You <b>${m}</b> (${s}%)　AI <b>${a}</b>`,fSolo:m=>`You found <b>${m}</b>`,
+ f2:(p,e)=>`Your pace <b>${p}</b> s/item · Misses <b>${e}</b>`,f3:(k,d)=>`Top multiplier <b>${k}X</b> · Dropped <b>${d}</b> levels`,
+ chart:'Multiplier (75 s)',youFound:'You',aiFound:'AI',hcap:n=>`Last 5 rounds (${n})`,hh:['Round','Total','You','Misses','s/item'],hnow:'This',hprev:n=>`−${n}`,
+ again:'Play again',toset:'Settings',first:'First round',vsPrev:'vs last',newRec:'New record!',solo:'Solo',
+ tTime:(n,slow)=>`Time ran out with ${n} left, so speed points are 0. `+(slow?'Learn where everything is and play a few more rounds.':'Try one speed slower and learn the map first.'),
+ tErr:(e,p)=>`${e} misses = −${p} points, the same as ${e} seconds. Look before you tap, but keep moving.`,
+ tDrop:d=>`Pauses dropped your multiplier ${d} levels, −100 for each item after. If you can’t spot one, switch to another name.`,
+ tLow:p=>`The AI found ${p}%. Try a slower speed and find more yourself.`,tHigh:'You found most of them. Great pace! Try a faster speed.',tOk:'Great pace! You kept the multiplier up. Keep going without stopping.',
+ mScene:'Scene',mMode:'Mode',mPrac:'Practice',mSolo:'Score challenge',mAI:'AI teammate',mNote:'Tap a name in the list to see where it is',mQuit:'End round'},
+fr:{found:'Trouvés',err:'Erreurs',you:'Vous',ai:'IA',title:'Défi score',sub:s=>`${s} · 26 objets au hasard · 75 s · Objectif 30 000`,
+ modeAI:'Coéquipier IA',modeSolo:'Solo',spdLbl:'Vitesse du coéquipier IA',
+ sp_slow:'Lent',sp_normal:'Normal',sp_fast:'Rapide',sp_mate:'Comme un humain',
+ sps_slow:'Un toutes les 2,5–3,5 s',sps_normal:'Toutes les 1,8–2,5 s',sps_fast:'Toutes les 1,3–1,6 s',sps_mate:'Rapide, l’IA en trouve 55–70 %',
+ aimiss:'L’IA se trompe parfois (compte pour l’équipe)',
+ r1ai:'6 noms à la fois, partagés avec l’IA ; chaque trouvaille compte. Multiplicateur et erreurs sont communs.',r1solo:'6 noms à la fois, remplacés au fur et à mesure ; 26 objets au hasard par partie, comme dans le jeu.',
+ r2:'<b>Points objet</b> = 100 × multiplicateur actuel (max 7X)',r3:'Trouver vite fait monter le multiplicateur ; s’arrêter le fait baisser',r4:'<b>Précision</b> = 2 000 − erreurs × 200',r5:'<b>Rapidité</b> = secondes restantes × 200',
+ ready:'Prêt',back:'Retour à l’entraînement',done:'Tout est trouvé !',timeup:'Temps écoulé',
+ items:'Points objets',itx:(n,a)=>`${n} objets, moy. ${a}`,accT:'Précision d’équipe',acc:'Précision',spdT:'Rapidité d’équipe',spdS:'Rapidité',totT:'Score coop',totS:'Total',
+ accx:e=>`2 000 − ${e} × 200`,acc0:'Aucun objet trouvé, pas de points',spdx:s=>`${s} s restantes × 200`,
+ goalHit:o=>`🏆 <b>30 000</b> atteint ! ${o} de plus`,goal:g=>`Objectif <b>30 000</b> : encore <b>${g}</b>`,goalSec:s=>` (environ ${s} s plus vite)`,
+ fAI:(m,s,a)=>`Vous <b>${m}</b> (${s} %)　IA <b>${a}</b>`,fSolo:m=>`Trouvés : <b>${m}</b>`,
+ f2:(p,e)=>`Votre rythme <b>${p}</b> s/objet · Erreurs <b>${e}</b>`,f3:(k,d)=>`Multiplicateur max <b>${k}X</b> · Baisses : <b>${d}</b>`,
+ chart:'Multiplicateur (75 s)',youFound:'Vous',aiFound:'IA',hcap:n=>`5 dernières parties (${n})`,hh:['Partie','Total','Vous','Erreurs','s/objet'],hnow:'Celle-ci',hprev:n=>`−${n}`,
+ again:'Rejouer',toset:'Réglages',first:'Première partie',vsPrev:'vs précédente',newRec:'Nouveau record !',solo:'Solo',
+ tTime:(n,slow)=>`Temps écoulé, il en restait ${n} : rapidité = 0. `+(slow?'Mémorisez la carte et rejouez quelques parties.':'Essayez une vitesse plus lente et mémorisez la carte.'),
+ tErr:(e,p)=>`${e} erreurs = −${p} points, soit ${e} secondes. Regardez avant de toucher, sans vous arrêter.`,
+ tDrop:d=>`Les pauses ont fait baisser le multiplicateur de ${d} niveaux (−100 par objet ensuite). Si vous bloquez, passez à un autre nom.`,
+ tLow:p=>`L’IA en a trouvé ${p} %. Essayez plus lent et trouvez-en plus vous-même.`,tHigh:'Vous en avez trouvé la plupart, bon rythme ! Essayez plus rapide.',tOk:'Bon rythme ! Le multiplicateur a tenu, continuez sans vous arrêter.',
+ mScene:'Scène',mMode:'Mode',mPrac:'Entraînement',mSolo:'Défi score',mAI:'Coéquipier IA',mNote:'Touchez un nom de la liste pour voir où il est',mQuit:'Terminer la partie'},
+ko:{found:'찾음',err:'실수',you:'나',ai:'AI',title:'점수 도전',sub:s=>`${s} · 무작위 26개 · 75초 · 목표 30,000`,
+ modeAI:'AI 팀원',modeSolo:'혼자',spdLbl:'AI 팀원 속도',
+ sp_slow:'느림',sp_normal:'보통',sp_fast:'빠름',sp_mate:'사람처럼',
+ sps_slow:'2.5~3.5초마다 1개',sps_normal:'1.8~2.5초마다',sps_fast:'1.3~1.6초마다',sps_mate:'빠름, AI가 55~70% 찾기',
+ aimiss:'AI가 가끔 실수(팀 실수로 계산)',
+ r1ai:'한 번에 6개, AI와 함께 쓰며 누가 찾아도 인정. 배율과 실수는 팀 공통.',r1solo:'한 번에 6개, 찾으면 바로 채워짐. 게임처럼 판마다 무작위 26개.',
+ r2:'<b>아이템 점수</b> = 100 × 현재 배율(최대 7X)',r3:'빨리 연속으로 찾으면 배율 상승, 멈추면 하락',r4:'<b>정확 점수</b> = 2,000 − 실수 × 200',r5:'<b>신속 점수</b> = 남은 초 × 200',
+ ready:'준비',back:'연습으로',done:'모두 찾았어요!',timeup:'시간 종료',
+ items:'아이템 점수',itx:(n,a)=>`${n}개, 평균 ${a}`,accT:'팀 정확 점수',acc:'정확 점수',spdT:'팀 신속 점수',spdS:'신속 점수',totT:'협동 점수',totS:'총점',
+ accx:e=>`2,000 − ${e} × 200`,acc0:'하나도 못 찾으면 0점',spdx:s=>`남은 ${s}초 × 200`,
+ goalHit:o=>`🏆 <b>30,000</b> 달성! ${o}점 초과`,goal:g=>`목표 <b>30,000</b>, <b>${g}</b> 남음`,goalSec:s=>` (약 ${s}초 더 빠르게)`,
+ fAI:(m,s,a)=>`나 <b>${m}</b>개(${s}%)　AI <b>${a}</b>개`,fSolo:m=>`찾은 개수 <b>${m}</b>`,
+ f2:(p,e)=>`내 속도 <b>${p}</b>초/개 · 실수 <b>${e}</b>번`,f3:(k,d)=>`최고 배율 <b>${k}X</b> · 배율 <b>${d}</b>칸 하락`,
+ chart:'배율 변화(75초)',youFound:'나',aiFound:'AI',hcap:n=>`최근 5판(${n})`,hh:['판','총점','나','실수','초/개'],hnow:'이번',hprev:n=>`${n}판 전`,
+ again:'다시 하기',toset:'설정 변경',first:'첫 판',vsPrev:'지난 판 대비',newRec:'신기록!',solo:'혼자',
+ tTime:(n,slow)=>`시간 종료, ${n}개 남아 신속 점수 0점. `+(slow?'위치를 먼저 익히고 몇 판 더 해 보세요.':'한 단계 느린 속도로 위치부터 익혀 보세요.'),
+ tErr:(e,p)=>`실수 ${e}번 = ${p}점 손해, ${e}초와 같아요. 확인하고 누르되 멈추지 마세요.`,
+ tDrop:d=>`멈춘 탓에 배율이 ${d}칸 떨어져 이후 개당 100점 손해. 안 보이면 다른 이름으로 넘어가세요.`,
+ tLow:p=>`AI가 ${p}%를 찾았어요. 한 단계 느리게 해서 직접 더 찾아 보세요.`,tHigh:'대부분 직접 찾았어요! 한 단계 빠르게 해 보세요.',tOk:'좋은 리듬! 배율을 잘 유지했어요. 계속 멈추지 마세요.',
+ mScene:'장면',mMode:'모드',mPrac:'연습',mSolo:'점수 도전',mAI:'AI 팀원',mNote:'목록의 이름을 누르면 위치를 보여 줘요',mQuit:'이번 판 끝내기'}};
+let LG='zh';
+function getLG(){try{const l=localStorage.getItem('lang');return I18N[l]?l:'zh'}catch(_){return 'zh'}}
+const T=(k,...a)=>{let v=I18N[LG][k];if(v===undefined)v=I18N.zh[k];return typeof v==='function'?v(...a):v};
+let SCN={zh:'聖地牙哥號',en:'Harbor',fr:'Le Santiago',ko:'산티아고호'};
+const N=26,SIZE=6,DUR=75;
+/* 倍率模型（12/6 依影片《尋物奇緣聖地牙哥號》逐格觀察＋三局物品分校正）：
+   每找到一個（全隊）倍率 +1 格；最後一次找到 0.4 秒後開始掉，每 1 秒掉 1 格（最上面那格會慢慢變短）；
+   物品分＝100 × 當下亮到第幾格；最低 1X、最高 7X；按錯不影響倍率 */
+const M={max:7,hold:.4,drop:1,gain:1};
+const SPEEDS=[
+ {id:'slow',r:[2.5,3.5]},
+ {id:'normal',r:[1.8,2.5]},
+ {id:'fast',r:[1.3,1.6]},
+ {id:'mate',r:[1.3,1.6],share:[.55,.7]}];
+const REC=[26700,26000,28100];
+const $=i=>document.getElementById(i);
+const cv=$('kcv'),fx=$('kfx'),ctx=cv.getContext('2d'),fc=fx.getContext('2d'),tray=$('ktray');
+const kg=$('kg');let full,W,H,ITEMS=[];const done=new Set();
+let spd='normal',aiMiss=false,mode='ai';const GOAL=30000;
+try{mode=localStorage.getItem('finderMode')==='solo'?'solo':'ai';const s=localStorage.getItem('finderAiSpd');if(SPEEDS.some(x=>x.id===s))spd=s;aiMiss=localStorage.getItem('finderAiMiss')==='1'}catch(e){}
+
+/* ---------- 設定畫面 ---------- */
+function renderSpd(){$('kspd').replaceChildren(...SPEEDS.map(s=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',s.id===spd);b.innerHTML=T('sp_'+s.id)+'<small>'+T('sps_'+s.id)+'</small>';b.onclick=()=>{spd=s.id;try{localStorage.setItem('finderAiSpd',spd)}catch(_){}renderSpd()};return b}))}
+function renderMode(){document.querySelectorAll('#kmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('kaiopts').hidden=mode!=='ai';$('kwhoai').hidden=mode!=='ai';$('kr1').textContent=T(mode==='ai'?'r1ai':'r1solo')}
+document.querySelectorAll('#kmode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;try{localStorage.setItem('finderMode',mode)}catch(_){}renderMode()});
+LG=getLG();renderMode();renderSpd();$('kaimiss').checked=aiMiss;$('kaimiss').onchange=e=>{aiMiss=e.target.checked;try{localStorage.setItem('finderAiMiss',aiMiss?'1':'0')}catch(_){}};
+
+/* ---------- 共用工具（沿用原本練習頁） ---------- */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function path(c,it){c.beginPath();for(const p of it.p){p.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath()}}
+function inside(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r}
+function dist(p,x,y){let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){let[a,b]=p[i],[c,d]=p[j];a*=W;c*=W;b*=H;d*=H;const X=x*W,Y=y*H,l=(c-a)**2+(d-b)**2||1;const t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Y-b)*(d-b))/l));m=Math.min(m,Math.hypot(X-a-t*(c-a),Y-b-t*(d-b)))}return m}
+function within(it,x,y){for(const p of it.p){if(inside(p,x,y)||dist(p,x,y)<W*.018)return true}return false}
+function hit(x,y){let near=null,nd=W*.018;for(const it of ITEMS){if(done.has(it))continue;for(const p of it.p){if(inside(p,x,y))return it;const d=dist(p,x,y);if(d<nd){nd=d;near=it}}}return near}
+function center(it){let x0=1,y0=1,x1=0,y1=0;for(const p of it.p)for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return[(x0+x1)/2*W,(y0+y1)/2*H]}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const num=n=>n.toLocaleString('en-US');
+
+/* ---------- 一局的狀態 ---------- */
+let samples=[],finds=[],lastS=-1,queue,slots,me,ai,errs,tStart,playing=false,raf=0,aiTimer=0,L=1,lastT=0,peak=1,drops=0,itemPts=0,marks=[],recent=[],endInfo=null;
+const now=()=>(performance.now()-tStart)/1000;
+function lvlAt(t){return Math.max(1,L-Math.max(0,(t-lastT)-M.hold)*M.drop)}
+const lvx=v=>Math.max(1,Math.ceil(v-1e-6));
+$('kmbar').innerHTML=[2,3,4,5,6,7].map(k=>`<span><i></i><b>${k}X</b></span>`).join('');
+function remain(){return Math.max(0,Math.ceil(DUR-now()))}
+
+function renderSlots(){tray.replaceChildren(...slots.map(it=>{const d=document.createElement('div');d.className='slot'+(it?'':' empty');if(it){d.textContent=it[LG]||it.zh}return d}))}
+
+function reset(){
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(full,0,0,W,H);fc.clearRect(0,0,W,H);
+  done.clear();
+  queue=shuffle(ITEMS.slice()).slice(0,N);slots=queue.splice(0,SIZE);
+  samples=[];finds=[];lastS=-1;me=ai=errs=0;L=1;lastT=0;peak=1;drops=0;itemPts=0;marks=[];recent=[];endInfo=null;
+  renderSlots();hud(0);
+}
+function hud(t){
+  const r=playing?remain():DUR;$('ktm').textContent=fmt(r);$('ktm').classList.toggle('low',playing&&r<=10);
+  const lv=playing?lvlAt(t):1,i=lvx(lv);$('kmx').textContent=i+'X';[...$('kmbar').children].forEach((s,j)=>{const f=Math.min(1,Math.max(0,lv-(j+1)));s.firstChild.style.width=f*100+'%';s.classList.toggle('on',f>.5)});
+  $('knme').textContent=me;$('knai').textContent=ai;$('knall').textContent=me+ai;$('ker').textContent=errs;
+}
+
+/* ---------- 找到／按錯 ---------- */
+function take(it,who){
+  const t=now(),i=slots.indexOf(it);if(i<0||done.has(it))return;
+  const before=lvlAt(t);drops+=Math.max(0,lvx(L)-lvx(before));
+  const x=lvx(before),pts=100*x;itemPts+=pts;
+  L=Math.min(M.max,before+M.gain);lastT=t;peak=Math.max(peak,x);
+  done.add(it);who==='me'?me++:ai++;finds.push({t,who,lv:x});recent.push({it,t:performance.now()});
+  erase(it);const[cx,cy]=center(it);mark({it,col:who==='me'?'108,196,255':'255,143,200',d:900,pts,cx,cy});
+  const el=tray.children[i];if(el)el.classList.add('got');
+  slots[i]={...it,gone:true};
+  setTimeout(()=>{slots[i]=queue.shift()||null;renderSlots();if(me+ai>=N)finish(true)},260);
+  hud(t);
+}
+function miss(x,y,who){errs++;mark({x:x*W,y:y*H,d:450,col:who==='ai'?'255,143,200':'255,122,99'});hud(now())}
+cv.addEventListener('pointerdown',e=>{
+  if(!playing)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  const it=hit(x,y);if(it&&slots.includes(it)){take(it,'me');return}
+  const n=performance.now();if(recent.some(o=>n-o.t<500&&within(o.it,x,y)))return; /* 剛被 AI 搶走的那格，不算你按錯 */
+  miss(x,y,'me');
+});
+
+/* ---------- AI 隊友 ---------- */
+function aiNext(first){
+  const s=SPEEDS.find(x=>x.id===spd);let d=rnd(...s.r);
+  if(s.share&&me+ai>=4){const sh=ai/(me+ai);if(sh>s.share[1])d*=1.5;else if(sh<s.share[0])d*=.75}
+  if(first)d+=.4;
+  aiTimer=setTimeout(aiAct,d*1000);
+}
+function aiAct(){
+  if(!playing)return;
+  if(aiMiss&&Math.random()<.08){miss(rnd(.1,.9),rnd(.1,.9),'ai')}
+  else{const c=slots.filter(s=>s&&!s.gone&&!done.has(s));if(c.length)take(c[Math.floor(Math.random()*c.length)],'ai')}
+  aiNext(false);
+}
+
+/* ---------- 畫面效果 ---------- */
+function erase(it){let a=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;(function step(){a+=reduce?1:.14;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=Math.min(1,a);path(ctx,it);ctx.fill();ctx.restore();if(a<1)requestAnimationFrame(step)})()}
+function mark(m){m.t=performance.now();marks.push(m)}
+function drawFx(){
+  fc.clearRect(0,0,W,H);const n=performance.now();marks=marks.filter(m=>n-m.t<m.d);
+  for(const m of marks){const k=(n-m.t)/m.d;fc.save();
+    if(m.it){path(fc,m.it);fc.lineJoin='round';fc.lineWidth=W*.009;fc.strokeStyle=`rgba(${m.col},${1-k})`;fc.stroke();
+      fc.globalAlpha=1-k*k;fc.font=`900 ${W*.05}px system-ui,sans-serif`;fc.textAlign='center';fc.lineWidth=W*.008;fc.strokeStyle='rgba(30,18,10,.9)';const y=m.cy-W*.03-k*W*.06;fc.strokeText('+'+m.pts,m.cx,y);fc.fillStyle=`rgb(${m.col})`;fc.fillText('+'+m.pts,m.cx,y)}
+    else{const r=W*.035;fc.globalAlpha=1-k;fc.strokeStyle=`rgb(${m.col})`;fc.lineWidth=W*.009;fc.lineCap='round';fc.beginPath();fc.moveTo(m.x-r,m.y-r);fc.lineTo(m.x+r,m.y+r);fc.moveTo(m.x+r,m.y-r);fc.lineTo(m.x-r,m.y+r);fc.stroke()}
+    fc.restore()}
+}
+function loop(){if(!playing)return;const t=now();if(t>=DUR){finish(false);return}if(t-lastS>=.25){samples.push([t,lvlAt(t)]);lastS=t}hud(t);drawFx();raf=requestAnimationFrame(loop)}
+
+/* ---------- 開始／結束 ---------- */
+function countdown(){
+  kg.classList.add('hideq');$('kpre').hidden=true;$('kres').hidden=true;reset();$('kcd').hidden=false;let n=3;$('kcdn').textContent=n;
+  const iv=setInterval(()=>{n--;if(n>0){$('kcdn').textContent=n}else{clearInterval(iv);$('kcd').hidden=true;go()}},800);
+}
+function go(){kg.classList.remove('hideq');tStart=performance.now();playing=true;if(mode==='ai')aiNext(true);loop()}
+function stop(){playing=false;clearTimeout(aiTimer);cancelAnimationFrame(raf)}
+function finish(all){
+  if(!playing)return;const t=Math.min(DUR,now());const rs=all?remain():0;stop();
+  drops+=Math.max(0,lvx(L)-lvx(lvlAt(t)));
+  samples.push([t,lvlAt(t)]);
+  const found=me+ai,acc=found?Math.max(0,2000-errs*200):0,sp=rs*200,tot=itemPts+acc+sp;
+  const key=mode==='solo'?'solo':spd;
+  const pace=me?t/me:0;
+  let hist=[];try{hist=JSON.parse(localStorage.getItem('finderHist')||'[]')}catch(_){}
+  const same=hist.filter(h=>h.k===key),prev=same[same.length-1],best=same.reduce((m,h)=>Math.max(m,h.tot),0);
+  const rec={k:key,tot,me,ai,errs,rs,pace:Math.round(pace*10)/10,d:Date.now()};
+  hist.push(rec);hist=hist.slice(-60);try{localStorage.setItem('finderHist',JSON.stringify(hist))}catch(_){}
+  last={all,rs,found,acc,sp,tot,prev,best,rec,same,pace,mode,spd,errs,peak,drops,me,ai,itemPts};
+  showRes();$('kres').hidden=false;drawChart();
+}
+let last=null;
+function showRes(){
+  if(!last)return;const R=last,sname=R.mode==='solo'?T('solo'):T('ai')+' '+T('sp_'+R.spd);
+  $('krh').textContent=R.all?T('done'):T('timeup');
+  $('krtot').textContent=num(R.tot);$('krtot2').textContent=num(R.tot);
+  const dv=R.prev?R.tot-R.prev.tot:0;
+  $('krbest').innerHTML=sname+(R.prev?` · ${T('vsPrev')} <b class="${dv>=0?'up':'dn'}">${dv>=0?'+':'−'}${num(Math.abs(dv))}</b>`:' · '+T('first'))+(R.tot>R.best&&R.best?` · <b class="up">${T('newRec')}</b>`:'');
+  $('krit').textContent=num(R.itemPts);$('kritx').textContent=T('itx',R.found,R.found?Math.round(R.itemPts/R.found):0);
+  $('kaccl').textContent=T(R.mode==='ai'?'accT':'acc');$('kspdl').textContent=T(R.mode==='ai'?'spdT':'spdS');$('ktotl').textContent=T(R.mode==='ai'?'totT':'totS');
+  $('krac').textContent=num(R.acc);$('kracx').textContent=R.found?T('accx',R.errs):T('acc0');
+  $('krsp').textContent=num(R.sp);$('krspx').textContent=T('spdx',R.rs);
+  const gap=GOAL-R.tot,gp=Math.min(100,R.tot/GOAL*100);
+  $('krgoal').innerHTML=(gap<=0?T('goalHit',num(-gap)):T('goal',num(gap))+(R.all&&gap<=4000?T('goalSec',Math.ceil(gap/200)):''))+`<div class="gbar"><i style="width:${gp}%"></i></div>`;
+  const sh=R.found?Math.round(R.me/R.found*100):0;
+  $('krfacts').innerHTML=(R.mode==='ai'?`<i class="dot dme"></i>`+T('fAI',R.me,sh,R.ai).replace('　','　<i class="dot dai"></i>')+'<br>':T('fSolo',R.me)+'<br>')+T('f2',R.me?R.pace.toFixed(1):'－',R.errs)+'<br>'+T('f3',R.peak,R.drops);
+  $('kcapai').hidden=R.mode!=='ai';
+  $('krtip').textContent=tip(R.all,sh,R.found);
+  $('krhcap').textContent=T('hcap',sname);
+  const rows=R.same.concat([R.rec]).slice(-5).reverse(),hh=T('hh');
+  $('krhist').innerHTML='<tr>'+hh.map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.map((h,i)=>`<tr class="${i?'':'now'}"><td>${i?T('hprev',i):T('hnow')}</td><td>${num(h.tot)}</td><td>${h.me}</td><td>${h.errs}</td><td>${h.me?h.pace.toFixed(1):'－'}</td></tr>`).join('');
+}
+function applyI18n(){
+  LG=getLG();const root=document.getElementById('kg')||document;
+  root.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+  root.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=T(e.dataset.ih));
+  $('ksub').textContent=T('sub',SCN[LG]||SCN.zh);
+  renderSpd();renderMode();if(slots)renderSlots();if(last&&!$('kres').hidden)showRes();
+}
+function drawChart(){
+  const c=$('krchart'),r=c.getBoundingClientRect(),dp=devicePixelRatio||1;c.width=r.width*dp;c.height=r.height*dp;const g=c.getContext('2d');g.scale(dp,dp);
+  const w=r.width,h=r.height,pl=22,pb=14,X=s=>pl+(w-pl-4)*s/DUR,Y=v=>4+(h-pb-8)*(1-(v-1)/(M.max-1));
+  g.font='11px system-ui,sans-serif';g.fillStyle='rgba(241,223,185,.85)';g.strokeStyle='rgba(241,223,185,.18)';g.lineWidth=1;
+  for(const v of [1,4,7]){g.beginPath();g.moveTo(pl,Y(v));g.lineTo(w-4,Y(v));g.stroke();g.fillText(v+'X',0,Y(v)+4)}
+  for(const s of [0,25,50,75]){g.fillText(s+'s',Math.min(X(s)-6,w-22),h-1)}
+  g.strokeStyle='#f2b53a';g.lineWidth=2;g.lineJoin='round';g.beginPath();
+  const pts=[[0,1]].concat(samples).concat(finds.map(f=>[f.t,f.lv])).sort((a,b)=>a[0]-b[0]);
+  pts.forEach(([s,v],i)=>i?g.lineTo(X(s),Y(lvx(v))):g.moveTo(X(s),Y(lvx(v))));g.stroke();
+  for(const f of finds){g.fillStyle=f.who==='me'?'#6cc4ff':'#ff8fc8';g.beginPath();g.arc(X(f.t),Y(f.lv),3.2,0,7);g.fill()}
+}
+
+function tip(all,sh,found){
+  if(!all)return T('tTime',N-found,mode==='solo'||spd==='slow');
+  if(errs>=3)return T('tErr',errs,num(errs*200));
+  if(drops>=2)return T('tDrop',drops);
+  if(mode==='ai'&&sh<30)return T('tLow',100-sh);
+  if(mode==='ai'&&sh>70&&spd!=='fast'&&spd!=='mate')return T('tHigh');
+  return T('tOk');
+}
+$('kready').onclick=countdown;$('kagain').onclick=countdown;
+$('ktoset').onclick=()=>{kg.classList.add('hideq');reset();$('kres').hidden=true;$('kpre').hidden=false;renderSpd()};
+$('kback').onclick=()=>{stop();kg.hidden=true;$('kpre').hidden=true;$('kres').hidden=true;$('kcd').hidden=true;window.__g&&window.__g.restart();setRow('prac')};
+const kquitFn=()=>{kg.classList.add('hideq');if(playing){stop();$('kpre').hidden=false;reset()}else{$('kres').hidden=true;$('kpre').hidden=false}};
+document.addEventListener('click',e=>{if(e.target.closest('#kquit'))kquitFn()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();kg.classList.add('hideq');reset();$('kpre').hidden=false}});
+
+/* ---------- 從練習頁開啟（用同一份場景資料） ---------- */
+function setRow(m){document.querySelectorAll('[data-cm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m))}
+function open(m){
+  const g=window.__g;if(!g||!g.full)return;g.pause();
+  ITEMS=g.ITEMS;full=g.full;W=cv.width=fx.width=full.naturalWidth;H=cv.height=fx.height=full.naturalHeight;
+  $('kscene').style.setProperty('--ar',W+' / '+H);$('kscene').style.setProperty('--arn',String(W/H));$('kbg').src=g.bgSrc;
+  SCN=g.cur.name;mode=m;try{localStorage.setItem('finderMode',mode)}catch(_){}renderMode();renderSpd();
+  stop();kg.hidden=false;kg.classList.add('hideq');reset();$('kres').hidden=true;$('kcd').hidden=true;$('kpre').hidden=false;setRow(m);applyI18n();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;if(b.dataset.cm==='prac'){if(!kg.hidden)$('kback').click();setRow('prac')}else open(b.dataset.cm)});
+window.addEventListener('finderscene',()=>{const r=document.getElementById('modrow'),g=window.__g;if(r&&g&&g.cur)r.hidden=g.cur.id!==window.__SCENES[0].id;setRow('prac')});
+/* ---------- ☰ 選單（練習與計分共用） ---------- */
+const g$=i=>document.getElementById(i);
+function menuI18n(){LG=getLG();const s=(id,k)=>{const e=g$(id);if(e)e.textContent=T(k)};s('scnl','mScene');s('modl','mMode');s('mnote','mNote');s('kquit','mQuit');
+  document.querySelectorAll('#modrow [data-cm]').forEach(b=>b.textContent=T({prac:'mPrac',solo:'mSolo',ai:'mAI'}[b.dataset.cm]))}
+function menuOpen(){const m=g$('menu');if(!m)return;const inC=!kg.hidden;menuI18n();
+  document.querySelectorAll('#mact>button').forEach(b=>{if(b.id==='kquit')b.hidden=!inC;else b.style.display=inC?'none':''});
+  g$('mnote').hidden=inC;g$('scnl').hidden=g$('scnrow').hidden;g$('modl').hidden=g$('modrow').hidden;m.hidden=false}
+function menuClose(){const m=g$('menu');if(m)m.hidden=true}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#menubtn,.kmb')){menuOpen();return}
+  const m=g$('menu');if(!m||m.hidden)return;
+  if(e.target===m||e.target.closest('#mclose,#mact button,#modrow button'))setTimeout(menuClose,0);
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='lang'){applyI18n();menuI18n();menuClose()}
+  if(e.target.id==='scn'){if(!kg.hidden){stop();kg.hidden=true}menuClose()}
+});
+document.querySelectorAll('#kg .kbk').forEach(b=>b.onclick=()=>$('kback').click());
+window.__CG={open};window.__t={get slots(){return slots},get ITEMS(){return ITEMS},get W(){return W},get H(){return H},get state(){return{me,ai,errs,L,itemPts,playing}},take,finish,M};
+})();
+
+</script>
 <script>
 (function(){
 const SCENES=[{"id": "harbor", "file": "s/harbor.txt", "name": {"zh": "聖地牙哥號", "en": "Harbor", "fr": "Le Santiago", "ko": "산티아고호"}, "date": {"zh": "12/6", "en": "Dec 6", "fr": "6 déc.", "ko": "12/6"}, "title": {"zh": "尋寶練習1206", "en": "1206 Harbor", "fr": "1206 Harbor", "ko": "1206 Harbor"}}, {"id": "monument", "file": "s/monument.txt", "name": {"zh": "雕像廣場", "en": "Monument", "fr": "Monument", "ko": "기념비 광장"}, "date": {"zh": "11/10", "en": "Nov 10", "fr": "10 nov.", "ko": "11/10"}, "title": {"zh": "尋寶練習1110", "en": "1110 Monument", "fr": "1110 Monument", "ko": "1110 Monument"}}];
@@ -131,9 +598,9 @@ $('gf').addEventListener('submit',async ev=>{ev.preventDefault();const go=$('go'
   const r=await unwrap($('pw').value.trim());
   if(!r){go.disabled=false;go.textContent=G[gl].go;err.hidden=false;$('pw').select();return}
   try{localStorage.setItem('lang',gl)}catch(_){}
-  window.__SCENES=SCENES;window.__INLINE=null;window.__MODE=r.mode;window.__KEY=r.key;
+  window.__SCENES=SCENES;window.__INLINE=window.__PRE||null;window.__MODE=r.mode;window.__KEY=r.key;
   $('gate').remove();const app=$('app');app.replaceWith($('apptpl').content.cloneNode(true));
-  const sc=document.createElement('script');sc.textContent="/* Finder's Fortune practice player — one page, many scenes.\n   Game logic is the 1110 version; scene data (images + item outlines) is loaded per scene. */\n(function(){\nconst $=i=>document.getElementById(i);\nconst SCENES=window.__SCENES, MODE=window.__MODE, KEY=window.__KEY;\nconst cv=$('cv'),fx=$('fx'),ctx=cv.getContext('2d'),fc=fx.getContext('2d'),tray=$('tray');\nlet ITEMS=[],ORDER=[],full=null,W,H,queue,slots,left,found,miss,t0,tick,marks=[],cur=null;\nconst SIZE=6;\nconst TX={zh:{cheer:'🏆 1610 KVK 恭喜獲勝！',thanks:'參考來源：',found:'找到',time:'時間',miss:'點錯',hint:'提示',re:'重來',done:'全部找到了',again:'再玩一次',scene:'場景',loading:'載入中…',loadErr:'場景載入失敗，請重新整理',sum:(n,t,m)=>`${n} 個道具，用時 ${t}，點錯 ${m} 次`},\nen:{cheer:'🏆 1610 KVK – congratulations on the win!',thanks:'Source:',found:'Found',time:'Time',miss:'Misses',hint:'Hint',re:'Restart',done:'All found!',again:'Play again',scene:'Scene',loading:'Loading…',loadErr:'Could not load the scene. Please reload.',sum:(n,t,m)=>`${n} items in ${t}, ${m} misses`},\nfr:{cheer:'🏆 1610 KVK – félicitations pour la victoire !',thanks:'Source :',found:'Trouvés',time:'Temps',miss:'Erreurs',hint:'Indice',re:'Recommencer',done:'Tout est trouvé !',again:'Rejouer',scene:'Scène',loading:'Chargement…',loadErr:'Impossible de charger la scène. Rechargez la page.',sum:(n,t,m)=>`${n} objets en ${t}, ${m} erreurs`},\nko:{cheer:'🏆 1610 KVK 승리 축하합니다!',thanks:'출처:',found:'찾음',time:'시간',miss:'실수',hint:'힌트',re:'다시 시작',done:'모두 찾았어요!',again:'다시 하기',scene:'장면',loading:'불러오는 중…',loadErr:'장면을 불러오지 못했어요. 새로고침해 주세요.',sum:(n,t,m)=>`아이템 ${n}개, ${t} 걸림, 실수 ${m}번`}};\nconst LANGS=['zh','en','fr','ko'],HL={zh:'zh-Hant',en:'en',fr:'fr',ko:'ko'};\nlet lang='zh',endS=null;try{const s=localStorage.getItem('lang');if(LANGS.includes(s))lang=s}catch(e){}\nfunction sceneLabel(s){return s.name[lang]+' · '+s.date[lang]}\nfunction fillScenes(){const sel=$('scn');sel.replaceChildren(...SCENES.map(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=sceneLabel(s);return o}));if(cur)sel.value=cur.id;sel.setAttribute('aria-label',TX[lang].scene)}\nfunction applyLang(){document.documentElement.lang=HL[lang];$('lang').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=TX[lang][e.dataset.t]);fillScenes();if(cur)document.title=cur.title[lang];if(slots)renderSlots();if(endS)$('sum').textContent=TX[lang].sum(...endS)}\n$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('lang',lang)}catch(_){}applyLang();rvText()};\nfunction shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction path(c,it){c.beginPath();for(const p of it.p){p.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath()}}\nfunction inside(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r}\nfunction dist(p,x,y){let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){let[a,b]=p[i],[c,d]=p[j];a*=W;c*=W;b*=H;d*=H;const X=x*W,Y=y*H,l=(c-a)**2+(d-b)**2||1;const t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Y-b)*(d-b))/l));m=Math.min(m,Math.hypot(X-a-t*(c-a),Y-b-t*(d-b)))}return m}\nfunction hit(x,y){let near=null,nd=W*.018;for(const it of left){for(const p of it.p){if(inside(p,x,y))return it;const d=dist(p,x,y);if(d<nd){nd=d;near=it}}}return near}\nfunction renderSlots(){tray.replaceChildren(...slots.map((it,i)=>{const d=document.createElement('div');d.className='slot'+(it?'':' empty');d.textContent=it?it[lang]:'';d.dataset.i=i;return d}))}\nfunction fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}\nfunction start(){clearInterval(tick);if(!full)return;W=cv.width=fx.width=full.naturalWidth;H=cv.height=fx.height=full.naturalHeight;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(full,0,0,W,H);queue=shuffle(ITEMS.slice());left=ITEMS.slice();slots=queue.splice(0,SIZE);found=miss=0;marks=[];endS=null;$('c').textContent=0;$('m').textContent=0;$('t').textContent=ITEMS.length;$('tm').textContent='0:00';$('end').hidden=true;renderSlots();t0=Date.now();tick=setInterval(()=>$('tm').textContent=fmt(Math.floor((Date.now()-t0)/1000)),500)}\nfunction erase(it){let a=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;(function step(){a+=reduce?1:.14;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=Math.min(1,a);path(ctx,it);ctx.fill();ctx.restore();if(a<1)requestAnimationFrame(step);else{ctx.save();ctx.globalCompositeOperation='destination-out';path(ctx,it);ctx.lineWidth=2;ctx.fill();ctx.restore()}})()}\nfunction drawFx(){fc.clearRect(0,0,W,H);const n=performance.now();marks=marks.filter(m=>n-m.t<m.d);for(const m of marks){const k=(n-m.t)/m.d;if(m.it){fc.save();path(fc,m.it);fc.lineJoin='round';fc.lineWidth=W*.008;fc.strokeStyle=`rgba(242,181,58,${.5+.5*Math.sin(k*18)})`;fc.stroke();fc.restore()}else{const r=W*.035;fc.save();fc.globalAlpha=1-k;fc.strokeStyle='#e2543f';fc.lineWidth=W*.009;fc.lineCap='round';fc.beginPath();fc.moveTo(m.x-r,m.y-r);fc.lineTo(m.x+r,m.y+r);fc.moveTo(m.x+r,m.y-r);fc.lineTo(m.x-r,m.y+r);fc.stroke();fc.restore()}}if(marks.length)requestAnimationFrame(drawFx);else fc.clearRect(0,0,W,H)}\nfunction mark(m){m.t=performance.now();const idle=!marks.length;marks.push(m);if(idle)requestAnimationFrame(drawFx)}\nfunction take(it){const i=slots.indexOf(it);found++;$('c').textContent=found;left=left.filter(x=>x!==it);erase(it);const el=tray.children[i];el.classList.add('got');setTimeout(()=>{slots[i]=queue.shift()||null;renderSlots();if(!left.length)finish()},260);slots[i]={...it,gone:true}}\nfunction finish(){clearInterval(tick);endS=[ITEMS.length,fmt(Math.floor((Date.now()-t0)/1000)),miss];$('sum').textContent=TX[lang].sum(...endS);$('end').hidden=false}\ncv.addEventListener('pointerdown',e=>{if(!W||rOn)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,it=hit(x,y);if(it&&slots.includes(it))take(it);else{miss++;$('m').textContent=miss;mark({x:x*W,y:y*H,d:450})}});\ntray.addEventListener('click',e=>{const d=e.target.closest('.slot');if(!d)return;const it=slots[+d.dataset.i];if(it&&!it.gone)mark({it,d:1400})});\n$('hint').onclick=()=>{const it=slots.find(s=>s&&!s.gone);if(it)mark({it,d:1400})};\n$('re').onclick=start;$('again').onclick=start;\n\n/* ---------- review mode (allies only) ---------- */\nconst RT={zh:{open:'預習',play:'⏸ 暫停',paused:'▶ 播放',go:'開始練習',spd:'速度',prev:'上一個',next:'下一個'},en:{open:'Review',play:'⏸ Pause',paused:'▶ Play',go:'Start practice',spd:'Speed',prev:'Previous',next:'Next'},fr:{open:'Révision',play:'⏸ Pause',paused:'▶ Lecture',go:'Commencer',spd:'Vitesse',prev:'Précédent',next:'Suivant'},ko:{open:'미리 보기',play:'⏸ 일시정지',paused:'▶ 재생',go:'연습 시작',spd:'속도',prev:'이전',next:'다음'}};\nconst SPD=[1,2,3,4,5].map(n=>4000/n);\nconst rv=$('rv'),rc=rv.getContext('2d'),rvl=$('rvl');\nfunction makeOrder(){const a=ITEMS.map(it=>{let x0=1,y0=1,x1=0,y1=0;for(const p of it.p)for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return{it,x0,y0,x1,y1,cx:(x0+x1)/2,cy:(y0+y1)/2}});\na.sort((p,q)=>p.cy-q.cy);const rows=[];for(const b of a){const r=rows[rows.length-1];if(r&&b.cy-r[0].cy<.075)r.push(b);else rows.push([b])}\nreturn rows.flatMap(r=>r.sort((p,q)=>p.cx-q.cx))}\nlet ri=0,rplay=true,rspd=1,rtimer=null,ranim=0,rOn=false;\nfunction rvText(){const T=RT[lang];if($('rvopen'))$('rvopen').textContent=T.open;$('rvplay').textContent=rplay?T.play:T.paused;$('rvspd').textContent=T.spd+' '+(rspd+1)+'x';$('rvgo').textContent=T.go;$('rvprev').setAttribute('aria-label',T.prev);$('rvnext').setAttribute('aria-label',T.next);if(rOn)rvLabel()}\nfunction rvLabel(){const o=ORDER[ri],a=o.it[lang];\n$('rvc').textContent=(ri+1)+' / '+ORDER.length;$('rvz').textContent=a;$('rva').textContent=a;\nconst below=o.y0<.14;rvl.style.left=Math.min(88,Math.max(12,o.cx*100))+'%';\nrvl.style.top=below?((o.y1*100+1.2)+'%'):'';rvl.style.bottom=below?'':((100-o.y0*100+1.2)+'%')}\nfunction rvDraw(t0){const o=ORDER[ri],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;cancelAnimationFrame(ranim);\n(function fr(){const k=reduce?1:Math.min(1,(performance.now()-t0)/450),e=1-Math.pow(1-k,3);\nrc.clearRect(0,0,W,H);rc.drawImage(full,0,0,W,H);rc.fillStyle=`rgba(18,10,4,${.66*e})`;rc.fillRect(0,0,W,H);\nrc.save();path(rc,o.it);rc.clip();rc.drawImage(full,0,0,W,H);rc.restore();\nconst pulse=reduce?1:.75+.25*Math.sin(performance.now()/180);\nrc.save();path(rc,o.it);rc.lineJoin='round';rc.lineWidth=W*.012;rc.strokeStyle=`rgba(242,181,58,${.35*e})`;rc.stroke();rc.lineWidth=W*.005;rc.strokeStyle=`rgba(255,214,110,${e*pulse})`;rc.stroke();rc.restore();\nif(rOn&&!reduce)ranim=requestAnimationFrame(fr)})()}\nfunction rvGo(i){ri=(i+ORDER.length)%ORDER.length;rvLabel();rvDraw(performance.now());rvSched()}\nfunction rvSched(){clearTimeout(rtimer);if(rplay&&rOn)rtimer=setTimeout(()=>{if(ri===ORDER.length-1){rplay=false;rvText()}else rvGo(ri+1)},SPD[rspd])}\nfunction rvOpen(){if(MODE!=='full'||!W)return;rOn=true;clearInterval(tick);rv.width=W;rv.height=H;rv.hidden=false;rvl.hidden=false;$('rvbar').hidden=false;tray.hidden=true;document.body.classList.add('reviewing');$('end').hidden=true;rplay=true;rvText();rvGo(0)}\nfunction rvClose(){rOn=false;clearTimeout(rtimer);cancelAnimationFrame(ranim);rv.hidden=true;rvl.hidden=true;$('rvbar').hidden=true;tray.hidden=false;document.body.classList.remove('reviewing');start()}\nfunction rvStop(){if(!rOn)return;rOn=false;clearTimeout(rtimer);cancelAnimationFrame(ranim);rv.hidden=true;rvl.hidden=true;$('rvbar').hidden=true;tray.hidden=false;document.body.classList.remove('reviewing')}\nif($('rvopen'))$('rvopen').onclick=rvOpen;$('rvgo').onclick=rvClose;\n$('rvprev').onclick=()=>rvGo(ri-1);$('rvnext').onclick=()=>rvGo(ri+1);\n$('rvplay').onclick=()=>{rplay=!rplay;if(rplay&&ri===ORDER.length-1)ri=-1;rvText();if(rplay)rvGo(ri+1);else clearTimeout(rtimer)};\n$('rvspd').onclick=()=>{rspd=(rspd+1)%5;rvText();rvSched()};\ndocument.addEventListener('keydown',e=>{if(!rOn)return;if(e.key==='ArrowRight')rvGo(ri+1);else if(e.key==='ArrowLeft')rvGo(ri-1);else if(e.key===' '){e.preventDefault();$('rvplay').click()}});\nif(MODE!=='full')$('rvopen').remove();\n\n/* ---------- scenes: each one is its own encrypted file, loaded when picked ---------- */\nconst b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));\nconst cache={};\nasync function fetchScene(s){\n  if(cache[s.id])return cache[s.id];\n  let txt=window.__INLINE&&window.__INLINE[s.id];\n  if(!txt){const r=await fetch(s.file,{cache:'no-cache'});if(!r.ok)throw new Error('http '+r.status);txt=await r.text()}\n  const buf=b64(txt.trim());\n  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12));\n  const d=JSON.parse(new TextDecoder().decode(pt));\n  const img=src=>new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=src});\n  d.fullImg=await img(d.full);d.bgSrc=d.bg;\n  return cache[s.id]=d;\n}\nasync function loadScene(id){\n  const s=SCENES.find(x=>x.id===id)||SCENES[0];\n  rvStop();clearInterval(tick);$('end').hidden=true;\n  $('ld').textContent=TX[lang].loading;$('ld').hidden=false;\n  try{\n    const d=await fetchScene(s);\n    cur=s;ITEMS=d.items;full=d.fullImg;ORDER=makeOrder();\n    $('bg').src=d.bgSrc;\n    $('scene').style.setProperty('--ar',full.naturalWidth+' / '+full.naturalHeight);$('scene').style.setProperty('--arn',String(full.naturalWidth/full.naturalHeight));\n    $('scn').value=s.id;document.title=s.title[lang];\n    try{localStorage.setItem('finderScene',s.id)}catch(_){}\n    $('ld').hidden=true;\n    start();\n    if(MODE==='full'){rplay=true;rvOpen()}\n  }catch(e){$('ld').textContent=TX[lang].loadErr;console.error(e)}\n}\n$('scn').onchange=()=>loadScene($('scn').value);\n$('scnrow').hidden=SCENES.length<2;\napplyLang();rvText();\nloadScene(SCENES[0].id);\nwindow.__g={get ITEMS(){return ITEMS},get slots(){return slots},get left(){return left},get W(){return W},get H(){return H},loadScene,get rOn(){return rOn}};\n})();\n";document.body.appendChild(sc);
+  const sc=document.createElement('script');sc.textContent="/* Finder's Fortune practice player — one page, many scenes.\n   Game logic is the 1110 version; scene data (images + item outlines) is loaded per scene. */\n(function(){\nconst $=i=>document.getElementById(i);\nconst SCENES=window.__SCENES, MODE=window.__MODE, KEY=window.__KEY;\nconst cv=$('cv'),fx=$('fx'),ctx=cv.getContext('2d'),fc=fx.getContext('2d'),tray=$('tray');\nlet ITEMS=[],ORDER=[],full=null,W,H,queue,slots,left,found,miss,t0,tick,marks=[],cur=null;\nconst SIZE=6;\nconst TX={zh:{cheer:'🏆 1610 KVK 恭喜獲勝！',thanks:'參考來源：',found:'找到',time:'時間',miss:'點錯',hint:'提示',re:'重來',done:'全部找到了',again:'再玩一次',scene:'場景',loading:'載入中…',loadErr:'場景載入失敗，請重新整理',sum:(n,t,m)=>`${n} 個道具，用時 ${t}，點錯 ${m} 次`},\nen:{cheer:'🏆 1610 KVK – congratulations on the win!',thanks:'Source:',found:'Found',time:'Time',miss:'Misses',hint:'Hint',re:'Restart',done:'All found!',again:'Play again',scene:'Scene',loading:'Loading…',loadErr:'Could not load the scene. Please reload.',sum:(n,t,m)=>`${n} items in ${t}, ${m} misses`},\nfr:{cheer:'🏆 1610 KVK – félicitations pour la victoire !',thanks:'Source :',found:'Trouvés',time:'Temps',miss:'Erreurs',hint:'Indice',re:'Recommencer',done:'Tout est trouvé !',again:'Rejouer',scene:'Scène',loading:'Chargement…',loadErr:'Impossible de charger la scène. Rechargez la page.',sum:(n,t,m)=>`${n} objets en ${t}, ${m} erreurs`},\nko:{cheer:'🏆 1610 KVK 승리 축하합니다!',thanks:'출처:',found:'찾음',time:'시간',miss:'실수',hint:'힌트',re:'다시 시작',done:'모두 찾았어요!',again:'다시 하기',scene:'장면',loading:'불러오는 중…',loadErr:'장면을 불러오지 못했어요. 새로고침해 주세요.',sum:(n,t,m)=>`아이템 ${n}개, ${t} 걸림, 실수 ${m}번`}};\nconst LANGS=['zh','en','fr','ko'],HL={zh:'zh-Hant',en:'en',fr:'fr',ko:'ko'};\nlet lang='zh',endS=null;try{const s=localStorage.getItem('lang');if(LANGS.includes(s))lang=s}catch(e){}\nfunction sceneLabel(s){return s.name[lang]+' · '+s.date[lang]}\nfunction fillScenes(){const sel=$('scn');sel.replaceChildren(...SCENES.map(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=sceneLabel(s);return o}));if(cur)sel.value=cur.id;sel.setAttribute('aria-label',TX[lang].scene)}\nfunction applyLang(){document.documentElement.lang=HL[lang];$('lang').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=TX[lang][e.dataset.t]);fillScenes();if(cur)document.title=cur.title[lang];if(slots)renderSlots();if(endS)$('sum').textContent=TX[lang].sum(...endS)}\n$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('lang',lang)}catch(_){}applyLang();rvText()};\nfunction shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction path(c,it){c.beginPath();for(const p of it.p){p.forEach(([x,y],i)=>i?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath()}}\nfunction inside(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r}\nfunction dist(p,x,y){let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){let[a,b]=p[i],[c,d]=p[j];a*=W;c*=W;b*=H;d*=H;const X=x*W,Y=y*H,l=(c-a)**2+(d-b)**2||1;const t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Y-b)*(d-b))/l));m=Math.min(m,Math.hypot(X-a-t*(c-a),Y-b-t*(d-b)))}return m}\nfunction hit(x,y){let near=null,nd=W*.018;for(const it of left){for(const p of it.p){if(inside(p,x,y))return it;const d=dist(p,x,y);if(d<nd){nd=d;near=it}}}return near}\nfunction renderSlots(){tray.replaceChildren(...slots.map((it,i)=>{const d=document.createElement('div');d.className='slot'+(it?'':' empty');d.textContent=it?it[lang]:'';d.dataset.i=i;return d}))}\nfunction fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}\nfunction start(){clearInterval(tick);if(!full)return;W=cv.width=fx.width=full.naturalWidth;H=cv.height=fx.height=full.naturalHeight;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(full,0,0,W,H);queue=shuffle(ITEMS.slice());left=ITEMS.slice();slots=queue.splice(0,SIZE);found=miss=0;marks=[];endS=null;$('c').textContent=0;$('m').textContent=0;$('t').textContent=ITEMS.length;$('tm').textContent='0:00';$('end').hidden=true;renderSlots();t0=Date.now();tick=setInterval(()=>$('tm').textContent=fmt(Math.floor((Date.now()-t0)/1000)),500)}\nfunction erase(it){let a=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;(function step(){a+=reduce?1:.14;ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=Math.min(1,a);path(ctx,it);ctx.fill();ctx.restore();if(a<1)requestAnimationFrame(step);else{ctx.save();ctx.globalCompositeOperation='destination-out';path(ctx,it);ctx.lineWidth=2;ctx.fill();ctx.restore()}})()}\nfunction drawFx(){fc.clearRect(0,0,W,H);const n=performance.now();marks=marks.filter(m=>n-m.t<m.d);for(const m of marks){const k=(n-m.t)/m.d;if(m.it){fc.save();path(fc,m.it);fc.lineJoin='round';fc.lineWidth=W*.008;fc.strokeStyle=`rgba(242,181,58,${.5+.5*Math.sin(k*18)})`;fc.stroke();fc.restore()}else{const r=W*.035;fc.save();fc.globalAlpha=1-k;fc.strokeStyle='#e2543f';fc.lineWidth=W*.009;fc.lineCap='round';fc.beginPath();fc.moveTo(m.x-r,m.y-r);fc.lineTo(m.x+r,m.y+r);fc.moveTo(m.x+r,m.y-r);fc.lineTo(m.x-r,m.y+r);fc.stroke();fc.restore()}}if(marks.length)requestAnimationFrame(drawFx);else fc.clearRect(0,0,W,H)}\nfunction mark(m){m.t=performance.now();const idle=!marks.length;marks.push(m);if(idle)requestAnimationFrame(drawFx)}\nfunction take(it){const i=slots.indexOf(it);found++;$('c').textContent=found;left=left.filter(x=>x!==it);erase(it);const el=tray.children[i];el.classList.add('got');setTimeout(()=>{slots[i]=queue.shift()||null;renderSlots();if(!left.length)finish()},260);slots[i]={...it,gone:true}}\nfunction finish(){clearInterval(tick);endS=[ITEMS.length,fmt(Math.floor((Date.now()-t0)/1000)),miss];$('sum').textContent=TX[lang].sum(...endS);$('end').hidden=false}\ncv.addEventListener('pointerdown',e=>{if(!W||rOn)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,it=hit(x,y);if(it&&slots.includes(it))take(it);else{miss++;$('m').textContent=miss;mark({x:x*W,y:y*H,d:450})}});\ntray.addEventListener('click',e=>{const d=e.target.closest('.slot');if(!d)return;const it=slots[+d.dataset.i];if(it&&!it.gone)mark({it,d:1400})});\n$('hint').onclick=()=>{const it=slots.find(s=>s&&!s.gone);if(it)mark({it,d:1400})};\n$('re').onclick=start;$('again').onclick=start;\n\n/* ---------- review mode (allies only) ---------- */\nconst RT={zh:{open:'預習',play:'⏸ 暫停',paused:'▶ 播放',go:'開始練習',spd:'速度',prev:'上一個',next:'下一個'},en:{open:'Review',play:'⏸ Pause',paused:'▶ Play',go:'Start practice',spd:'Speed',prev:'Previous',next:'Next'},fr:{open:'Révision',play:'⏸ Pause',paused:'▶ Lecture',go:'Commencer',spd:'Vitesse',prev:'Précédent',next:'Suivant'},ko:{open:'미리 보기',play:'⏸ 일시정지',paused:'▶ 재생',go:'연습 시작',spd:'속도',prev:'이전',next:'다음'}};\nconst SPD=[1,2,3,4,5].map(n=>4000/n);\nconst rv=$('rv'),rc=rv.getContext('2d'),rvl=$('rvl');\nfunction makeOrder(){const a=ITEMS.map(it=>{let x0=1,y0=1,x1=0,y1=0;for(const p of it.p)for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return{it,x0,y0,x1,y1,cx:(x0+x1)/2,cy:(y0+y1)/2}});\na.sort((p,q)=>p.cy-q.cy);const rows=[];for(const b of a){const r=rows[rows.length-1];if(r&&b.cy-r[0].cy<.075)r.push(b);else rows.push([b])}\nreturn rows.flatMap(r=>r.sort((p,q)=>p.cx-q.cx))}\nlet ri=0,rplay=true,rspd=1,rtimer=null,ranim=0,rOn=false;\nfunction rvText(){const T=RT[lang];if($('rvopen'))$('rvopen').textContent=T.open;$('rvplay').textContent=rplay?T.play:T.paused;$('rvspd').textContent=T.spd+' '+(rspd+1)+'x';$('rvgo').textContent=T.go;$('rvprev').setAttribute('aria-label',T.prev);$('rvnext').setAttribute('aria-label',T.next);if(rOn)rvLabel()}\nfunction rvLabel(){const o=ORDER[ri],a=o.it[lang];\n$('rvc').textContent=(ri+1)+' / '+ORDER.length;$('rvz').textContent=a;$('rva').textContent=a;\nconst below=o.y0<.14;rvl.style.left=Math.min(88,Math.max(12,o.cx*100))+'%';\nrvl.style.top=below?((o.y1*100+1.2)+'%'):'';rvl.style.bottom=below?'':((100-o.y0*100+1.2)+'%')}\nfunction rvDraw(t0){const o=ORDER[ri],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;cancelAnimationFrame(ranim);\n(function fr(){const k=reduce?1:Math.min(1,(performance.now()-t0)/450),e=1-Math.pow(1-k,3);\nrc.clearRect(0,0,W,H);rc.drawImage(full,0,0,W,H);rc.fillStyle=`rgba(18,10,4,${.66*e})`;rc.fillRect(0,0,W,H);\nrc.save();path(rc,o.it);rc.clip();rc.drawImage(full,0,0,W,H);rc.restore();\nconst pulse=reduce?1:.75+.25*Math.sin(performance.now()/180);\nrc.save();path(rc,o.it);rc.lineJoin='round';rc.lineWidth=W*.012;rc.strokeStyle=`rgba(242,181,58,${.35*e})`;rc.stroke();rc.lineWidth=W*.005;rc.strokeStyle=`rgba(255,214,110,${e*pulse})`;rc.stroke();rc.restore();\nif(rOn&&!reduce)ranim=requestAnimationFrame(fr)})()}\nfunction rvGo(i){ri=(i+ORDER.length)%ORDER.length;rvLabel();rvDraw(performance.now());rvSched()}\nfunction rvSched(){clearTimeout(rtimer);if(rplay&&rOn)rtimer=setTimeout(()=>{if(ri===ORDER.length-1){rplay=false;rvText()}else rvGo(ri+1)},SPD[rspd])}\nfunction rvOpen(){if(MODE!=='full'||!W)return;rOn=true;clearInterval(tick);rv.width=W;rv.height=H;rv.hidden=false;rvl.hidden=false;$('rvbar').hidden=false;tray.hidden=true;document.body.classList.add('reviewing');$('end').hidden=true;rplay=true;rvText();rvGo(0)}\nfunction rvClose(){rOn=false;clearTimeout(rtimer);cancelAnimationFrame(ranim);rv.hidden=true;rvl.hidden=true;$('rvbar').hidden=true;tray.hidden=false;document.body.classList.remove('reviewing');start()}\nfunction rvStop(){if(!rOn)return;rOn=false;clearTimeout(rtimer);cancelAnimationFrame(ranim);rv.hidden=true;rvl.hidden=true;$('rvbar').hidden=true;tray.hidden=false;document.body.classList.remove('reviewing')}\nif($('rvopen'))$('rvopen').onclick=rvOpen;$('rvgo').onclick=rvClose;\n$('rvprev').onclick=()=>rvGo(ri-1);$('rvnext').onclick=()=>rvGo(ri+1);\n$('rvplay').onclick=()=>{rplay=!rplay;if(rplay&&ri===ORDER.length-1)ri=-1;rvText();if(rplay)rvGo(ri+1);else clearTimeout(rtimer)};\n$('rvspd').onclick=()=>{rspd=(rspd+1)%5;rvText();rvSched()};\ndocument.addEventListener('keydown',e=>{if(!rOn)return;if(e.key==='ArrowRight')rvGo(ri+1);else if(e.key==='ArrowLeft')rvGo(ri-1);else if(e.key===' '){e.preventDefault();$('rvplay').click()}});\nif(MODE!=='full')$('rvopen').remove();\n\n/* ---------- scenes: each one is its own encrypted file, loaded when picked ---------- */\nconst b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));\nconst cache={};\nasync function fetchScene(s){\n  if(cache[s.id])return cache[s.id];\n  let txt=window.__INLINE&&window.__INLINE[s.id];\n  if(!txt){const r=await fetch(s.file,{cache:'no-cache'});if(!r.ok)throw new Error('http '+r.status);txt=await r.text()}\n  const buf=b64(txt.trim());\n  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12));\n  const d=JSON.parse(new TextDecoder().decode(pt));\n  const img=src=>new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=src});\n  d.fullImg=await img(d.full);d.bgSrc=d.bg;\n  return cache[s.id]=d;\n}\nasync function loadScene(id){\n  const s=SCENES.find(x=>x.id===id)||SCENES[0];\n  rvStop();clearInterval(tick);$('end').hidden=true;\n  $('ld').textContent=TX[lang].loading;$('ld').hidden=false;\n  try{\n    const d=await fetchScene(s);\n    cur=s;ITEMS=d.items;full=d.fullImg;ORDER=makeOrder();\n    $('bg').src=d.bgSrc;\n    $('scene').style.setProperty('--ar',full.naturalWidth+' / '+full.naturalHeight);$('scene').style.setProperty('--arn',String(full.naturalWidth/full.naturalHeight));\n    $('scn').value=s.id;document.title=s.title[lang];\n    try{localStorage.setItem('finderScene',s.id)}catch(_){}\n    $('ld').hidden=true;window.dispatchEvent(new Event('finderscene'));\n    start();\n    if(MODE==='full'){rplay=true;rvOpen()}\n  }catch(e){$('ld').textContent=TX[lang].loadErr;console.error(e)}\n}\n$('scn').onchange=()=>loadScene($('scn').value);\n$('scnrow').hidden=SCENES.length<2;\napplyLang();rvText();\nloadScene(SCENES[0].id);\nwindow.__g={get full(){return full},get bgSrc(){return $('bg').src},get cur(){return cur},pause(){rvStop();clearInterval(tick)},restart(){start()},get ITEMS(){return ITEMS},get slots(){return slots},get left(){return left},get W(){return W},get H(){return H},loadScene,get rOn(){return rOn}};\n})();\n";document.body.appendChild(sc);
 });
 })();
 </script>
