@@ -1286,7 +1286,7 @@ function L(zh,en,fr,ko){return KOM()?(ko!==undefined?ko:en):FRM()?(fr!==undefine
   /* ---------- daily chest tiers (Day 2 in-game: …50,000 / 87,500 / 125,000, Wilson extra 200,000 / 300,000) ---------- */
   var GOALD=LS.get('goals',{});
   function fmtW(v){return EN()?fmt(v):(v%10000?fmt(v):(v/10000)+' 萬')}
-  var TGT={2:[100,25000,50000,87500,125000],3:[100,25000,50000,87500,125000],4:[100,25000,50000,87500,125000]};
+  var TGT={2:[100,25000,50000,87500,125000],3:[100,25000,50000,87500,125000],4:[100,25000,50000,87500,125000],5:[100,37500,75000,125000,187500]};
   var CUS=LS.get('cus',false),MYT=LS.get('myT',{});
   function myT(n){if(!CUS)return null;var a=(MYT[n]||[]).map(function(v){return +v||0}).filter(function(v){return v>0}).sort(function(x,y){return x-y});return a.length?a:null}
   function tiersFor(n){var m=myT(n);return {base:m||TGT[n]||[],extra:[],third:false,late:!m&&!TGT[n],mine:!!m}}
@@ -1297,7 +1297,7 @@ function L(zh,en,fr,ko){return KOM()?(ko!==undefined?ko:en):FRM()?(fr!==undefine
     var bar='<div class="tierbar tclick">'+tiersAll(n).map(function(v){return '<button type="button" data-g="'+v.v+'" class="'+(v.ex?'ex ':'')+(tot>=v.v?'ok ':'')+(v.v===goalNow?'sel':'')+'">'+(v.ex?'👑 ':'')+fmt(v.v)+'</button>'}).join('')+'</div><div class="tlbl">'+L('點上面的分數就能設成目標・綠色＝已達到','Tap a number to set it as your target · green = reached','Touchez un nombre pour en faire votre objectif · vert = atteint','숫자를 누르면 목표로 설정 · 초록 = 달성')+'</div>';
     return bar+'<div class="tiers">'+L('最後一箱：<b>'+fmt(mx)+'</b>','Last chest: <b>'+fmt(mx)+'</b>','Dernier coffre : <b>'+fmt(mx)+'</b>','마지막 상자: <b>'+fmt(mx)+'</b>')+(t.third?L('（第 3 檔待確認）',' (3rd tier TBC)',' (3e palier à confirmer)',' (3번째 단계 확인 중)'):'')+(t.late?L('<br>這天的箱子分數換日後才看得到，之後更新','<br>Chest points appear after the reset','<br>Paliers visibles après la réinitialisation','<br>상자 점수는 초기화 후 공개'):'')+'<br>'+L('拿到自己要的箱子就可以停，剩下的留到有分的那天','Stop at the chest you want and keep the rest for the day it scores','Arrêtez-vous au coffre voulu et gardez le reste pour le jour où il compte','원하는 상자까지만 받고 나머지는 KvK용으로')+'</div>';
   }
-  var REW={"2": [["100 點強化經驗部件 ×2、100K 麵包 ×4、100K 木材 ×4"], ["英雄裝備幸運寶箱 ×1、10K 石材 ×8、10K 鐵礦 ×2"], ["通商券 ×1、5 分鐘建造／研究／訓練加速 各 ×25"], ["鑽石 ×3,500、通商券 ×1、100K 麵包 ×20、100K 木材 ×20"], ["傳說通用英雄碎片 ×5、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1"]], "3": [["100 點強化經驗部件 ×2、100K 麵包 ×4、100K 木材 ×4"], ["英雄裝備幸運寶箱 ×1、10K 石材 ×8、10K 鐵礦 ×2"], ["通商券 ×1、5 分鐘建造／研究／訓練加速 各 ×25"], ["鑽石 ×3,500、通商券 ×1、100K 麵包 ×20、100K 木材 ×20"], ["寶石圖紙 ×15、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1（上一期）"]], "4": [["100 點強化經驗部件 ×2、100K 麵包 ×4、100K 木材 ×4"], ["英雄裝備幸運寶箱 ×1、10K 石材 ×8、10K 鐵礦 ×2"], ["通商券 ×1、5 分鐘建造／研究／訓練加速 各 ×25"], ["鑽石 ×3,500、通商券 ×1、100K 麵包 ×20、100K 木材 ×20"], ["寶石手冊 ×15、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1（上一期）"]]};
+  var REW={"2": [["100 點強化經驗部件 ×2、100K 麵包 ×4、100K 木材 ×4"], ["英雄裝備幸運寶箱 ×1、10K 石材 ×8、10K 鐵礦 ×2"], ["通商券 ×1、5 分鐘建造／研究／訓練加速 各 ×25"], ["鑽石 ×3,500、通商券 ×1、100K 麵包 ×20、100K 木材 ×20"], ["傳說通用英雄碎片 ×5、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1"]], "3": [["100 點強化經驗部件 ×2、100K 麵包 ×4、100K 木材 ×4"], ["英雄裝備幸運寶箱 ×1、10K 石材 ×8、10K 鐵礦 ×2"], ["通商券 ×1、5 分鐘建造／研究／訓練加速 各 ×25"], ["鑽石 ×3,500、通商券 ×1、100K 麵包 ×20、100K 木材 ×20"], ["寶石圖紙 ×15、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1（上一期）"]], "4": [["100 點強化經驗部件 ×2、100K 麵包 ×4、100K 木材 ×4"], ["英雄裝備幸運寶箱 ×1、10K 石材 ×8、10K 鐵礦 ×2"], ["通商券 ×1、5 分鐘建造／研究／訓練加速 各 ×25"], ["鑽石 ×3,500、通商券 ×1、100K 麵包 ×20、100K 木材 ×20"], ["寶石手冊 ×15、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1（上一期）"]], "5": [["（獎勵還沒截到，之後更新）"], ["（獎勵還沒截到，之後更新）"], ["（獎勵還沒截到，之後更新）"], ["（獎勵還沒截到，之後更新）"], ["（獎勵還沒截到，之後更新）"]]};
   var RWI={};
   function rewHtml(n,sel){var tf=tiersFor(n),t=tf.base,r=REW[n],g=RWI[n],m=MYT[n]||[];
     var h='<div class="cus"><label><input type="checkbox" data-cus="1"'+(CUS?' checked':'')+'> '+L('我遊戲裡的目標積分跟這裡不一樣，自己填','My in-game milestones are different — let me enter them','Mes paliers en jeu sont différents : je les saisis','내 게임 목표 점수가 달라요, 직접 입력')+'</label>';
@@ -2637,19 +2637,21 @@ var ts=$('toSimple');if(ts)ts.textContent=L('簡易版','Simple','Simple','간�
   /* ---------- Wilson 額外箱子 ---------- */
   var TEX=[[200000,1,'威爾森技能 1 級'],[300000,6,'技能 6 級'],[400000,10,'技能 10 級']];
   var REWX=['頂級香料 ×1、通商券 ×1、100K 麵包 ×20、100K 木材 ×20','大師手稿 ×200、通商券 ×1、100K 石材 ×4、100K 鐵礦 ×1','通用大師徽記 ×2、通商券 ×1、5 分鐘通用加速 ×25、5 分鐘訓練加速 ×25'];
-  tiersFor=function(n){var m=myT(n);var ex=(m||!TGT[n])?[]:TEX.filter(function(t){return lv()>=t[1]}).map(function(t){return t[0]});return {base:m||TGT[n]||[],extra:ex,third:false,late:!m&&!TGT[n],mine:!!m}};
-  var lockedEx=function(n){return (myT(n)||!TGT[n])?[]:TEX.filter(function(t){return lv()<t[1]})};
+  var TX=function(n){return n===5?TEX.slice(0,1):TEX};
+  tiersFor=function(n){var m=myT(n);var ex=(m||!TGT[n])?[]:TX(n).filter(function(t){return lv()>=t[1]}).map(function(t){return t[0]});return {base:m||TGT[n]||[],extra:ex,third:false,late:!m&&!TGT[n],mine:!!m}};
+  var lockedEx=function(n){return (myT(n)||!TGT[n])?[]:TX(n).filter(function(t){return lv()<t[1]})};
   (function(){var st=document.createElement('style');st.textContent='.sTier button.lk{border:1.5px dashed var(--muted);background:transparent;color:var(--muted);cursor:default;opacity:1}.sTier button.lk small{color:var(--muted)}.tierbar button.lk{border:1.5px dashed var(--muted);background:transparent;color:var(--muted);cursor:default}.gb.lk{border-style:dashed}.gb.lk .gbh{background:transparent;color:var(--muted)}.lkn{margin-top:8px;border:1.5px dashed var(--warn-text);border-radius:10px;padding:8px 10px}.lkb{font:inherit;font-weight:800;margin-top:6px;display:block;min-height:40px;padding:6px 12px;border-radius:10px;border:2px solid var(--warn-text);background:transparent;color:var(--warn-text);cursor:pointer}';document.head.appendChild(st)})();
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lvset]');if(!b)return;e.preventDefault();if(SV.view!=='full'){sGo('lv');return}var el=document.getElementById('lvSel');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus()}});
-  var REWOK={2:1};
+  var REWOK={2:1,5:1};
   rewHtml=function(n,sel){var tf=tiersFor(n),t=tf.base,r=REW[n],m=MYT[n]||[];
     var h='<div class="cus"><label><input type="checkbox" data-cus="1"'+(CUS?' checked':'')+'> 我遊戲裡的目標積分跟這裡不一樣，自己填</label>';
     if(CUS)h+='<div class="cusG">'+[0,1,2,3,4,5,6,7].map(function(k){var ph=TGT[n]?(k<5?fmt(TGT[n][k]):fmt(TEX[k-5][0])):'';return '<label>'+(k<5?'第 '+(k+1)+' 箱':'👑 額外 '+(k-4))+'<input type="number" inputmode="numeric" min="0" data-myt="'+k+'" data-n="'+n+'" value="'+(m[k]||'')+'" placeholder="'+ph+'"></label>'}).join('')+'</div><div class="rwn">照自己遊戲裡「目標積分」的數字填（每一天要各填一次），獎勵看自己遊戲裡的畫面。額外 3 箱要威爾森才有。</div>';
     h+='</div>';if(CUS)return h;
     if(!r)return h+'<div class="rwn">這天的箱子分數和獎勵換日後才看得到，之後更新。</div>';
     var box=function(v,txt,lab,ex){return '<div class="gb'+(v===sel?' on':'')+(ex?' ex':'')+'"><div class="gbh"><span>目標積分：<b>'+fmt(v)+'</b></span><small>'+lab+'</small></div><div class="gbr"><span class="sr" style="position:static;width:auto;height:auto;clip:auto;overflow:visible;white-space:normal;display:block;font-size:13.5px;line-height:1.45;padding:2px 0">'+txt+'</span></div></div>'};
-    h+='<div class="gbx">'+t.map(function(v,k){return box(v,Q(r[k]),'第 '+(k+1)+' 箱')}).join('')+tf.extra.map(function(v,j){return box(v,REWX[j],'👑 '+TEX[j][2],1)}).join('')+lockedEx(n).map(function(t){var j=TEX.indexOf(t);return box(t[0],REWX[j],'🔒 '+t[2]+'才有',0).replace('class="gb','class="gb lk')}).join('')+'</div>';
+    h+='<div class="gbx">'+t.map(function(v,k){return box(v,Q(r[k]),'第 '+(k+1)+' 箱')}).join('')+tf.extra.map(function(v,j){return box(v,n===5?'（獎勵還沒截到，之後更新）':REWX[j],'👑 '+TEX[j][2],1)}).join('')+lockedEx(n).map(function(t){var j=TEX.indexOf(t);return box(t[0],n===5?'（獎勵還沒截到，之後更新）':REWX[j],'🔒 '+t[2]+'才有',0).replace('class="gb','class="gb lk')}).join('')+'</div>';
     if(!REWOK[n])h+='<div class="rwn" style="margin-top:6px">⚠️ 這天的箱子沿用上一期（11/9 那期），第 5 箱每天不一樣，換日後用截圖確認。</div>';
+    if(n===5)h+='<div class="rwn" style="margin-top:6px">第 5 天的箱子分數是 12/11 截圖確認（100／37,500／75,000／125,000／187,500，威爾森 200,000）；獎勵內容和威爾森 300,000／400,000 兩個加碼箱還沒截到，之後更新。</div>';
     if(lv()<10)h+='<div class="rwn" style="margin-top:6px">威爾森 Lv.'+lv()+' 看不到的額外箱子沒有列出來。</div>';
     return h+'<div class="rwn" style="margin-top:6px">每個人的目標積分和獎勵可能不同（跟城鎮中心等級有關），這裡是製作者帳號的數字。</div>'};
   /* ---------- 超簡易版 ---------- */
@@ -2804,7 +2806,7 @@ var ts=$('toSimple');if(ts)ts.textContent=L('簡易版','Simple','Simple','간�
     $('mxPop').innerHTML='<div class="sCard" style="margin-top:8px"><b>第 '+n+' 天・'+sName(id)+'</b>：'+e.map(function(k){return '<span class="evc" style="--c:'+EVC[k]+'">'+EVN[k]+'</span>'}).join(' ')+'</div>'});
   /* ---------- 計算機：分活動（聯盟對決／軍備競演／士官計劃） ---------- */
   ARMI[1]={nm:['軍備競演① '+T(1,0)+'～'+T(3,-1)],t:[680,5100,12000,20000],rw:0,tbd:0,end:3,ed:1,it:ARMI[1].it};
-  ARMI[2]={nm:['軍備競演② '+T(5,0)+'～'+T(7,-1)+'（上一期的項目，暫定）'],t:[1300,9700,24000,38000],rw:0,tbd:1,end:0,ed:5,it:ARMI[2].it};
+  ARMI[2]={nm:['軍備競演② '+T(5,0)+'～'+T(7,-1)],t:[1300,9700,24000,38000],rw:0,tbd:0,end:0,ed:5,it:ARMI[2].it};
   ARMI[3]={nm:['士官計劃 '+T(3,0)+'～'+T(5,-1)+''],t:[13000,76000,150000,310000],t0:[13000,76000,150000,310000],rw:0,tbd:0,end:0,ed:3,
     it:[['gem',['領主寶石最高評分'],70,['點評分'],0],['ham',['鍛造錘'],6000,['個'],0],['🗡️',['英雄專武零件'],12000,['個'],0],['mith',['秘銀'],60000,['個'],0],['troop',['練兵 T9（晉升算差值）'],22,['隻'],0],['troop',['練兵 T10'],30,['隻'],0],['troop',['練兵 T11'],37,['隻'],0]]};
   (function(){var A=ARMI[3],T0=A.t;Object.defineProperty(A,'t',{get:function(){return offCus()||T0}})})();
@@ -2852,7 +2854,7 @@ var ts=$('toSimple');if(ts)ts.textContent=L('簡易版','Simple','Simple','간�
   sEvScr=function(){var k=SV.evt==='shop'?'shop':'combo';return sBack()+'<h2 class="sQ">🎺 號角・驛路旅人・商鋪</h2><div class="sSmall" style="margin-bottom:10px">'+[['combo','📋 每天要做的'],['shop','🏪 冒險商鋪']].map(function(t){return '<button type="button" class="sMini" data-evt="'+t[0]+'"'+(k===t[0]?' style="background:var(--accent-solid);color:var(--on-accent)"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+(k==='shop'?shopHtml():comboHtml())};
   renderOther=function(){navI18n();var b=$('evOther');if(!b)return;b.innerHTML='<section><div class="sec-h"><h2>🎺 崛起的號角＋🧳 驛路旅人</h2></div>'+comboHtml()+'</section><section><div class="sec-h"><h2>🏪 冒險商鋪</h2></div>'+shopHtml()+'</section>'};
 
-  var _axS=axS;axS=function(){var __h=_axS();var __o=__h.replace(/<p[^>]*>\s*💡[^]*?<\/p>/g,'').replace(/<div[^>]*>\s*💡[^]*?<\/div>/g,'').replace(/這一輪士官計劃的積分、箱子還沒跟若若確認（舊資料來自被切到的截圖），先用它試算。/g,'@@AXN@@').replace(/KVK/g,'聯盟對決');var __a2=/軍備競演②/.test(__o);return __o.replace(/@@AXN@@/g,__a2?'軍備競演②沿用上一期的項目和箱子，暫定。12/11 開始後用截圖確認。':'這一輪士官計劃的積分和箱子 12/9 截圖確認（跟 11/11 那期一樣）。')};
+  var _axS=axS;axS=function(){var __h=_axS();var __o=__h.replace(/<p[^>]*>\s*💡[^]*?<\/p>/g,'').replace(/<div[^>]*>\s*💡[^]*?<\/div>/g,'').replace(/這一輪士官計劃的積分、箱子還沒跟若若確認（舊資料來自被切到的截圖），先用它試算。/g,'@@AXN@@').replace(/KVK/g,'聯盟對決');var __a2=/軍備競演②/.test(__o);return __o.replace(/@@AXN@@/g,__a2?'軍備競演②的積分和箱子 12/11 截圖確認（跟 11/27 那期一樣）。':'這一輪士官計劃的積分和箱子 12/9 截圖確認（跟 11/11 那期一樣）。')};
 
   kvD=function(id){if(id==='🗡️')id='wid';var d=[];DAYS.forEach(function(x){if(x.items.some(function(y){return y.id===id}))d.push(x.n)});return d.length?'聯盟對決第 '+d.join('、')+' 天':'聯盟對決沒分'};
   var _axS2=axS;axS=function(){return _axS2().replace(/\s*🦃 = 也算豐饒之主/g,'')};
@@ -2887,10 +2889,12 @@ var ts=$('toSimple');if(ts)ts.textContent=L('簡易版','Simple','Simple','간�
     var box=$('mxPop');if(!box){box=document.createElement('div');box.id='mxPop';$('matrix').parentNode.parentNode.insertBefore(box,$('matrix').parentNode.nextSibling)}box.innerHTML=''};
 
   var OFFRW=[[13000,'10K 麵包 ×35、10K 木材 ×35、10K 石材 ×7、10K 鐵礦 ×2'],[76000,'1K 經驗藥水 ×16、5 分鐘建造／研究／訓練加速 各 ×45'],[150000,'鑽石 ×5,000、10K 麵包 ×280、10K 木材 ×280、10K 石材 ×70'],[310000,'鍛造錘 ×8、傳說討伐技能書 ×5、傳說遠征技能書 ×5、10K 鐵礦 ×14']];
+  var A2RW=[[1300,'10K 麵包 ×35、10K 木材 ×35、10K 石材 ×7、10K 鐵礦 ×2'],[9700,'1K 經驗藥水 ×16、5 分鐘建造／研究／訓練加速 各 ×45'],[24000,'鑽石 ×4,700、10K 麵包 ×280、10K 木材 ×280、10K 石材 ×70'],[38000,'黃金 ×18、傳說討伐技能書 ×5、傳說遠征技能書 ×5、10K 鐵礦 ×14']];
+  var _axS5=axS;axS=function(){var h=_axS5();if(armSel()!==2||offCus())return h;return h+'<div class="sCard"><h3>🎁 軍備競演②箱子（12/11 截圖）</h3>'+A2RW.map(function(r){return '<div style="display:flex;gap:10px;border-top:1px solid var(--line);padding:8px 0"><b style="min-width:70px">'+fmt(r[0])+'</b><span style="font-size:13.5px">'+r[1]+'</span></div>'}).join('')+'<p class="sHint">每個帳號的箱子可能不同。</p></div>'};
   var _axS4=axS;axS=function(){var h=_axS4();if(armSel()!==3||offCus())return h;return h+'<div class="sCard"><h3>🎁 士官計劃箱子（12/9 截圖）</h3>'+OFFRW.map(function(r){return '<div style="display:flex;gap:10px;border-top:1px solid var(--line);padding:8px 0"><b style="min-width:70px">'+fmt(r[0])+'</b><span style="font-size:13.5px">'+r[1]+'</span></div>'}).join('')+'<p class="sHint">每個帳號的箱子可能不同，不一樣就點上面「自己填」。</p></div>'};
   var UPD0=updStr;
-  LOG=[[['12/9（三）'],[['威爾森加碼箱子（200,000／300,000／400,000）一直顯示，等級不夠時鎖著，加「設定威爾森等級」按鈕'],['軍備競演② 的提示文字修正'],['士官計劃分數與箱子確認（12/9 截圖），加上箱子獎勵'],['聯盟對決第 3～6 天分數確認（跟 11/9 那期一樣）']]],[['12/8（二）'],[['照上週的頁面改成聯盟對決週：開場換聯盟對決圖、署名 1610❤️UWS'],['第 2 天分數與箱子（截圖確認，跟 11/9 那期一樣）'],['崛起的號角、驛路旅人：圖示＋進度條，獎勵標在點上'],['完整版行事曆改成時間軸小圖示；多嫖標紅點']]]];
-  UPD=Date.UTC(2026,11,9,8,50);
+  LOG=[[['12/11（五）'],[['第 5 天貿易爭霸：箱子分數確認 100／37,500／75,000／125,000／187,500、威爾森 200,000'],['軍備競演②：積分與箱子 12/11 截圖確認，加上箱子獎勵']]],[['12/9（三）'],[['威爾森加碼箱子（200,000／300,000／400,000）一直顯示，等級不夠時鎖著，加「設定威爾森等級」按鈕'],['軍備競演② 的提示文字修正'],['士官計劃分數與箱子確認（12/9 截圖），加上箱子獎勵'],['聯盟對決第 3～6 天分數確認（跟 11/9 那期一樣）']]],[['12/8（二）'],[['照上週的頁面改成聯盟對決週：開場換聯盟對決圖、署名 1610❤️UWS'],['第 2 天分數與箱子（截圖確認，跟 11/9 那期一樣）'],['崛起的號角、驛路旅人：圖示＋進度條，獎勵標在點上'],['完整版行事曆改成時間軸小圖示；多嫖標紅點']]]];
+  UPD=Date.UTC(2026,11,11,0,50);
   var _aa2=applyAll;applyAll=function(){_aa2();
     $('h1').innerHTML='<img class="tkI" src="'+TKI+'" alt="">聯盟對決計算機';
     $('hdSub').textContent='先拿商旅基本分，再花材料。不管勝負，拿到自己要的箱子就好';
