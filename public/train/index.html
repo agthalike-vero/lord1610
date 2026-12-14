@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>練兵最佳時間版・若若</title>
+<style>
+:root{--bg:#f2f5fa;--card:#ffffff;--tx:#17202f;--mu:#4b586c;--ln:#cfd7e4;--bd:#76849a;--ac:#1f4e85;--acb:#e6eefa;--acx:#ffffff;--ok:#0a6b36;--okb:#e1f5e8;--bad:#b4232a;--badb:#fdeaea;--wn:#7a4a00;--wnb:#fff1cf;--inp:#ffffff;--bar:#2f6fb5;--bar0:#dfe6f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1522;--card:#172131;--tx:#eaf0f8;--mu:#a9b6ca;--ln:#2c3a50;--bd:#8294ad;--ac:#8dbcff;--acb:#1e3250;--acx:#0e1522;--ok:#5fd596;--okb:#143525;--bad:#ff8a8f;--badb:#3b1a1e;--wn:#f2c76b;--wnb:#3a2c10;--inp:#101a29;--bar:#6aa8f2;--bar0:#2a3850}}
+:root[data-theme=dark]{--bg:#0e1522;--card:#172131;--tx:#eaf0f8;--mu:#a9b6ca;--ln:#2c3a50;--bd:#8294ad;--ac:#8dbcff;--acb:#1e3250;--acx:#0e1522;--ok:#5fd596;--okb:#143525;--bad:#ff8a8f;--badb:#3b1a1e;--wn:#f2c76b;--wnb:#3a2c10;--inp:#101a29;--bar:#6aa8f2;--bar0:#2a3850}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px 80px}
+h1{font-size:24px;margin:4px 0 2px;line-height:1.3}
+.sub{color:var(--mu);font-size:15px;margin:0}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:12px 0}
+h2{font-size:19px;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:1.35}
+.qb{background:var(--ac);color:var(--acx);border-radius:8px;padding:0 9px;font-size:15px;font-weight:700;line-height:1.7}
+label,.lb{display:block;font-weight:600;margin:10px 0 4px}
+.hint{color:var(--mu);font-size:15px;margin:4px 0}
+input[type=text],input[type=time],input[type=date],select{width:100%;min-height:48px;padding:8px 10px;border:1.5px solid var(--bd);border-radius:10px;background:var(--inp);color:var(--tx);font:inherit;font-size:18px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 120px;min-width:0}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;margin:6px 0;font-weight:500;cursor:pointer}
+.opt input{width:22px;height:22px;accent-color:var(--ac);flex:none;margin:0}
+.hide{display:none!important}
+.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--ac);background:var(--acb);color:var(--ac);cursor:pointer}
+.btn.sm{min-height:38px;font-size:15px;padding:4px 10px}
+.btn.done{margin-top:12px;width:100%}
+.note{border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px;border:1px solid var(--bd)}
+.note.bad{background:var(--badb);color:var(--bad);border-color:var(--bad)}
+.note.wn{background:var(--wnb);color:var(--wn);border-color:var(--wn)}
+.note.ok{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+.note.in{background:var(--acb);color:var(--tx);border-color:var(--ac)}
+.red{color:var(--bad);font-weight:700}
+.gr{color:var(--ok);font-weight:800}
+.mu{color:var(--mu)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar select{width:auto;flex:1 1 200px;min-height:42px;font-size:16px}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+details.inl summary{font-size:15px;color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--ln);padding:5px 4px;text-align:left;vertical-align:top}
+.sec .sh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;cursor:pointer}
+.chev:after{content:"▾";font-size:20px;color:var(--mu)}
+.sec.col .chev:after{content:"▸"}
+.sec .sum{display:none;font-size:15px;color:var(--mu);margin-top:4px;line-height:1.5}
+.sec.col .sum{display:block}
+.sec.col .sb{display:none}
+.sum b{color:var(--tx)}
+.sb{margin-top:6px}
+.seg{display:flex;gap:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{min-height:44px;padding:4px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--acb);border-color:var(--ac);color:var(--ac)}
+.chip small{display:block;font-size:12.5px;font-weight:600;color:var(--mu)}
+.chip.on small{color:var(--ac)}
+.offg{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;margin-top:6px}
+.offg .h{font-size:13.5px;color:var(--mu);font-weight:700}
+.offg b{font-size:16px}
+.offg input{min-height:44px!important;font-size:17px!important;text-align:center}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.pc{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:3px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;padding:8px 9px 9px;cursor:pointer;min-width:0}
+.pc.on{border-color:var(--ac);background:var(--acb);box-shadow:0 0 0 2px var(--ac)}
+.pc:last-child:nth-child(odd){grid-column:1/-1}
+.pc .pn{font-size:14px;font-weight:800;line-height:1.3}
+.pc .pv{font-size:24px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.pc .pv small{font-size:13px;font-weight:700;color:var(--mu)}
+.pc .pb{height:10px;border-radius:5px;background:var(--bar0);overflow:hidden}
+.pc .pb i{display:block;height:100%;background:var(--bar);border-radius:5px}
+.pc .pl{font-size:13.5px;line-height:1.4;color:var(--tx);word-break:break-word}
+.pc .pl span{display:block}
+.pc .top{display:inline-block;font-size:12px;font-weight:800;background:var(--ok);color:var(--acx);border-radius:999px;padding:0 7px;margin-left:4px;vertical-align:middle}
+.pc .bd2{color:var(--bad);font-weight:700}
+.dt{border:2px solid var(--ac);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.dt .dh{font-size:19px;font-weight:800;margin-bottom:2px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--ln)}
+.kv>span:first-child{color:var(--mu);flex:0 0 auto;max-width:45%}
+.kv>b{text-align:right;min-width:0;word-break:break-word}
+.kv small{display:block;font-weight:500;color:var(--mu);font-size:13px}
+.stps{list-style:none;margin:10px 0 4px;padding:0}
+.stp{display:flex;gap:10px;position:relative;padding:0 0 12px}
+.stp:before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:3px;background:var(--ln)}
+.stp:last-child:before{display:none}
+.stp .sn{flex:0 0 36px;height:36px;border-radius:50%;background:var(--ac);color:var(--acx);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:1}
+.stp .sbd{flex:1;min-width:0;border:2px solid var(--bd);border-radius:12px;padding:6px 10px;background:var(--card);line-height:1.4}
+.stp.past .sbd{border-style:dashed}.stp.past .sn{background:var(--mu)}
+.sti{font-weight:800;font-size:15.5px}
+.stw{font-size:16px;font-weight:800;margin-top:2px}
+.stp small{display:block;font-size:13px;color:var(--mu)}
+.ql{margin:4px 0;font-size:15px;line-height:1.5}
+table.cmp{font-size:13.5px;table-layout:fixed}
+table.cmp th{font-size:13px}
+table.cmp td:first-child,table.cmp th:first-child{width:24%;color:var(--mu)}
+table.cmp tr.sc td{font-weight:800}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tab{flex:1;min-height:60px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;padding:6px;cursor:pointer;line-height:1.3}
+.tab b{display:block;font-size:17px}.tab small{display:block;font-size:12.5px;color:var(--mu)}
+.tab.on{background:var(--acb);border-color:var(--ac)}.tab.on b{color:var(--ac)}
+.sl{display:flex;align-items:center;gap:8px}.sl input[type=range]{flex:1;min-width:0;height:36px;accent-color:var(--ac)}.sl input[type=text]{width:84px;flex:none;text-align:center}
+.w2big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0 4px}
+.w2big div{border:2px solid var(--ac);border-radius:10px;padding:6px;text-align:center;background:var(--acb)}
+.w2big span{display:block;font-size:12.5px;color:var(--mu);font-weight:700}
+.w2big b{display:block;font-size:17px;line-height:1.25;white-space:nowrap}
+.w2big div{min-width:0;padding:6px 3px}
+.bd2{color:var(--bad);font-weight:700}
+.sa{border:2px solid var(--bd);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.sa.s1{border-color:var(--ok);background:var(--okb)}.sa.s2{border-color:var(--ac);background:var(--acb)}
+.sat{font-size:17px;font-weight:800;margin-bottom:2px}
+.sar{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--ln)}
+.sar span{color:var(--mu);font-size:15px;flex:none}.sar b{font-size:17px;text-align:right}
+.sarw{text-align:center;font-weight:800;color:var(--mu);font-size:15px}
+.splash{min-height:100vh;min-height:100dvh;background-color:#1a3f70;background-image:linear-gradient(170deg,#0f2550 0%,#1f4e85 60%,#2b6aa8 100%);color:#ffffff;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.spin{max-width:440px;width:100%;text-align:center}
+.spe{width:150px;height:150px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.spb{display:inline-block;margin:12px 0 4px;background:#fff1cf;color:#5a3600;border-radius:16px;padding:6px 14px;font-weight:800;font-size:15px;line-height:1.4;position:relative}
+.spb:before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff1cf}
+.spt{font-size:32px;margin:8px 0 2px;color:#ffffff}
+.sps{margin:0 0 18px;font-size:16px;color:#dbe7f7}
+.spbtn{display:block;width:100%;margin:10px 0;padding:12px 14px;border-radius:16px;border:2px solid #ffffff;background:transparent;color:#ffffff;font:inherit;text-align:left;cursor:pointer}
+.spbtn b{display:block;font-size:19px}
+.spbtn small{display:block;font-size:14px;color:#dbe7f7;margin-top:2px;line-height:1.4}
+.spbtn.p{background:#ffffff;color:#0f2550;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.spbtn.p small{color:#34496b}
+.spf{margin-top:18px;font-size:13px;color:#c5d6ee;line-height:1.6}
+.modeb{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:var(--acb);border:1.5px solid var(--ac);font-size:15px}
+.modeb b{color:var(--ac)}
+.spe{position:relative}
+.spa{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block}
+.spc{position:absolute;right:-8px;bottom:-6px;width:64px;height:64px;border-radius:50%;background:#1f4e85;border:3px solid #ffffff;display:flex;align-items:center;justify-content:center}
+.hra{display:flex;align-items:center;gap:8px}
+.wm{width:42px;height:42px;border-radius:50%;border:2px solid var(--ac);cursor:pointer;flex:none}
+body.simple .sec{display:none}
+body.simple .sec.open{display:block;border:2px solid var(--ac)}
+body.simple .sec .chev{display:none}
+.cbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.cb{min-height:40px;padding:4px 10px;border:1.5px solid var(--bd);border-radius:20px;background:var(--card);color:var(--tx);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:left}
+.cb .ed{font-size:12px}
+.cb.on{border-color:var(--ac);background:var(--acb);color:var(--ac)}
+.cb.miss{border-color:var(--bad);color:var(--bad);background:var(--badb)}
+.tlx{list-style:none;margin:10px 0 4px;padding:0 0 0 16px;border-left:4px solid var(--ln)}
+.tlx li{position:relative;margin:0 0 12px;padding:6px 10px;border-radius:10px;border:2px solid var(--bd);background:var(--card)}
+.tlx li:before{content:"";position:absolute;left:-27px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--card);border:4px solid var(--bd)}
+.tlx li.c1{border-color:var(--ok)}.tlx li.c1:before{border-color:var(--ok)}
+.tlx li.c2{border-color:var(--ac)}.tlx li.c2:before{border-color:var(--ac)}
+.tlx li.c3:before{border-color:var(--mu)}
+.tlx li.c4{border-style:dashed}
+.tlt{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tlt b{font-size:17px}
+.cdx{font-size:13px;font-weight:800;color:var(--ac);background:var(--acb);border-radius:999px;padding:0 8px;white-space:nowrap}
+.cdx.past{color:var(--mu);background:var(--bar0)}
+.tli{font-weight:800;font-size:15.5px;margin-top:2px}
+.tlx small{display:block;color:var(--mu);font-size:13.5px}
+.tln{margin-top:4px;font-size:13.5px;line-height:1.45;background:var(--wnb);color:var(--wn);border-radius:8px;padding:4px 8px}
+.tlg2{font-size:13px;color:var(--mu)}
+.tlg2 .k{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--bd);vertical-align:middle;margin-right:3px}
+.tlg2 .k.c1{border-color:var(--ok)}.tlg2 .k.c2{border-color:var(--ac)}.tlg2 .k.c3{border-color:var(--mu)}
+.hmini{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:15px;color:var(--mu)}
+.hmini b{color:var(--tx)}
+.vtg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.vtg .chip{min-height:38px;font-size:14px}
+.kv b .cdx,.stw .cdx{margin-left:4px;vertical-align:middle}
+.setb{margin-top:8px;padding:10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card)}
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.srow .sl{flex:0 0 auto;min-width:96px;white-space:nowrap;font-weight:800;font-size:15px}
+.srow .sg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;min-width:0;font-size:15px}
+.srow .chip{min-height:40px;padding:4px 10px;font-size:14.5px}
+.splang{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.splang button{min-height:36px;min-width:44px;border:2px solid #ffffff;border-radius:10px;background:transparent;color:#ffffff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.splang button.on{background:#ffffff;color:#0f2550}
+.splash{position:relative}
+footer{color:var(--mu);font-size:14px;text-align:center;margin:20px 0}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+a.goto{display:inline-flex;align-items:center;min-height:34px;padding:2px 12px;border:1.5px solid var(--bd);border-radius:17px;color:var(--ac);background:var(--card);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="splang"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
+  <div class="spin">
+    <div class="spe"><img src="data:image/jpeg;base64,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" alt="若若頭像" class="spa"><span class="spc" aria-hidden="true"><svg viewBox="0 0 120 120" width="56" height="56"><circle cx="60" cy="64" r="44" fill="#ffffff" stroke="#f2c76b" stroke-width="8"/><rect x="52" y="8" width="16" height="12" rx="3" fill="#f2c76b"/><circle cx="60" cy="64" r="5" fill="#1f4e85"/><path d="M60 64 L60 34" stroke="#1f4e85" stroke-width="7" stroke-linecap="round"/><path d="M60 64 L80 74" stroke="#c2543f" stroke-width="7" stroke-linecap="round"/></svg></span></div>
+    <div class="spb">幾點排官職？幾點開練？<br>幫你算好！</div>
+    <h1 class="spt">練兵最佳時間</h1>
+    <p class="sps">收成日一換日就收成，拿最高分</p>
+    <button type="button" class="spbtn p" data-enter="full"><b>🔰 第一次使用（建議）</b><small>一步一步看懂：五種做法比一比、為什麼這樣排</small></button>
+    <button type="button" class="spbtn" data-enter="simple"><b>⚡ 之後使用</b><small>填好、勾好，直接給時間：排隊、開練</small></button>
+    <p class="spf">至高領主・聯盟對決・KVK 練兵日都能用<br>1610 UWS Xx若若xX 製作</p>
+  </div>
+</div>
+<div class="wrap hide" id="app">
+<header id="top">
+  <div class="hrow"><h1>練兵最佳時間版</h1><img src="data:image/jpeg;base64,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" alt="若若頭像" class="wm" data-home="1"></div>
+  <div class="hmini" id="hdrMini"><span id="miniTxt"></span><button type="button" class="btn sm" data-hdr="open">⚙ 設定</button></div>
+  <div id="hdrBox" class="setb">
+    <div class="srow"><span class="sl">🌐 語言</span><span class="sg"><button type="button" class="chip" data-lang="zh">中文</button><button type="button" class="chip" data-lang="en">EN</button><button type="button" class="chip" data-lang="fr">FR</button></span></div>
+    <div class="srow"><span class="sl">🎨 外觀</span><span class="sg"><button type="button" class="chip" id="themeBtn">自動</button></span></div>
+    <div class="srow"><span class="sl">📘 版本</span><span class="sg"><button type="button" class="chip" data-enter="full" id="vFull">🔰 第一次使用</button><button type="button" class="chip" data-enter="simple" id="vSimple">⚡ 之後使用</button></span></div>
+    <div class="srow"><span class="sl">🕒 時區</span><span class="sg">目前使用時區：<b id="tzNow"></b></span></div>
+    <div class="bar"><select id="tz" aria-label="切換時區"></select><select id="tzOff" class="hide" aria-label="自訂時區"></select></div>
+    <div class="sub" style="margin-top:4px">現在：<b id="clock"></b></div>
+    <button type="button" class="btn sm" data-hdr="close" style="margin-top:8px;width:100%">✓ 設定好了，收起來</button>
+  </div>
+</header>
+
+<div class="modeb"><span>目前：<b id="modeNm"></b></span><button type="button" class="btn sm" data-home="1">🏠 回首頁</button></div>
+<div class="cbar" id="chipsBar"></div>
+<nav class="jump"><a class="goto" data-go="res">⬇ 看結果</a></nav>
+<div id="notices"></div>
+
+<section class="card sec" id="sec-q1">
+  <div class="sh" data-tog="q1"><h2><span class="qb">1</span>活動和目標收成日</h2><span class="chev"></span></div>
+  <div class="sum" id="sum-q1"></div>
+  <div class="sb">
+    <label for="act">活動</label>
+    <select id="act"><option value="sg">至高領主（第 4、6 階段 戰鬥能力提升）</option><option value="duel">聯盟對決（第 4 天 裝備強化）</option><option value="kvk">KVK（第 4 天練兵）</option></select>
+    <div id="wilBox" class="hide"><label for="wil">威爾森等級（積分加成）</label><select id="wil"></select></div>
+    <div class="lb">目標收成日（只列有練兵分的日子）</div>
+    <div class="chips" id="dayChips"></div>
+    <details class="inl" id="calBox"><summary>用日曆選其他日子</summary>
+      <input type="date" id="target" aria-label="目標收成日">
+      <div class="hint">選了沒有練兵分的日子，下面會提醒你。</div>
+    </details>
+    <div class="hint" id="dayInfo"></div>
+    <button class="btn done" data-done="q1" type="button">完成</button>
+  </div>
+</section>
+
+<section class="card sec" id="sec-q2">
+  <div class="sh" data-tog="q2"><h2><span class="qb">2</span>兵階和兵營</h2><span class="chev"></span></div>
+  <div class="sum" id="sum-q2"></div>
+  <div class="sb">
+    <div class="row">
+      <div><label for="tier">練 T 幾</label><select id="tier"></select></div>
+      <div><label for="nb">幾個兵營</label><select id="nb"><option value="3">3 個</option><option value="2">2 個</option><option value="1">1 個</option></select></div>
+    </div>
+    <label for="barr">兵營等級或真金</label>
+    <select id="barr"></select>
+    <div class="hint" id="barrInfo"></div>
+    <div class="hint">三個兵營當作一樣（兵種不影響時間：步兵、騎兵已確認；弓兵待確認）。</div>
+    <button class="btn done" data-done="q2" type="button">完成</button>
+  </div>
+</section>
+
+<section class="card sec" id="sec-q3">
+  <div class="sh" data-tog="q3"><h2><span class="qb">3</span>容量與訓練速度（綠字）</h2><span class="chev"></span></div>
+  <div class="sum" id="sum-q3"></div>
+  <div class="sb">
+    <div class="hint">兵營 → 詳細資訊，照畫面由上往下抄綠字（不含兵營本身）。</div>
+    <label for="capGreen">① 訓練容量（綠字）</label>
+    <input type="text" id="capGreen" inputmode="numeric" autocomplete="off" placeholder="例：808">
+    <label for="green">② 訓練速度（綠字 %）</label>
+    <input type="text" id="green" inputmode="decimal" autocomplete="off" placeholder="例：221.4">
+    <div class="lb">抄的時候，下面這些有開／正在當嗎？（有就勾，會先扣掉）</div>
+    <label class="opt"><input type="checkbox" id="copyCos"><span id="copyCosT"></span></label>
+    <label class="opt"><input type="checkbox" id="copyChan"><span id="copyChanT"></span></label>
+    <label class="opt"><input type="checkbox" id="copyDia"><span>城鎮增益「3000鑽」開著（抄到的容量先 ÷3）</span></label>
+    <div class="hint">戰鬥動員、最強王國這類限時加成這版不算；抄的時候如果開著，請等結束再抄。</div>
+    <div class="note in" id="capInfo"></div>
+    <button class="btn done" data-done="q3" type="button">完成</button>
+  </div>
+</section>
+
+<section class="card sec" id="sec-q4">
+  <div class="sh" data-tog="q4"><h2><span class="qb">4</span>本週官職加成</h2><span class="chev"></span></div>
+  <div class="sum" id="sum-q4"></div>
+  <div class="sb">
+    <div class="hint">官職加成每週不同，照遊戲「官職」畫面填。改了會記住。</div>
+    <div class="offg">
+      <span></span><span class="h">訓練速度 %</span><span class="h">訓練容量</span>
+      <b>參謀長</b><input type="text" id="cosSp" inputmode="decimal" autocomplete="off" aria-label="參謀長訓練速度"><input type="text" id="cosCap" inputmode="numeric" autocomplete="off" aria-label="參謀長訓練容量">
+      <b>總理大臣</b><input type="text" id="chanSp" inputmode="decimal" autocomplete="off" aria-label="總理大臣訓練速度"><input type="text" id="chanCap" inputmode="numeric" autocomplete="off" aria-label="總理大臣訓練容量">
+    </div>
+    <div class="hint">本週：參謀長 +75%、+300；總理大臣 +15%（建造、研究也 +15%，練兵只用訓練速度）。若若 12/14 確認。</div>
+    <div style="margin-top:6px"><button class="btn sm" id="offReset" type="button">回到本週預設</button></div>
+    <button class="btn done" data-done="q4" type="button">完成</button>
+  </div>
+</section>
+
+<section class="card sec" id="sec-q5">
+  <div class="sh" data-tog="q5"><h2><span class="qb">5</span>睡覺時間（選填）</h2><span class="chev"></span></div>
+  <div class="sum" id="sum-q5"></div>
+  <div class="sb">
+    <div class="hint">用目前使用時區的時鐘。填了之後，開練不會排在睡覺時間。</div>
+    <div class="lb">睡覺 → 起床</div>
+    <div class="row"><input type="time" id="sleepFrom" step="900" aria-label="睡覺時間"><input type="time" id="sleepTo" step="900" aria-label="起床時間"></div>
+    <div style="margin-top:6px"><button class="btn sm" id="clrSleep" type="button">清除睡覺時間</button></div>
+    <button class="btn done" data-done="q5" type="button">完成</button>
+  </div>
+</section>
+
+<section class="card sec" id="sec-q6">
+  <div class="sh" data-tog="q6"><h2><span class="qb">6</span>要不要花 3000鑽？</h2><span class="chev"></span></div>
+  <div class="sum" id="sum-q6"></div>
+  <div class="sb">
+    <div class="hint">城鎮增益「3000鑽」：這批數量 ×3、時間 ×3，分數大約變 3 倍。</div>
+    <div class="chips"><button type="button" class="chip" data-dia="yes">💎 要花鑽</button><button type="button" class="chip" data-dia="no">不花鑽</button></div>
+    <button class="btn done" data-done="q6" type="button">完成</button>
+  </div>
+</section>
+
+<div id="results"></div>
+
+<section class="card">
+  <details>
+    <summary>計算方式與待確認</summary>
+    <div class="hint">
+      <p><b>一批的數量</b>＝（平常一批＋官職容量）×（用 3000鑽就 ×3）。平常一批＝兵營容量＋綠字，抄的時候有開的加成先扣掉。</p>
+      <p><b>一批的時間</b>＝每個兵基礎秒數 × 個數 ÷（1＋總速度），秒以下捨去。總速度＝兵營速度＋綠字（扣掉抄時的官職）＋官職速度。</p>
+      <p><b>開練時間</b>＝換日後 7 分 30 秒 − 一批的時間，讓這批在換日後 0～15 分鐘內練好、馬上收成。</p>
+      <p><b>官職</b>：時段每 30 分鐘一格（:00／:30），要在時段內開練；預約從時段前 24 小時開放。</p>
+      <p><b>睡覺</b>：開練時間在睡覺中，先試「睡前開練、睡著時練好、起床換日後再收」；不行就「起床再開練＋加速」。</p>
+      <p><b>加速時數</b>是每個兵營要用的量，3 個兵營要各用一次。</p>
+    </div>
+    <table>
+      <tr><th>項目</th><th>目前怎麼算</th></tr>
+      <tr><td>3000鑽 數量 ×3、時間 ×3</td><td>前置計算的假設（若若 12/14 確認）</td></tr>
+      <tr><td>速度在開練那刻鎖定</td><td>前置計算的假設（若若 12/14 確認）</td></tr>
+      <tr><td>官職加成套用整批</td><td>前置計算的假設（若若 12/14 確認）</td></tr>
+      <tr><td>本週官職數字</td><td>若若 12/14 確認</td></tr>
+      <tr><td>同一天同一人再當官職（階段二）</td><td>待確認</td></tr>
+      <tr><td>KVK 每兵分數</td><td>網路資料，暫定</td></tr>
+      <tr><td>聯盟對決練兵吃威爾森</td><td>推測，待確認（至高領主不吃，已確認）</td></tr>
+      <tr><td>至高領主箱子分數</td><td>上一期實測，暫定</td></tr>
+    </table>
+  </details>
+</section>
+
+<footer>1610 UWS Xx若若xX 製作・<span id="ver"></span></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var I18N={"最佳時間版 v8（詳答倒數）預覽・2026/12/14": ["Best Timing v9 (EN/FR) preview · 2026/12/14", "Meilleur timing v9 (EN/FR) aperçu · 2026/12/14"], " 級": [" lvl", " niv."], "真金 TG": ["Truegold TG", "Truegold TG"], "① 參謀長＋3000鑽": ["① Noble Advisor + 3,000 gems", "① Noble Advisor + 3 000 gemmes"], "② 總理大臣＋3000鑽": ["② Chief Minister + 3,000 gems", "② Chief Minister + 3 000 gemmes"], "③ 參謀長，不用鑽": ["③ Noble Advisor, no gems", "③ Noble Advisor, sans gemmes"], "總理大臣，不用鑽": ["Chief Minister, no gems", "Chief Minister, sans gemmes"], "④ 不排官職＋3000鑽": ["④ No office + 3,000 gems", "④ Sans poste + 3 000 gemmes"], "⑤ 不排官職，不用鑽": ["⑤ No office, no gems", "⑤ Sans poste, sans gemmes"], "至高領主": ["Strongest Governor", "Strongest Governor"], "聯盟對決": ["Alliance Brawl", "Alliance Brawl"], "中文": ["中文", "中文"], "（": [" (", " ("], "）": [")", ")"], "今天": ["today", "aujourd'hui"], "明天": ["tomorrow", "demain"], "後天": ["in 2 days", "après-demain"], " 小時": [" h", " h"], " 分": [" min", " min"], "時": ["h", " h "], "分": ["m", "min"], " 時 ": ["h ", " h "], " 分 ": ["m ", " min "], " 秒": ["s", " s"], "自動：": ["Auto: ", "Auto : "], "台灣": ["Taiwan", "Taïwan"], "遊戲時間 UTC": ["Game time UTC", "Heure du jeu UTC"], "自訂": ["Custom", "Personnalisé"], "參謀長": ["Noble Advisor", "Noble Advisor"], "總理大臣": ["Chief Minister", "Chief Minister"], "第 ": ["Stage ", "Étape "], " 階段": ["", ""], "第 4 天": ["Day 4", "Jour 4"], "第 4 階段": ["Stage 4", "Étape 4"], "第 6 階段": ["Stage 6", "Étape 6"], "不是第 4、6 階段": ["not Stage 4 or 6", "ni l'étape 4 ni l'étape 6"], "不是第 4 天": ["not Day 4", "pas le jour 4"], "第 4 天（日期待確認）": ["Day 4 (date to be confirmed)", "Jour 4 (date à confirmer)"], "請先在 1 選目標收成日。": ["Please pick a collection day in 1 first.", "Choisissez d'abord le jour de récolte (1)."], "請在 3 填訓練速度綠字（例：221.4）。": ["Please enter the green training speed in 3 (e.g. 221.4).", "Entrez la vitesse d'entraînement verte en 3 (ex. 221.4)."], "請在 3 填訓練容量綠字（例：808）。": ["Please enter the green training capacity in 3 (e.g. 808).", "Entrez la capacité d'entraînement verte en 3 (ex. 808)."], "這個收成日已經過了，請改選下一個。": ["This collection day has passed. Please pick the next one.", "Ce jour de récolte est passé. Choisissez le suivant."], "這個兵階的分數待確認。": ["Points for this tier are not confirmed yet.", "Les points de ce niveau ne sont pas encore confirmés."], "<optgroup label=\"真金兵營\">": ["<optgroup label=\"Truegold barracks\">", "<optgroup label=\"Caserne Truegold\">"], "（速度 ": [" (speed ", " (vitesse "], "<\/optgroup><optgroup label=\"一般等級\">": ["<\/optgroup><optgroup label=\"Regular levels\">", "<\/optgroup><optgroup label=\"Niveaux normaux\">"], " 級（速度 ": [" lvl (speed ", " niv. (vitesse "], "（+": [" (+", " (+"], "%）": ["%)", "%)"], "自動（跟著裝置）": ["Auto (follow device)", "Auto (selon l'appareil)"], "遊戲時間（UTC）": ["Game time (UTC)", "Heure du jeu (UTC)"], "自動": ["Auto", "Auto"], "淺色": ["Light", "Clair"], "深色": ["Dark", "Sombre"], "<\/b>・": ["<\/b> · ", "<\/b> · "], "・": [" · ", " · "], "現在 ": ["Now ", "Maintenant "], "（今天）": [" (today)", " (aujourd'hui)"], "<small>遊戲日 ": ["<small>Game day ", "<small>Jour du jeu "], "）<\/small><\/button>": ["<\/small><\/button>", "<\/small><\/button>"], "KVK 下一次的第 4 天日期還沒確認，請用日曆選。": ["The next KvK Day 4 date is not confirmed yet. Please use the calendar.", "La date du prochain jour 4 de KvK n'est pas encore confirmée. Utilisez le calendrier."], "目前沒有可選的日子，請用日曆選。": ["No day available. Please use the calendar.", "Aucun jour disponible. Utilisez le calendrier."], "換日（遊戲 0 點）＝ <b>": ["Daily reset (game 00:00) = <b>", "Reset quotidien (jeu 00:00) = <b>"], "<\/b>（": ["<\/b> (", "<\/b> ("], "）<br>第一波要在 <b>": [")<br>The first wave must finish and be collected <b>", ")<br>La première vague doit être prête et récoltée <b>"], "～": ["–", "–"], "<\/b> 練好收成。": ["<\/b>.", "<\/b>."], "<br><span class=\"red\">⚠️ 這天": ["<br><span class=\"red\">⚠️ This day is ", "<br><span class=\"red\">⚠️ Ce jour est "], "，練兵可能不算分。<\/span>": [": training may not score.<\/span>", " : l’entraînement ne rapporte peut-être pas de points.<\/span>"], "兵營速度 <b>": ["Barracks speed <b>", "Vitesse de la caserne <b>"], "<\/b>、兵營容量 <b>": ["<\/b>, barracks capacity <b>", "<\/b>, capacité de la caserne <b>"], "<\/b>（自動帶入）・T": ["<\/b> (auto) · T", "<\/b> (auto) · T"], " 每個兵 <b>": [" per troop <b>", " par soldat <b>"], " 秒<\/b>": [" s<\/b>", " s<\/b>"], "正在當參謀長（速度扣 ": ["Was Noble Advisor (speed −", "Était Noble Advisor (vitesse −"], "%、容量扣 ": ["%, capacity −", "%, capacité −"], "正在當總理大臣（速度扣 ": ["Was Chief Minister (speed −", "Était Chief Minister (vitesse −"], "、容量扣 ": [", capacity −", ", capacité −"], "容量：兵營 <b>": ["Capacity: barracks <b>", "Capacité : caserne <b>"], "<\/b> ＋ 綠字 <b>": ["<\/b> + green <b>", "<\/b> + vert <b>"], "<\/b> ＝ <b>": ["<\/b> = <b>", "<\/b> = <b>"], " ＝ 平常一批 <b>": [" = normal batch <b>", " = lot normal <b>"], "<\/b> 個／營": ["<\/b> per barracks", "<\/b> par caserne"], "填了容量綠字，這裡會顯示平常一批幾個。": ["Enter the green capacity to see your normal batch size.", "Entrez la capacité verte pour voir la taille du lot normal."], "<br>速度：兵營 ": ["<br>Speed: barracks ", "<br>Vitesse : caserne "], " ＋ 綠字 ": [" + green ", " + vert "], "（已扣官職）": [" (office removed)", " (poste retiré)"], " ＝ <b>": [" = <b>", " = <b>"], "%<\/b>（不含官職）": ["%<\/b> (without office)", "%<\/b> (sans poste)"], " 威爾森 Lv.": [" Wilson Lv.", " Wilson Nv."], "，": [", ", ", "], "）<\/b>": [")<\/b>", ")<\/b>"], "<span class=\"red\">還沒選日子<\/span>": ["<span class=\"red\">No day picked<\/span>", "<span class=\"red\">Aucun jour choisi<\/span>"], "<\/b>、<b>": ["<\/b>, <b>", "<\/b>, <b>"], "<\/b> 個兵營": ["<\/b> barracks", "<\/b> caserne(s)"], "平常一批 <b>": ["Normal batch <b>", "Lot normal <b>"], "<\/b> 個": ["<\/b>", "<\/b>"], "<span class=\"red\">還沒填容量<\/span>": ["<span class=\"red\">Capacity missing<\/span>", "<span class=\"red\">Capacité manquante<\/span>"], "，速度 ": [", speed ", ", vitesse "], "<span class=\"red\">還沒填<\/span>": ["<span class=\"red\">Missing<\/span>", "<span class=\"red\">Manquant<\/span>"], "參謀長 <b>+": ["Noble Advisor <b>+", "Noble Advisor <b>+"], "%、+": ["%, +", "%, +"], "<\/b>；總理大臣 <b>+": ["<\/b>; Chief Minister <b>+", "<\/b> ; Chief Minister <b>+"], "、+": [", +", ", +"], "睡覺 <b>": ["Sleep <b>", "Sommeil <b>"], "沒填": ["Not set", "Non renseigné"], "<b>💎 要花鑽<\/b>": ["<b>💎 Use gems<\/b>", "<b>💎 Avec gemmes<\/b>"], "<b>不花鑽<\/b>": ["<b>No gems<\/b>", "<b>Sans gemmes<\/b>"], "<span class=\"red\">還沒選<\/span>": ["<span class=\"red\">Not chosen<\/span>", "<span class=\"red\">Pas choisi<\/span>"], "🔰 第一次使用（解釋版）": ["🔰 First time (explained)", "🔰 Première fois (expliqué)"], "⚡ 之後使用（最簡易）": ["⚡ Quick use (simplest)", "⚡ Utilisation rapide (simple)"], "<div class=\"note wn\">同時勾了參謀長和總理大臣，請確認。<\/div>": ["<div class=\"note wn\">Both Noble Advisor and Chief Minister are ticked. Please check.<\/div>", "<div class=\"note wn\">Noble Advisor et Chief Minister sont cochés tous les deux. Vérifiez.<\/div>"], " 時段": [" slot", " créneau"], " 開練": [" start", " lancement"], "現在就能預約": ["Booking open now", "Réservation ouverte"], " 起預約": [" booking opens", " ouverture réservation"], "📋 不用預約": ["📋 No booking", "📋 Pas de réservation"], "<span class=\"bd2\">⚡ 加速 ": ["<span class=\"bd2\">⚡ Speedups ", "<span class=\"bd2\">⚡ Accélérations "], "⚡ 零加速": ["⚡ No speedups", "⚡ Aucune accélération"], "<div class=\"ql\">🎁 第 ": ["<div class=\"ql\">🎁 Stage ", "<div class=\"ql\">🎁 Coffres étape "], " 階段箱子（暫定 ": [" boxes (provisional ", " (provisoire "], "／": [" / ", " / "], "）：練兵這項就": ["): training alone reaches ", ") : l’entraînement seul atteint "], "到第 <b>": ["box <b>", "le coffre <b>"], "<\/b> 箱": ["<\/b>", "<\/b>"], "，第 ": [", box ", ", coffre "], " 箱還差 ": [" still needs ", " : encore "], "（4 箱滿了）": [" (all 4 boxes)", " (les 4 coffres)"], "還沒到第 1 箱，差 ": ["not box 1 yet, needs ", "pas encore le coffre 1, il manque "], "\" data-vt=\"showU\">🌐 遊戲 UTC 時間：": ["\" data-vt=\"showU\">🌐 Game UTC time: ", "\" data-vt=\"showU\">🌐 Heure UTC du jeu : "], "顯示": ["shown", "affichée"], "不顯示": ["hidden", "masquée"], "\" data-vt=\"showCd\">⏳ 倒數：": ["\" data-vt=\"showCd\">⏳ Countdown: ", "\" data-vt=\"showCd\">⏳ Compte à rebours : "], "<div class=\"ql\">🏆 最高分 <b>": ["<div class=\"ql\">🏆 Top score <b>", "<div class=\"ql\">🏆 Score max <b>"], "<\/b>＝": ["<\/b> = ", "<\/b> = "], " 個 × ": [" × ", " × "], " 營 × ": [" barracks × ", " casernes × "], " 分<\/div>": [" pts<\/div>", " pts<\/div>"], "<div class=\"note bad\">原本的開練時間已經過了。現在開練，每個兵營要加速 <b>": ["<div class=\"note bad\">The ideal start time has passed. Starting now, each barracks needs <b>", "<div class=\"note bad\">L’heure de lancement idéale est passée. En lançant maintenant, chaque caserne a besoin de <b>"], " 營共 ": [" barracks total ", " casernes au total "], "，才能在換日後 15 分鐘內練好。<\/div>": [" of speedups to finish within 15 min after reset.<\/div>", " d’accélérations pour finir dans les 15 min après le reset.<\/div>"], "<div class=\"note wn\">理想開練時間在你睡覺中，改成起床後開練，每個兵營要加速 <b>": ["<div class=\"note wn\">The ideal start time is while you sleep, so start after waking. Each barracks needs <b>", "<div class=\"note wn\">L’heure idéale tombe pendant votre sommeil : lancez au réveil. Chaque caserne a besoin de <b>"], "。<\/div>": [" of speedups.<\/div>", " d’accélérations.<\/div>"], "<div class=\"note in\">不想用加速：也可以 <b>": ["<div class=\"note in\">No speedups? You can also start at <b>", "<div class=\"note in\">Sans accélération : vous pouvez aussi lancer à <b>"], "<\/b> 睡前開練": ["<\/b> before bed", "<\/b> avant de dormir"], "（時段 ": [" (slot ", " (créneau "], "，<b>": [", ready at <b>", ", prêt à <b>"], "<\/b> 練好。但那時你醒著，要忍 ": ["<\/b>. But you will be awake then: wait ", "<\/b>. Mais vous serez réveillé : attendez "], " 不收，等到 ": [" without collecting, until after reset at ", " sans récolter, jusqu’après le reset de "], " 換日後才收，按到就沒分。<\/div>": [". Collect too early = no points.<\/div>", ". Récolter trop tôt = 0 point.<\/div>"], "<div class=\"note ok\">理想開練時間在你睡覺中，改成睡前開練：練好時你還在睡，起床（": ["<div class=\"note ok\">The ideal start time is while you sleep, so start before bed: it finishes while you sleep. Collect after waking (after reset at ", "<div class=\"note ok\">L’heure idéale tombe pendant votre sommeil : lancez avant de dormir, ça finit pendant la nuit. Récoltez au réveil (après le reset de "], " 換日後）再收就好，零加速。<\/div>": ["). No speedups.<\/div>", "). Aucune accélération.<\/div>"], "<div class=\"kv\"><span>每個兵營一批<\/span><b>": ["<div class=\"kv\"><span>Batch per barracks<\/span><b>", "<div class=\"kv\"><span>Lot par caserne<\/span><b>"], " 個": [" troops", " soldats"], "（含 3000鑽 ×3）": [" (incl. 3,000 gems ×3)", " (avec 3 000 gemmes ×3)"], "<div class=\"kv\"><span>總速度<\/span><b>": ["<div class=\"kv\"><span>Total speed<\/span><b>", "<div class=\"kv\"><span>Vitesse totale<\/span><b>"], "（含": [" (incl. ", " (avec "], "<div class=\"kv\"><span>這批要練<\/span><b>": ["<div class=\"kv\"><span>Training time<\/span><b>", "<div class=\"kv\"><span>Durée<\/span><b>"], "<div class=\"kv\"><span>🏅 官職時段（": ["<div class=\"kv\"><span>🏅 Office slot (", "<div class=\"kv\"><span>🏅 Créneau ("], "）<\/span><b>": [")<\/span><b>", ")<\/span><b>"], "<div class=\"kv\"><span>📋 預約開放（開練前 24 小時）<\/span><b>": ["<div class=\"kv\"><span>📋 Booking opens (24 h before)<\/span><b>", "<div class=\"kv\"><span>📋 Réservation (24 h avant)<\/span><b>"], "現在就能預約<small>時段還有空的話<\/small>": ["Booking open now<small>if the slot is still free<\/small>", "Réservation ouverte<small>si le créneau est libre<\/small>"], "<div class=\"kv\"><span>⏰ 開練<\/span><b>": ["<div class=\"kv\"><span>⏰ Start<\/span><b>", "<div class=\"kv\"><span>⏰ Lancement<\/span><b>"], "<div class=\"kv\"><span>可開練範圍<\/span><b>": ["<div class=\"kv\"><span>Start window<\/span><b>", "<div class=\"kv\"><span>Fenêtre de lancement<\/span><b>"], "<small>這段內開練都會在換日後 0～15 分鐘練好<\/small><\/b><\/div>": ["<small>Starting in this window finishes 0–15 min after reset<\/small><\/b><\/div>", "<small>Lancer dans cette fenêtre = prêt 0–15 min après le reset<\/small><\/b><\/div>"], "<div class=\"kv\"><span>⚡ 加速<\/span><b>": ["<div class=\"kv\"><span>⚡ Speedups<\/span><b>", "<div class=\"kv\"><span>⚡ Accélérations<\/span><b>"], "每營 ": ["Per barracks ", "Par caserne "], "0（零加速）": ["0 (none)", "0 (aucune)"], "<div class=\"kv\"><span>📦 練好<\/span><b>": ["<div class=\"kv\"><span>📦 Ready<\/span><b>", "<div class=\"kv\"><span>📦 Prêt<\/span><b>"], "預約官職：": ["Book office: ", "Réserver le poste : "], "時段 ": ["Slot ", "Créneau "], "（只能提前 24 小時預約，要搶）": [" (booking opens only 24 h ahead, be quick)", " (réservation 24 h avant seulement, soyez rapide)"], "開 3000鑽（城鎮增益）": ["Turn on the 3,000-gem buff", "Activer le bonus 3 000 gemmes"], "開練時一起開，數量 ×3、時間 ×3": ["Turn it on when you start: troops ×3, time ×3", "À activer au lancement : soldats ×3, durée ×3"], "開練 ": ["Start ", "Lancer "], " 個／營": [" per barracks", " par caserne"], "要在官職時段內，": ["within the office slot, ", "dans le créneau du poste, "], "開練後每營用加速 ": ["then speed up each barracks ", "puis accélérer chaque caserne "], "不用加速": ["no speedups", "sans accélération"], "練好了，先別收": ["Ready — do not collect yet", "Prêt — ne récoltez pas encore"], "等換日後再收": ["Wait until after the reset", "Attendez après le reset"], "換日後收成，領分數": ["Collect after reset, get points", "Récoltez après le reset, points gagnés"], "換日 ": ["Reset ", "Reset "], " 之間收": [" — collect in this window", " — récoltez dans cette fenêtre"], "（醒來再收也可以）": [" (or later when you wake up)", " (ou plus tard au réveil)"], "<div class=\"hint\">💡 總理大臣只加速度、不加容量：分數跟「④ 不排官職＋3000鑽」一樣，差別是這批少練 ": ["<div class=\"hint\">💡 Chief Minister adds speed only, not capacity: same score as \"④ No office + 3,000 gems\"; the difference is this batch trains ", "<div class=\"hint\">💡 Chief Minister ajoute seulement de la vitesse, pas de capacité : même score que « ④ Sans poste + 3 000 gemmes » ; la différence : ce lot dure "], "。好處是開練時間晚一點、比較好配合作息。<\/div>": [" less. Upside: you can start later and fit your schedule.<\/div>", " de moins. Avantage : lancer plus tard, plus facile à caser.<\/div>"], "<button class=\"btn\" type=\"button\" data-copy=\"1\" style=\"width:100%;margin-top:8px\">📋 複製作法提醒自己<\/button>": ["<button class=\"btn\" type=\"button\" data-copy=\"1\" style=\"width:100%;margin-top:8px\">📋 Copy plan as a reminder<\/button>", "<button class=\"btn\" type=\"button\" data-copy=\"1\" style=\"width:100%;margin-top:8px\">📋 Copier le plan en mémo<\/button>"], "開三千鑽＋": ["3,000 gems + ", "3 000 gemmes + "], "練兵｜": ["Training | ", "Entraînement | "], "｜": [" | ", " | "], " 預約：": [" book: ", " réserver : "], "開練": ["start", "lancer"], "（每營加速 ": [" (speed up each barracks ", " (accélérer chaque caserne "], " 收成": [" collect", " récolter"], "（時區 ": ["(Time zone ", "(Fuseau "], "就是現在": ["now", "maintenant"], "已過": ["passed", "passé"], "還有 ": ["in ", "dans "], " 天 ": ["d ", " j "], " 小時 ": ["h ", " h "], "<h2>答案<\/h2><div class=\"note wn\">請在上面按「💎 花鑽？」選要不要花 3000鑽。<\/div><\/section>": ["<h2>Answer<\/h2><div class=\"note wn\">Tap \"💎 Gems?\" above to choose whether to use the 3,000-gem buff.<\/div><\/section>", "<h2>Réponse<\/h2><div class=\"note wn\">Touchez « 💎 Gemmes ? » en haut pour choisir le bonus 3 000 gemmes.<\/div><\/section>"], "\" data-ans=\"short\"><b>簡答<\/b><small>時間軸＋倒數<\/small><\/button><button type=\"button\" class=\"tab": ["\" data-ans=\"short\"><b>Short<\/b><small>Timeline + countdown<\/small><\/button><button type=\"button\" class=\"tab", "\" data-ans=\"short\"><b>Court<\/b><small>Frise + compte à rebours<\/small><\/button><button type=\"button\" class=\"tab"], "\" data-ans=\"long\"><b>詳答<\/b><small>每個選擇的細節<\/small><\/button><\/div>": ["\" data-ans=\"long\"><b>Detailed<\/b><small>Details of each choice<\/small><\/button><\/div>", "\" data-ans=\"long\"><b>Détaillé<\/b><small>Détail de chaque choix<\/small><\/button><\/div>"], "搶不到這格，也可以搶晚一點的參謀長時段（要加速）：": ["Missed this slot? A later Noble Advisor slot also works (needs speedups): ", "Créneau raté ? Un créneau Noble Advisor plus tard marche aussi (avec accélérations) : "], " 時段 每營加速 ": [" slot: speed up each barracks ", " : accélérer chaque caserne "], "、": [", ", ", "], "。搶到更早的時段也可以，不用加速，練好先別收、換日後再收。不想加速 → 改排總理大臣。": [". An earlier slot also works with no speedups: do not collect until after reset. No speedups wanted → book Chief Minister.", ". Un créneau plus tôt marche aussi sans accélération : ne récoltez qu’après le reset. Pas d’accélération → réservez Chief Minister."], "🥇 搶參謀長": ["🥇 Book Noble Advisor", "🥇 Réserver Noble Advisor"], "（現在就能搶）": [" (booking open now)", " (réservation ouverte)"], "🥈 沒搶到 → 搶總理大臣": ["🥈 Missed → book Chief Minister", "🥈 Raté → réserver Chief Minister"], "・分數跟不排官職一樣，只是能晚一點開練": [" · same score as no office, you just start a bit later", " · même score que sans poste, juste un lancement plus tard"], "🥇 參謀長：": ["🥇 Noble Advisor: ", "🥇 Noble Advisor : "], "每營加速 ": ["speed up each barracks ", "accélérer chaque caserne "], "🥈 總理大臣：": ["🥈 Chief Minister: ", "🥈 Chief Minister : "], "🥉 都沒排到：最晚開練": ["🥉 No office booked: latest start", "🥉 Aucun poste : lancement au plus tard"], "開三千鑽＋開練・": ["3,000 gems + start · ", "3 000 gemmes + lancer · "], "換日收成": ["Collect after reset", "Récolter après le reset"], "💎 花鑽": ["💎 Gems", "💎 Gemmes"], "不花鑽": ["No gems", "Sans gemmes"], "・換日 ": [" · reset ", " · reset "], "<div class=\"tlg2\"><span class=\"k c1\"><\/span>參謀長　<span class=\"k c2\"><\/span>總理大臣　<span class=\"k c3\"><\/span>不排官職<\/div>": ["<div class=\"tlg2\"><span class=\"k c1\"><\/span>Noble Advisor&nbsp;&nbsp;<span class=\"k c2\"><\/span>Chief Minister&nbsp;&nbsp;<span class=\"k c3\"><\/span>No office<\/div>", "<div class=\"tlg2\"><span class=\"k c1\"><\/span>Noble Advisor&nbsp;&nbsp;<span class=\"k c2\"><\/span>Chief Minister&nbsp;&nbsp;<span class=\"k c3\"><\/span>Sans poste<\/div>"], "<button class=\"btn\" type=\"button\" data-copys=\"1\" style=\"width:100%;margin-top:10px\">📋 複製作法提醒自己<\/button>": ["<button class=\"btn\" type=\"button\" data-copys=\"1\" style=\"width:100%;margin-top:10px\">📋 Copy plan as a reminder<\/button>", "<button class=\"btn\" type=\"button\" data-copys=\"1\" style=\"width:100%;margin-top:10px\">📋 Copier le plan en mémo<\/button>"], "<div class=\"ql bd2\">⚡ 開練後每營要加速 ": ["<div class=\"ql bd2\">⚡ After starting, speed up each barracks ", "<div class=\"ql bd2\">⚡ Après le lancement, accélérer chaque caserne "], "<div class=\"sar\"><span>📋 排隊<\/span><b>": ["<div class=\"sar\"><span>📋 Book<\/span><b>", "<div class=\"sar\"><span>📋 Réserver<\/span><b>"], "現在就去搶": ["Book it now", "Réservez maintenant"], "<div class=\"sar\"><span>🏅 時段<\/span><b>": ["<div class=\"sar\"><span>🏅 Slot<\/span><b>", "<div class=\"sar\"><span>🏅 Créneau<\/span><b>"], "<div class=\"sar\"><span>⏰ 開練<\/span><b>": ["<div class=\"sar\"><span>⏰ Start<\/span><b>", "<div class=\"sar\"><span>⏰ Lancer<\/span><b>"], "<div class=\"sar\"><span>⏰ 最晚開練<\/span><b>": ["<div class=\"sar\"><span>⏰ Latest start<\/span><b>", "<div class=\"sar\"><span>⏰ Au plus tard<\/span><b>"], "<div class=\"sar\"><span>📦 練好<\/span><b>": ["<div class=\"sar\"><span>📦 Ready<\/span><b>", "<div class=\"sar\"><span>📦 Prêt<\/span><b>"], "<div class=\"ql\">🪖 每營一批 ": ["<div class=\"ql\">🪖 Batch per barracks ", "<div class=\"ql\">🪖 Lot par caserne "], " 個・要練 ": [" · trains ", " · durée "], "<div class=\"ql\">💎 開練時一起開 3000鑽<\/div>": ["<div class=\"ql\">💎 Turn on the 3,000-gem buff when you start<\/div>", "<div class=\"ql\">💎 Activez le bonus 3 000 gemmes au lancement<\/div>"], "<div class=\"ql\">💤 你睡著時練好，換日後再收<\/div>": ["<div class=\"ql\">💤 Finishes while you sleep; collect after reset<\/div>", "<div class=\"ql\">💤 Prêt pendant votre sommeil ; récoltez après le reset<\/div>"], "<div class=\"ql bd2\">原本的時間已經過了<\/div>": ["<div class=\"ql bd2\">The original time has passed<\/div>", "<div class=\"ql bd2\">L’heure prévue est passée<\/div>"], " 分＝": [" pts = ", " pts = "], " 分<\/div><\/div>": [" pts<\/div><\/div>", " pts<\/div><\/div>"], "🥇 第一選擇：排參謀長": ["🥇 Choice 1: book Noble Advisor", "🥇 Choix 1 : réserver Noble Advisor"], "<div class=\"sa\"><div class=\"sat\">搶到晚一點的參謀長時段<\/div>": ["<div class=\"sa\"><div class=\"sat\">Got a later Noble Advisor slot<\/div>", "<div class=\"sa\"><div class=\"sat\">Créneau Noble Advisor plus tard<\/div>"], "<\/span><b>每營加速 ": ["<\/span><b>Speed up each barracks ", "<\/span><b>Accélérer chaque caserne "], "<div class=\"hint\">分數一樣是 ": ["<div class=\"hint\">Same score: ", "<div class=\"hint\">Même score : "], "。不想加速就改排總理大臣。<\/div><\/div>": [". No speedups wanted → book Chief Minister.<\/div><\/div>", ". Pas d’accélération → réservez Chief Minister.<\/div><\/div>"], "<div class=\"sarw\">搶不到參謀長 ⬇<\/div>": ["<div class=\"sarw\">Missed Noble Advisor ⬇<\/div>", "<div class=\"sarw\">Noble Advisor raté ⬇<\/div>"], "🥈 第二選擇：排總理大臣": ["🥈 Choice 2: book Chief Minister", "🥈 Choix 2 : réserver Chief Minister"], "<div class=\"hint\">總理大臣不加容量，分數跟不排官職一樣，好處是可以晚 ": ["<div class=\"hint\">Chief Minister adds no capacity, so the score equals no office; upside: you can start ", "<div class=\"hint\">Chief Minister n’ajoute pas de capacité, donc même score que sans poste ; avantage : lancer "], " 開練。<\/div>": [" later.<\/div>", " plus tard.<\/div>"], "<div class=\"sarw\">都沒排到 ⬇<\/div>": ["<div class=\"sarw\">No office booked ⬇<\/div>", "<div class=\"sarw\">Aucun poste ⬇<\/div>"], "🥉 不排官職": ["🥉 No office", "🥉 Sans poste"], "<div class=\"sa\"><div class=\"sar\"><span>📦 收成<\/span><b>": ["<div class=\"sa\"><div class=\"sar\"><span>📦 Collect<\/span><b>", "<div class=\"sa\"><div class=\"sar\"><span>📦 Récolter<\/span><b>"], "<\/b><\/div><div class=\"ql\">換日後馬上收，第一波分數就拿到了。<\/div><\/div>": ["<\/b><\/div><div class=\"ql\">Collect right after reset to get the first-wave points.<\/div><\/div>", "<\/b><\/div><div class=\"ql\">Récoltez juste après le reset pour les points de la 1re vague.<\/div><\/div>"], "<div class=\"hint\">想看五種做法比一比：按「🏠 回首頁」→「第一次使用」。<\/div>": ["<div class=\"hint\">To compare all five plans: tap \"🏠 Home\" → \"First time\".<\/div>", "<div class=\"hint\">Pour comparer les cinq plans : « 🏠 Accueil » → « Première fois ».<\/div>"], "・威爾森 Lv.": [" · Wilson Lv.", " · Wilson Nv."], "選活動和收成日": ["Pick event and day", "Choisir l’événement et le jour"], " 個兵營": [" barracks", " casernes"], "一批 ": ["Batch ", "Lot "], " 個・速度 ": [" · speed ", " · vitesse "], "填容量、速度綠字": ["Enter green capacity and speed", "Entrer capacité et vitesse vertes"], "官職：參謀長 +": ["Offices: Noble Advisor +", "Postes : Noble Advisor +"], "%／+": ["% / +", "% / +"], "、總理大臣 +": [", Chief Minister +", ", Chief Minister +"], "睡覺 ": ["Sleep ", "Sommeil "], "睡覺：沒填": ["Sleep: not set", "Sommeil : non renseigné"], "💎 花 3000鑽": ["💎 3,000 gems", "💎 3 000 gemmes"], "💎 花鑽？": ["💎 Gems?", "💎 Gemmes ?"], " 參謀長": [" Noble Advisor", " Noble Advisor"], "沒搶到：": ["Missed: ", "Raté : "], " 總理大臣 → ": [" Chief Minister → ", " Chief Minister → "], "都沒排到：最晚 ": ["No office: latest ", "Sans poste : au plus tard "], "<div class=\"hint\">上面填完就會出現。<\/div>": ["<div class=\"hint\">Fill in the questions above to see the result.<\/div>", "<div class=\"hint\">Remplissez les questions ci-dessus pour voir le résultat.<\/div>"], "<div class=\"hint\">上面填完就會出現。<\/div><\/section>": ["<div class=\"hint\">Fill in the questions above to see the result.<\/div><\/section>", "<div class=\"hint\">Remplissez les questions ci-dessus pour voir le résultat.<\/div><\/section>"], "<div class=\"note in\">收成日已經換日了，第一波的前置計算用不到了。請改選下一個收成日。<\/div><\/section>": ["<div class=\"note in\">The collection day has already reset; the first-wave plan no longer applies. Please pick the next collection day.<\/div><\/section>", "<div class=\"note in\">Le jour de récolte est déjà commencé ; le plan de 1re vague ne s’applique plus. Choisissez le prochain jour.<\/div><\/section>"], "<h2>五種做法：第一波收成<\/h2>": ["<h2>Five plans: first-wave collection<\/h2>", "<h2>Cinq plans : récolte de la 1re vague<\/h2>"], "<\/b>・換日 <b>": ["<\/b> · reset <b>", "<\/b> · reset <b>"], "）。點圖卡看細節。<\/div>": ["). Tap a card for details.<\/div>", "). Touchez une carte pour le détail.<\/div>"], "<span class=\"top\">最高<\/span>": ["<span class=\"top\">Best<\/span>", "<span class=\"top\">Max<\/span>"], " <small>分<\/small><\/span><span class=\"pb\"><i style=\"width:": [" <small>pts<\/small><\/span><span class=\"pb\"><i style=\"width:", " <small>pts<\/small><\/span><span class=\"pb\"><i style=\"width:"], "<div class=\"note in\">看懂了？下次從首頁按「⚡ 之後使用」，填好就直接給時間。<\/div>": ["<div class=\"note in\">Got it? Next time tap \"⚡ Quick use\" on the home page and get the times right away.<\/div>", "<div class=\"note in\">Compris ? La prochaine fois, touchez « ⚡ Utilisation rapide » sur l’accueil pour avoir les heures tout de suite.<\/div>"], "<details class=\"inl\"><summary>五種一起比（表格）<\/summary><table class=\"cmp\"><tr><th><\/th>": ["<details class=\"inl\"><summary>Compare all five (table)<\/summary><table class=\"cmp\"><tr><th><\/th>", "<details class=\"inl\"><summary>Comparer les cinq (tableau)<\/summary><table class=\"cmp\"><tr><th><\/th>"], "<tr class=\"sc\"><td>分數<\/td>": ["<tr class=\"sc\"><td>Score<\/td>", "<tr class=\"sc\"><td>Score<\/td>"], "<tr><td>一批（每營）<\/td>": ["<tr><td>Batch (each)<\/td>", "<tr><td>Lot (chacune)<\/td>"], "<tr><td>開練<\/td>": ["<tr><td>Start<\/td>", "<tr><td>Lancer<\/td>"], "<tr><td>預約開放<\/td>": ["<tr><td>Booking<\/td>", "<tr><td>Réserv.<\/td>"], "現在": ["now", "maint."], "－": ["–", "–"], "<tr><td>加速／營<\/td>": ["<tr><td>Speedups / barracks<\/td>", "<tr><td>Accél. / caserne<\/td>"], "<div class=\"hint\">① 參謀長＋3000鑽 ② 總理大臣＋3000鑽 ③ 參謀長不用鑽 ④ 不排官職＋3000鑽 ⑤ 不排官職不用鑽<\/div><\/details>": ["<div class=\"hint\">① Noble Advisor + 3,000 gems ② Chief Minister + 3,000 gems ③ Noble Advisor, no gems ④ No office + 3,000 gems ⑤ No office, no gems<\/div><\/details>", "<div class=\"hint\">① Noble Advisor + 3 000 gemmes ② Chief Minister + 3 000 gemmes ③ Noble Advisor, sans gemmes ④ Sans poste + 3 000 gemmes ⑤ Sans poste, sans gemmes<\/div><\/details>"], "✓ 已複製": ["✓ Copied", "✓ Copié"], "📋 複製作法提醒自己": ["📋 Copy plan as a reminder", "📋 Copier le plan en mémo"], "請手動複製：": ["Please copy manually:", "Copiez manuellement :"], "練兵最佳時間版・若若": ["Troop Training Best Timing · Roro", "Meilleur timing d’entraînement · Roro"], "若若頭像": ["Roro avatar", "Avatar de Roro"], "幾點排官職？幾點開練？": ["When to book offices? When to start?", "Quand réserver le poste ? Quand lancer ?"], "幫你算好！": ["We do the math!", "On calcule pour vous !"], "練兵最佳時間": ["Troop Training Best Timing", "Meilleur timing d’entraînement"], "收成日一換日就收成，拿最高分": ["Collect right at the daily reset for the top score", "Récoltez pile au reset pour le meilleur score"], "🔰 第一次使用（建議）": ["🔰 First time (recommended)", "🔰 Première fois (conseillé)"], "一步一步看懂：五種做法比一比、為什麼這樣排": ["Step by step: compare five plans and see why", "Pas à pas : comparez cinq plans et comprenez pourquoi"], "⚡ 之後使用": ["⚡ Quick use", "⚡ Utilisation rapide"], "填好、勾好，直接給時間：排隊、開練": ["Fill in, tick, get the times: book and start", "Remplissez, cochez, obtenez les heures : réserver et lancer"], "至高領主・聯盟對決・KVK 練兵日都能用": ["Works for Strongest Governor, Alliance Brawl and KvK training days", "Pour Strongest Governor, Alliance Brawl et les jours d’entraînement KvK"], "1610 UWS Xx若若xX 製作": ["Made by 1610 UWS Xx若若xX", "Réalisé par 1610 UWS Xx若若xX"], "練兵最佳時間版": ["Troop Training Best Timing", "Meilleur timing d’entraînement"], "⚙ 設定": ["⚙ Settings", "⚙ Réglages"], "🌐 語言": ["🌐 Language", "🌐 Langue"], "🎨 外觀": ["🎨 Theme", "🎨 Thème"], "📘 版本": ["📘 Version", "📘 Version"], "🔰 第一次使用": ["🔰 First time", "🔰 Première fois"], "🕒 時區": ["🕒 Time zone", "🕒 Fuseau"], "目前使用時區：": ["Time zone in use: ", "Fuseau utilisé : "], "切換時區": ["Change time zone", "Changer de fuseau"], "自訂時區": ["Custom offset", "Décalage personnalisé"], "現在：": ["Now: ", "Maintenant : "], "✓ 設定好了，收起來": ["✓ All set, collapse", "✓ C’est bon, replier"], "目前：": ["Current: ", "Actuel : "], "🏠 回首頁": ["🏠 Home", "🏠 Accueil"], "⬇ 看結果": ["⬇ See result", "⬇ Voir le résultat"], "活動和目標收成日": ["Event and collection day", "Événement et jour de récolte"], "活動": ["Event", "Événement"], "至高領主（第 4、6 階段 戰鬥能力提升）": ["Strongest Governor (Stage 4 & 6 training)", "Strongest Governor (étapes 4 et 6, entraînement)"], "聯盟對決（第 4 天 裝備強化）": ["Alliance Brawl (Day 4)", "Alliance Brawl (jour 4)"], "KVK（第 4 天練兵）": ["KvK (Day 4 training)", "KvK (jour 4, entraînement)"], "威爾森等級（積分加成）": ["Wilson level (point bonus)", "Niveau Wilson (bonus de points)"], "目標收成日（只列有練兵分的日子）": ["Collection day (only days with training points)", "Jour de récolte (seulement les jours avec points d’entraînement)"], "用日曆選其他日子": ["Pick another day on the calendar", "Choisir un autre jour dans le calendrier"], "目標收成日": ["Collection day", "Jour de récolte"], "選了沒有練兵分的日子，下面會提醒你。": ["If you pick a day without training points, you will be warned below.", "Si vous choisissez un jour sans points d’entraînement, un avertissement s’affiche."], "完成": ["Done", "Terminé"], "兵階和兵營": ["Troop tier and barracks", "Niveau des troupes et casernes"], "練 T 幾": ["Train which tier", "Niveau entraîné"], "幾個兵營": ["How many barracks", "Nombre de casernes"], "3 個": ["3", "3"], "2 個": ["2", "2"], "1 個": ["1", "1"], "兵營等級或真金": ["Barracks level or Truegold", "Niveau de caserne ou Truegold"], "三個兵營當作一樣（兵種不影響時間：步兵、騎兵已確認；弓兵待確認）。": ["All barracks are treated the same (troop type does not change time: infantry and cavalry confirmed; archers to be confirmed).", "Toutes les casernes sont identiques (le type ne change pas la durée : infanterie et cavalerie confirmées ; archers à confirmer)."], "容量與訓練速度（綠字）": ["Capacity and training speed (green numbers)", "Capacité et vitesse d’entraînement (chiffres verts)"], "兵營 → 詳細資訊，照畫面由上往下抄綠字（不含兵營本身）。": ["Barracks → Details: copy the green numbers from top to bottom (not the building itself).", "Caserne → Détails : recopiez les chiffres verts de haut en bas (sans le bâtiment)."], "① 訓練容量（綠字）": ["① Training capacity (green)", "① Capacité d’entraînement (vert)"], "例：808": ["e.g. 808", "ex. 808"], "② 訓練速度（綠字 %）": ["② Training speed (green %)", "② Vitesse d’entraînement (vert %)"], "例：221.4": ["e.g. 221.4", "ex. 221.4"], "抄的時候，下面這些有開／正在當嗎？（有就勾，會先扣掉）": ["When you copied them, were any of these on? (Tick them and they will be removed.)", "Au moment de recopier, l’un de ces bonus était-il actif ? (Cochez, il sera retiré.)"], "城鎮增益「3000鑽」開著（抄到的容量先 ÷3）": ["3,000-gem city buff was on (capacity ÷3 first)", "Bonus de ville 3 000 gemmes actif (capacité ÷3 d’abord)"], "戰鬥動員、最強王國這類限時加成這版不算；抄的時候如果開著，請等結束再抄。": ["Timed bonuses such as Battle Mobilization or Kingdom of Power are not counted here; if one was on, copy again after it ends.", "Les bonus temporaires (mobilisation, Kingdom of Power…) ne sont pas comptés ; s’il y en avait un, recopiez après sa fin."], "本週官職加成": ["This week’s office bonuses", "Bonus des postes cette semaine"], "官職加成每週不同，照遊戲「官職」畫面填。改了會記住。": ["Office bonuses change every week. Enter them from the in-game office screen. Saved automatically.", "Les bonus changent chaque semaine. Recopiez-les depuis l’écran des postes. Enregistré automatiquement."], "訓練速度 %": ["Training speed %", "Vitesse d’entraînement %"], "訓練容量": ["Training capacity", "Capacité d’entraînement"], "參謀長訓練速度": ["Noble Advisor training speed", "Noble Advisor vitesse"], "參謀長訓練容量": ["Noble Advisor training capacity", "Noble Advisor capacité"], "總理大臣訓練速度": ["Chief Minister training speed", "Chief Minister vitesse"], "總理大臣訓練容量": ["Chief Minister training capacity", "Chief Minister capacité"], "本週：參謀長 +75%、+300；總理大臣 +15%（建造、研究也 +15%，練兵只用訓練速度）。若若 12/14 確認。": ["This week: Noble Advisor +75%, +300; Chief Minister +15% (construction and research +15% too; training uses only training speed). Confirmed by Roro 12/14.", "Cette semaine : Noble Advisor +75 %, +300 ; Chief Minister +15 % (construction et recherche aussi ; l’entraînement n’utilise que la vitesse d’entraînement). Confirmé par Roro le 14/12."], "回到本週預設": ["Reset to this week", "Valeurs de la semaine"], "睡覺時間（選填）": ["Sleep time (optional)", "Heures de sommeil (facultatif)"], "用目前使用時區的時鐘。填了之後，開練不會排在睡覺時間。": ["Uses the clock of the time zone in use. Starts will not be scheduled while you sleep.", "Selon l’horloge du fuseau utilisé. Aucun lancement prévu pendant votre sommeil."], "睡覺 → 起床": ["Sleep → wake", "Coucher → réveil"], "睡覺時間": ["Bedtime", "Heure du coucher"], "起床時間": ["Wake time", "Heure du réveil"], "清除睡覺時間": ["Clear sleep time", "Effacer le sommeil"], "要不要花 3000鑽？": ["Use the 3,000-gem buff?", "Utiliser le bonus 3 000 gemmes ?"], "城鎮增益「3000鑽」：這批數量 ×3、時間 ×3，分數大約變 3 倍。": ["3,000-gem city buff: this batch has ×3 troops and ×3 time, so about 3× the points.", "Bonus de ville 3 000 gemmes : ce lot a ×3 soldats et ×3 durée, donc environ 3× les points."], "💎 要花鑽": ["💎 Use gems", "💎 Avec gemmes"], "計算方式與待確認": ["How it works & to be confirmed", "Méthode et points à confirmer"], "一批的數量": ["Batch size", "Taille du lot"], "＝（平常一批＋官職容量）×（用 3000鑽就 ×3）。平常一批＝兵營容量＋綠字，抄的時候有開的加成先扣掉。": [" = (normal batch + office capacity) × (×3 with 3,000 gems). Normal batch = barracks capacity + green, minus bonuses that were on when copied.", " = (lot normal + capacité du poste) × (×3 avec 3 000 gemmes). Lot normal = capacité de la caserne + vert, moins les bonus actifs lors de la copie."], "一批的時間": ["Batch time", "Durée du lot"], "＝每個兵基礎秒數 × 個數 ÷（1＋總速度），秒以下捨去。總速度＝兵營速度＋綠字（扣掉抄時的官職）＋官職速度。": [" = base seconds per troop × count ÷ (1 + total speed), rounded down. Total speed = barracks speed + green (minus office when copied) + office speed.", " = secondes de base par soldat × nombre ÷ (1 + vitesse totale), arrondi vers le bas. Vitesse totale = caserne + vert (moins le poste lors de la copie) + poste."], "開練時間": ["Start time", "Heure de lancement"], "＝換日後 7 分 30 秒 − 一批的時間，讓這批在換日後 0～15 分鐘內練好、馬上收成。": [" = reset + 7 min 30 s − batch time, so the batch finishes 0–15 min after reset and you collect right away.", " = reset + 7 min 30 s − durée du lot : le lot finit 0–15 min après le reset et vous récoltez tout de suite."], "官職": ["Offices", "Postes"], "：時段每 30 分鐘一格（:00／:30），要在時段內開練；預約從時段前 24 小時開放。": [": 30-minute slots (:00 / :30); start inside the slot; booking opens 24 h before the slot.", " : créneaux de 30 min (:00 / :30) ; lancez dans le créneau ; réservation ouverte 24 h avant."], "睡覺": ["Sleep", "Sommeil"], "：開練時間在睡覺中，先試「睡前開練、睡著時練好、起床換日後再收」；不行就「起床再開練＋加速」。": [": if the start falls while you sleep, first try \"start before bed, finish while asleep, collect after reset\"; otherwise \"start after waking + speedups\".", " : si le lancement tombe pendant le sommeil, d’abord « lancer avant de dormir, prêt pendant la nuit, récolter après le reset » ; sinon « lancer au réveil + accélérations »."], "加速時數": ["Speedup hours", "Heures d’accélération"], "是每個兵營要用的量，3 個兵營要各用一次。": [" are per barracks; with 3 barracks, use them on each one.", " s’entendent par caserne ; avec 3 casernes, à utiliser sur chacune."], "項目": ["Item", "Élément"], "目前怎麼算": ["How it is counted now", "Calcul actuel"], "3000鑽 數量 ×3、時間 ×3": ["3,000 gems: troops ×3, time ×3", "3 000 gemmes : soldats ×3, durée ×3"], "前置計算的假設（若若 12/14 確認）": ["Planning assumption (confirmed by Roro 12/14)", "Hypothèse de calcul (confirmée par Roro le 14/12)"], "速度在開練那刻鎖定": ["Speed locked when the batch starts", "Vitesse figée au lancement du lot"], "官職加成套用整批": ["Office bonus applies to the whole batch", "Le bonus du poste s’applique à tout le lot"], "本週官職數字": ["This week’s office numbers", "Chiffres des postes cette semaine"], "若若 12/14 確認": ["Confirmed by Roro 12/14", "Confirmé par Roro le 14/12"], "同一天同一人再當官職（階段二）": ["Same person holding an office twice in a day (phase 2)", "Même joueur deux fois au poste le même jour (phase 2)"], "待確認": ["To be confirmed", "À confirmer"], "KVK 每兵分數": ["KvK points per troop", "Points KvK par soldat"], "網路資料，暫定": ["Web data, provisional", "Données web, provisoires"], "聯盟對決練兵吃威爾森": ["Alliance Brawl training uses Wilson bonus", "Entraînement Alliance Brawl avec bonus Wilson"], "推測，待確認（至高領主不吃，已確認）": ["Assumed, to be confirmed (Strongest Governor: no bonus, confirmed)", "Supposé, à confirmer (Strongest Governor : sans bonus, confirmé)"], "至高領主箱子分數": ["Strongest Governor box thresholds", "Seuils des coffres Strongest Governor"], "上一期實測，暫定": ["Last period’s numbers, provisional", "Chiffres de la période précédente, provisoires"], "1610 UWS Xx若若xX 製作・": ["Made by 1610 UWS Xx若若xX · ", "Réalisé par 1610 UWS Xx若若xX · "]};
+function autoLang(){var l='';try{l=(navigator.language||'').toLowerCase();}catch(e){}return l.indexOf('zh')===0?'zh':l.indexOf('fr')===0?'fr':'en';}
+var LANG=(function(){var o=null;try{o=JSON.parse(localStorage.getItem('trainBest1')||'null');}catch(e){}return (o&&o.lang)||autoLang();})();
+function T(z){if(LANG==='zh'){return z;}var v=I18N[z];return v?v[LANG==='fr'?1:0]:z;}
+function i18nDom(){
+  if(LANG==='zh'){return;}
+  document.documentElement.lang=LANG;document.title=T(document.title);
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
+  while((n=w.nextNode())){list.push(n);}
+  list.forEach(function(x){var t=x.nodeValue,tr=t.trim();if(tr&&I18N[tr]){x.nodeValue=t.replace(tr,T(tr));}});
+  [].forEach.call(document.querySelectorAll('[placeholder],[aria-label],[alt],optgroup[label]'),function(e){['placeholder','aria-label','alt','label'].forEach(function(a){var v=e.getAttribute(a);if(v&&I18N[v]){e.setAttribute(a,T(v));}});});
+}
+
+
+/* ===== 常數 ===== */
+var CFG={
+  VERSION:T('最佳時間版 v8（詳答倒數）預覽・2026/12/14'),
+  AIM:450,WIN:900,
+  KVK_PTS:{1:3,2:4,3:5,4:8,5:12,6:18,7:25,8:35,9:45,10:60,11:75},           /* 網路資料，暫定 */
+  DUEL_BASE:{1:1,2:1,3:2,4:3,5:4,6:7,7:10,8:14,9:18,10:24,11:30},          /* 聯盟對決第 4 天基礎分 */
+  SG_PTS:{1:1,2:2,3:3,4:5,5:7,6:11,7:16,8:23,9:30,10:39,11:49},            /* 至高領主 12/14 截圖確認 */
+  SG_START:[Date.UTC(2026,10,16)/1000,Date.UTC(2026,11,14)/1000],          /* 各期第 1 階段換日（UTC） */
+  SG_BOX:{4:[12000,90000,140000,250000],6:[12000,106000,212000,380000]},  /* 暫定 */
+  DUEL_D4:Date.UTC(2026,11,10)/1000                                         /* 聯盟對決第 4 天，每週 +7 天 */
+};
+var OFF_DEF={cosSp:'75',cosCap:'300',chanSp:'15',chanCap:'0'};
+var BASE_SEC={1:12,2:17,3:24,4:32,5:44,6:60,7:83,8:113,9:131,10:152};
+var LV=[[17,30],[22,50],[26,80],[30,100],[35,130],[39,160],[43,180],[48,210],[52,240],[56,260],[61,290],[65,320],[69,340],[76,370],[84,400],[92,420],[101,450],[109,480],[117,500],[126,530],[134,560],[142,580],[151,610],[159,640],[167,670],[176,690],[184,720],[192,740],[201,770],[209,800]];
+var TGS=[[234,830],[259,860],[284,890],[309,920],[334,950]];
+var BARR={};
+(function(){var i;for(i=0;i<LV.length;i++){BARR['L'+(i+1)]={cap:LV[i][0],sp:LV[i][1],name:(i+1)+T(' 級')};}for(i=0;i<TGS.length;i++){BARR['TG'+(i+1)]={cap:TGS[i][0],sp:TGS[i][1],name:T('真金 TG')+(i+1)};}})();
+var PLANS=[
+  {k:'cosD',off:'cos',dia:true,n:T('① 參謀長＋3000鑽')},
+  {k:'chanD',off:'chan',dia:true,n:T('② 總理大臣＋3000鑽')},
+  {k:'cos',off:'cos',dia:false,n:T('③ 參謀長，不用鑽')},
+  {k:'chan',off:'chan',dia:false,n:T('總理大臣，不用鑽'),hide:true},
+  {k:'noneD',off:null,dia:true,n:T('④ 不排官職＋3000鑽')},
+  {k:'none',off:null,dia:false,n:T('⑤ 不排官職，不用鑽')}
+];
+var ACTS={sg:T('至高領主'),duel:T('聯盟對決'),kvk:'KVK'};
+var LANGN={zh:T('中文'),en:'EN',fr:'FR'};
+var AUTO_TZ='UTC';try{AUTO_TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';}catch(e){}
+
+/* ===== 時間工具 ===== */
+var Q=(function(){var m={};try{location.search.replace(/^\?/,'').split('&').forEach(function(p){var a=p.split('=');if(a[0]){m[a[0]]=decodeURIComponent(a[1]||'');}});}catch(e){}return m;})();
+var T0=Date.now(),FIX=null;
+if(Q.now){var tq=Date.parse(Q.now);if(!isNaN(tq)){FIX=tq/1000;}}
+function nowSec(){if(FIX!==null){return Math.floor(Q.freeze?FIX:FIX+(Date.now()-T0)/1000);}return Math.floor(Date.now()/1000);}
+function pad(n){return (n<10?'0':'')+n;}
+var dtfC={};
+function parts(ts,tz){
+  if(tz.indexOf('OFF:')===0){var dd=new Date((Math.floor(ts)+(+tz.slice(4))*60)*1000);return {y:dd.getUTCFullYear(),m:dd.getUTCMonth()+1,d:dd.getUTCDate(),h:dd.getUTCHours(),mi:dd.getUTCMinutes(),s:dd.getUTCSeconds()};}
+  var f=dtfC[tz];
+  if(!f){f=dtfC[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});}
+  var o={},ps=f.formatToParts(new Date(ts*1000)),i;
+  for(i=0;i<ps.length;i++){o[ps[i].type]=ps[i].value;}
+  return {y:+o.year,m:+o.month,d:+o.day,h:(+o.hour)%24,mi:+o.minute,s:+o.second};
+}
+function offMin(ts,tz){var p=parts(ts,tz);return (Date.UTC(p.y,p.m-1,p.d,p.h,p.mi,p.s)/1000-Math.floor(ts))/60;}
+function zonedToTs(y,m,d,h,mi,tz){var g=Date.UTC(y,m-1,d,h,mi,0)/1000;var t=g-offMin(g,tz)*60;t=g-offMin(t,tz)*60;return t;}
+var WKS={zh:[T('日'),T('一'),T('二'),T('三'),T('四'),T('五'),T('六')],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],fr:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.']};
+function wk(y,m,d){return WKS[LANG][new Date(Date.UTC(y,m-1,d)).getUTCDay()];}
+function ds(p){return LANG==='fr'?p.d+'/'+p.m:p.m+'/'+p.d;}
+function dw(p){return LANG==='zh'?p.m+'/'+p.d+'（'+wk(p.y,p.m,p.d)+'）':wk(p.y,p.m,p.d)+' '+ds(p);}
+function fmt(ts,tz,noWk){var p=parts(ts,tz);return (noWk?ds(p)+' ':dw(p)+(LANG==='zh'?'':' '))+pad(p.h)+':'+pad(p.mi);}
+function fmtU(ts){return 'UTC '+fmt(ts,'UTC',true);}
+function hm(ts,tz){var p=parts(ts,tz);return pad(p.h)+':'+pad(p.mi);}
+function md(ts,tz){var p=parts(ts,tz);return ds(p);}
+function offStr(o){var sg=o<0?'-':'+',a=Math.abs(o),h=Math.floor(a/60),m=a%60;return 'UTC'+sg+h+(m?':'+pad(m):'');}
+function devOff(){return Math.round(offMin(nowSec(),AUTO_TZ));}
+function dayName(ts,tz,now){var a=parts(ts,tz),b=parts(now,tz),d=Math.round((Date.UTC(a.y,a.m-1,a.d)-Date.UTC(b.y,b.m-1,b.d))/86400000);return d===0?T('今天'):d===1?T('明天'):d===2?T('後天'):'';}
+function num(s){if(s==null){return null;}s=String(s).normalize('NFKC').replace(/[,\s%]/g,'');if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s)){return null;}return parseFloat(s);}
+function fmtN(n){return Math.round(n).toLocaleString('en-US');}
+function hmAcc(s){s=Math.ceil(Math.max(0,s)/60)*60;var h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+T(' 小時')+(m?' '+m+T(' 分'):''):m+T(' 分');}
+function hmS(s){s=Math.ceil(Math.max(0,s)/60)*60;var h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+T('時')+(m?m+T('分'):''):m+T('分');}
+function durT(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+T(' 時 ')+m+T(' 分 ')+x+T(' 秒');}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+/* ===== 狀態 ===== */
+function defState(){
+  return {tz:'auto',tzOff:devOff(),theme:'auto',act:'sg',wil:'10',target:'',tier:'9',nb:'3',barr:'TG5',
+    capGreen:'808',green:'221.4',copyCos:false,copyChan:false,copyDia:false,
+    off:{cosSp:OFF_DEF.cosSp,cosCap:OFF_DEF.cosCap,chanSp:OFF_DEF.chanSp,chanCap:OFF_DEF.chanCap},
+    sleepFrom:'',sleepTo:'',pick:'',col:{},lang:autoLang(),reopen:false,mode:'simple',dia:'',open:'',ans:'short',hdrCol:false,showU:true,showCd:false,tab:'p1',w2:{start:'',off:'none',dia:false,B:'0'}};
+}
+var LSK='trainBest1',MEM=null;
+function load(){
+  var s=defState(),raw=null;
+  try{raw=localStorage.getItem(LSK);}catch(e){raw=MEM;}
+  if(raw){try{var o=JSON.parse(raw),k;for(k in o){if(Object.prototype.hasOwnProperty.call(s,k)){s[k]=o[k];}}
+    if(!s.off||typeof s.off!=='object'){s.off=defState().off;}
+    for(k in OFF_DEF){if(s.off[k]==null){s.off[k]=OFF_DEF[k];}}
+    if(!s.w2||typeof s.w2!=='object'){s.w2=defState().w2;}
+  }catch(e){}}
+  return s;
+}
+function save(){var j=JSON.stringify(st);MEM=j;try{localStorage.setItem(LSK,j);}catch(e){}}
+var st=load();
+function TZ(){return st.tz==='auto'?AUTO_TZ:(st.tz==='custom'?'OFF:'+st.tzOff:st.tz);}
+function tzLabel(now){var o=offMin(now,TZ()),n=st.tz==='auto'?T('自動：')+AUTO_TZ:st.tz==='Asia/Taipei'?T('台灣'):st.tz==='UTC'?T('遊戲時間 UTC'):T('自訂');return n+T('（')+offStr(o)+T('）');}
+function OFFT(){
+  var f=function(v){var x=num(v);return x==null||x<0?0:x;};
+  return {cos:{name:T('參謀長'),speed:Math.round(f(st.off.cosSp)*100),cap:Math.floor(f(st.off.cosCap)),pct:f(st.off.cosSp)},
+          chan:{name:T('總理大臣'),speed:Math.round(f(st.off.chanSp)*100),cap:Math.floor(f(st.off.chanCap)),pct:f(st.off.chanSp)}};
+}
+function actKey(){return ACTS[st.act]?st.act:'sg';}
+
+/* ===== 活動日子 ===== */
+function keyTs(k){var a=k.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2])/1000;}
+function tsKey(ts){var p=parts(ts,'UTC');return p.y+'-'+pad(p.m)+'-'+pad(p.d);}
+function minH(now){return Math.floor(now/86400)*86400+86400;}
+function todayH(now){return Math.floor(now/86400)*86400;}
+function validDays(now){
+  var a=actKey(),mn=todayH(now),o=[],i;
+  if(a==='sg'){CFG.SG_START.forEach(function(s0){[[3,4],[5,6]].forEach(function(z){var ts=s0+z[0]*86400;if(ts>=mn){o.push({ts:ts,lb:T('第 ')+z[1]+T(' 階段')});}});});}
+  else if(a==='duel'){var d=CFG.DUEL_D4;while(d<mn){d+=7*86400;}for(i=0;i<3;i++){o.push({ts:d+i*7*86400,lb:T('第 4 天')});}}
+  return o.sort(function(x,y){return x.ts-y.ts;});
+}
+function dayLabel(H){
+  var a=actKey(),i,d;
+  if(a==='sg'){for(i=0;i<CFG.SG_START.length;i++){d=(H-CFG.SG_START[i])/86400;if(d===3){return {lb:T('第 4 階段'),ok:true,stage:4};}if(d===5){return {lb:T('第 6 階段'),ok:true,stage:6};}}return {lb:T('不是第 4、6 階段'),ok:false};}
+  if(a==='duel'){d=(H-CFG.DUEL_D4)/86400;return ((d%7)+7)%7===0?{lb:T('第 4 天'),ok:true}:{lb:T('不是第 4 天'),ok:false};}
+  return {lb:T('第 4 天（日期待確認）'),ok:null};
+}
+function ptsOf(t){
+  var a=actKey();
+  if(a==='sg'){return CFG.SG_PTS[+t]==null?null:CFG.SG_PTS[+t];}
+  if(a==='duel'){var b=CFG.DUEL_BASE[+t];return b==null?null:Math.round(b*(100+wilPct()))/100;}
+  return CFG.KVK_PTS[+t]==null?null:CFG.KVK_PTS[+t];
+}
+function wilPct(){var w=+st.wil;return (w>=1&&w<=10?w:10)*5;}
+
+/* ===== 睡覺 ===== */
+function mins(v){if(!v){return null;}var a=v.split(':');if(a.length<2){return null;}return (+a[0])*60+(+a[1]);}
+function winList(){var a=mins(st.sleepFrom),b=mins(st.sleepTo);return (a!=null&&b!=null&&a!==b)?[{a:a,b:b}]:[];}
+function asleep(ts,tz,wins){var p=parts(ts,tz),m=p.h*60+p.mi,i;for(i=0;i<wins.length;i++){var w=wins[i];if(w.a<w.b?(m>=w.a&&m<w.b):(m>=w.a||m<w.b)){return true;}}return false;}
+function nextAwake(ts,tz,wins){if(!wins.length||!asleep(ts,tz,wins)){return ts;}var t=Math.ceil(ts/60)*60,i;for(i=0;i<2880;i++,t+=60){if(!asleep(t,tz,wins)){return t;}}return ts;}
+function awakeBetween(a,b,tz,wins){
+  if(b<=a){return 0;}var aw=0,t;
+  for(t=a;t<b;t+=60){if(!asleep(t,tz,wins)){aw+=Math.min(60,b-t);}}
+  return aw;
+}
+
+/* ===== 引擎（沿用 v29 公式） ===== */
+function batchTime(base,count,S){if(S<=-10000){return Infinity;}return Math.floor(base*count*10000/(10000+S));}
+function ctxOf(){
+  var O=OFFT(),lv=BARR[st.barr]||BARR.TG5,G=num(st.capGreen),g=num(st.green),tier=+st.tier||9;
+  var N=G==null||G<0?0:Math.max(0,Math.floor((lv.cap+G)/(st.copyDia?3:1)-(st.copyCos?O.cos.cap:0)-(st.copyChan?O.chan.cap:0)));
+  var base100=g==null?null:Math.round(g*100)-(st.copyCos?O.cos.speed:0)-(st.copyChan?O.chan.speed:0);
+  return {O:O,lv:lv,G:G,N:N,base100:base100,sp:lv.sp,tier:tier,base:BASE_SEC[tier],nb:+st.nb||3,pts:ptsOf(tier)};
+}
+function planCalc(p,c,H,now,tz,wins){
+  var off=p.off?c.O[p.off]:null,mul=p.dia?3:1;
+  var C=(c.N+(off?off.cap:0))*mul,S=c.sp+c.base100+(off?off.speed:0),T=batchTime(c.base,C,S);
+  var aim=H+CFG.AIM,lo=Math.ceil((H-T)/60)*60,hi=Math.floor((H+CFG.WIN-60-T)/60)*60,ideal=Math.floor((aim-T)/60)*60;
+  var r={p:p,off:off,C:C,S:S,T:T,accel:0,lo:lo,hi:hi,score:c.pts==null?null:Math.round(C*c.nb*c.pts)};
+  function acc(s){return Math.max(0,Math.ceil((s+T-aim)/60)*60);}
+  var cand=[],s;for(s=lo;s<=hi;s+=60){cand.push(s);}
+  cand.sort(function(x,y){return Math.abs(x-ideal)-Math.abs(y-ideal);});
+  var good=cand.filter(function(x){return x>=now&&!asleep(x,tz,wins);});
+  if(good.length){r.mode='ok';r.s=good[0];}
+  else if(hi<now){r.mode='late';r.s=Math.ceil(now/60)*60;r.accel=acc(r.s);}
+  else{
+    var e=null;for(s=lo-60;s>=Math.max(now,lo-72*3600);s-=60){if(!asleep(s,tz,wins)){e=s;break;}}
+    var w=nextAwake(hi,tz,wins),ew=e!=null?awakeBetween(e+T,H,tz,wins):null;
+    if(e!=null&&ew<=600){r.mode='early';r.s=e;r.hold={f:e+T,aw:ew};}
+    else{r.mode='wake';r.s=w;r.accel=acc(w);if(e!=null){r.alt={s:e,f:e+T,aw:ew};}}
+  }
+  r.f=r.s+T-r.accel;
+  if(off){
+    r.slot=Math.floor(r.s/1800)*1800;r.book=r.slot-86400;
+    if(r.alt){r.alt.slot=Math.floor(r.alt.s/1800)*1800;}
+  }
+  if(r.mode==='ok'){
+    var a0=Math.max(lo,now),b0=hi;
+    if(off){a0=Math.max(a0,r.slot);b0=Math.min(b0,r.slot+1740);}
+    r.rLo=a0;r.rHi=b0;
+  }
+  return r;
+}
+function compute(now){
+  var res={errors:[],now:now,tz:TZ()},c=ctxOf();res.c=c;
+  if(!st.target){res.errors.push(T('請先在 1 選目標收成日。'));}
+  if(c.base100==null){res.errors.push(T('請在 3 填訓練速度綠字（例：221.4）。'));}
+  if(c.N<1){res.errors.push(T('請在 3 填訓練容量綠字（例：808）。'));}
+  if(st.target&&keyTs(st.target)+86400-60<=now){res.errors.push(T('這個收成日已經過了，請改選下一個。'));}
+  if(c.pts==null){res.errors.push(T('這個兵階的分數待確認。'));}
+  if(res.errors.length){return res;}
+  var H=keyTs(st.target),wins=winList();res.H=H;res.wins=wins;
+  if(H>now){res.plans=PLANS.map(function(p){return planCalc(p,c,H,now,res.tz,wins);});}
+  return res;
+}
+
+/* ===== 畫面：表單 ===== */
+function $(id){return document.getElementById(id);}
+function opt(v,t){return '<option value="'+v+'">'+t+'</option>';}
+function pct1(v){return (Math.round(v/10)/10).toFixed(1)+'%';}
+function buildStatic(){
+  var h='',i;
+  for(i=10;i>=1;i--){h+=opt(i,'T'+i);}$('tier').innerHTML=h;
+  h=T('<optgroup label="真金兵營">');for(i=5;i>=1;i--){h+=opt('TG'+i,T('真金 TG')+i+T('（速度 ')+pct1(BARR['TG'+i].sp)+T('）'));}
+  h+=T('</optgroup><optgroup label="一般等級">');for(i=30;i>=1;i--){h+=opt('L'+i,i+T(' 級（速度 ')+pct1(BARR['L'+i].sp)+T('）'));}
+  $('barr').innerHTML=h+'</optgroup>';
+  h='';for(i=10;i>=1;i--){h+=opt(i,'Lv.'+i+T('（+')+(i*5)+T('%）'));}$('wil').innerHTML=h;
+  $('tz').innerHTML=opt('auto',T('自動（跟著裝置）'))+opt('Asia/Taipei',T('台灣'))+opt('UTC',T('遊戲時間（UTC）'))+opt('custom',T('自訂'));
+  var offs=[],m;for(m=-720;m<=840;m+=30){offs.push(m);}offs.push(345,devOff());
+  offs=offs.filter(function(v,i){return offs.indexOf(v)===i;}).sort(function(x,y){return x-y;});
+  $('tzOff').innerHTML=offs.map(function(v){return opt(v,offStr(v));}).join('');
+  $('ver').textContent=CFG.VERSION;
+}
+function writeForm(){
+  $('tz').value=st.tz;if($('tz').value!==st.tz){st.tz='auto';$('tz').value='auto';}
+  $('tzOff').value=String(st.tzOff);if($('tzOff').value!==String(st.tzOff)){st.tzOff=480;$('tzOff').value='480';}
+  $('tzOff').classList.toggle('hide',st.tz!=='custom');
+  if(st.theme==='auto'){document.documentElement.removeAttribute('data-theme');}else{document.documentElement.setAttribute('data-theme',st.theme);}
+  $('themeBtn').textContent=({auto:T('自動'),light:T('淺色'),dark:T('深色')}[st.theme]);
+  $('act').value=actKey();$('wil').value=String(st.wil);$('target').value=st.target||'';
+  $('tier').value=st.tier;$('nb').value=st.nb;if(!BARR[st.barr]){st.barr='TG5';}$('barr').value=st.barr;
+  $('capGreen').value=st.capGreen;$('green').value=st.green;
+  $('copyCos').checked=st.copyCos;$('copyChan').checked=st.copyChan;$('copyDia').checked=st.copyDia;
+  ['cosSp','cosCap','chanSp','chanCap'].forEach(function(k){if(document.activeElement!==$(k)){$(k).value=st.off[k];}});
+  $('sleepFrom').value=st.sleepFrom;$('sleepTo').value=st.sleepTo;
+}
+function readForm(){
+  st.tz=$('tz').value;st.tzOff=+$('tzOff').value||0;
+  st.act=$('act').value;st.wil=$('wil').value;
+  var tv=$('target').value;if(tv!==st.target){st.target=/^\d{4}-\d{2}-\d{2}$/.test(tv)?tv:'';}
+  st.tier=$('tier').value;st.nb=$('nb').value;st.barr=$('barr').value;
+  st.capGreen=$('capGreen').value;st.green=$('green').value;
+  st.copyCos=$('copyCos').checked;st.copyChan=$('copyChan').checked;st.copyDia=$('copyDia').checked;
+  ['cosSp','cosCap','chanSp','chanCap'].forEach(function(k){st.off[k]=$(k).value;});
+  st.sleepFrom=$('sleepFrom').value;st.sleepTo=$('sleepTo').value;
+}
+
+/* ===== 畫面：摘要與提示 ===== */
+function derive(now,res){
+  var tz=TZ(),c=res.c,O=c.O,vd=validDays(now);
+  $('tzNow').textContent=tzLabel(now);$('clock').textContent=fmt(now,tz);$('miniTxt').innerHTML='🌐 <b>'+offStr(offMin(now,tz))+T('</b>・')+LANGN[st.lang]+T('・')+(st.mode==='full'?'🔰':'⚡')+T('・')+T('現在 ')+'<b>'+fmt(now,tz)+'</b>';
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.classList.toggle('on',b.getAttribute('data-lang')===st.lang);});
+  $('vFull').classList.toggle('on',st.mode==='full');$('vSimple').classList.toggle('on',st.mode!=='full');
+  $('hdrBox').classList.toggle('hide',!!st.hdrCol);$('hdrMini').classList.toggle('hide',!st.hdrCol);
+  $('wilBox').classList.toggle('hide',actKey()!=='duel');
+  $('target').min=tsKey(todayH(now));
+  $('dayChips').innerHTML=vd.length?vd.map(function(d){var k=tsKey(d.ts),p=parts(d.ts,'UTC');return '<button type="button" class="chip'+(st.target===k?' on':'')+'" data-day="'+k+'">'+d.lb+(d.ts<=now?T('（今天）'):'')+T('<small>遊戲日 ')+dw(p)+'</small></button>';}).join(''):'<div class="hint">'+(actKey()==='kvk'?T('KVK 下一次的第 4 天日期還沒確認，請用日曆選。'):T('目前沒有可選的日子，請用日曆選。'))+'</div>';
+  if(!vd.length){$('calBox').open=true;}
+  var di='';
+  if(st.target){var H=keyTs(st.target),dl=dayLabel(H);
+    di=T('換日（遊戲 0 點）＝ <b>')+fmt(H,tz)+T('</b>（')+fmtU(H)+T('）<br>第一波要在 <b>')+hm(H,tz)+T('～')+hm(H+CFG.WIN-60,tz)+T('</b> 練好收成。');
+    if(dl.ok===false){di+=T('<br><span class="red">⚠️ 這天')+dl.lb+T('，練兵可能不算分。</span>');}
+  }
+  $('dayInfo').innerHTML=di;
+  $('barrInfo').innerHTML=T('兵營速度 <b>')+pct1(c.lv.sp)+T('</b>、兵營容量 <b>')+c.lv.cap+T('</b>（自動帶入）・T')+c.tier+T(' 每個兵 <b>')+c.base+T(' 秒</b>');
+  $('copyCosT').textContent=T('正在當參謀長（速度扣 ')+O.cos.pct+T('%、容量扣 ')+O.cos.cap+T('）');
+  $('copyChanT').textContent=T('正在當總理大臣（速度扣 ')+O.chan.pct+'%'+(O.chan.cap?T('、容量扣 ')+O.chan.cap:'')+T('）');
+  var ci='';
+  if(c.G!=null&&c.G>=0){
+    var sh=c.lv.cap+c.G;
+    ci=T('容量：兵營 <b>')+c.lv.cap+T('</b> ＋ 綠字 <b>')+fmtN(c.G)+T('</b> ＝ <b>')+fmtN(sh)+'</b>'+(st.copyDia?' → ÷3':'')+(st.copyCos&&O.cos.cap?' → −'+O.cos.cap:'')+(st.copyChan&&O.chan.cap?' → −'+O.chan.cap:'')+T(' ＝ 平常一批 <b>')+fmtN(c.N)+T('</b> 個／營');
+  }else{ci=T('填了容量綠字，這裡會顯示平常一批幾個。');}
+  if(c.base100!=null){ci+=T('<br>速度：兵營 ')+pct1(c.lv.sp)+T(' ＋ 綠字 ')+(c.base100/100)+'%'+(st.copyCos||st.copyChan?T('（已扣官職）'):'')+T(' ＝ <b>')+((c.lv.sp+c.base100)/100)+T('%</b>（不含官職）');}
+  $('capInfo').innerHTML=ci;
+  var sm={};
+  sm.q1='<b>'+ACTS[actKey()]+'</b>'+(actKey()==='duel'?T(' 威爾森 Lv.')+st.wil:'')+T('，')+(st.target?(function(){var H=keyTs(st.target),p=parts(H,'UTC');return '<b>'+dayLabel(H).lb+' '+dw(p)+'</b>';})():T('<span class="red">還沒選日子</span>'));
+  sm.q2='<b>T'+c.tier+T('</b>、<b>')+c.lv.name+'</b> × <b>'+c.nb+T('</b> 個兵營');
+  sm.q3=(c.N?T('平常一批 <b>')+fmtN(c.N)+T('</b> 個'):T('<span class="red">還沒填容量</span>'))+T('，速度 ')+(c.base100!=null?'<span class="gr">'+esc(st.green)+'%</span>':T('<span class="red">還沒填</span>'));
+  sm.q4=T('參謀長 <b>+')+O.cos.pct+T('%、+')+O.cos.cap+T('</b>；總理大臣 <b>+')+O.chan.pct+'%'+(O.chan.cap?T('、+')+O.chan.cap:'')+'</b>';
+  sm.q5=winList().length?T('睡覺 <b>')+st.sleepFrom+'</b> → <b>'+st.sleepTo+'</b>':T('沒填');
+  sm.q6=st.dia==='yes'?T('<b>💎 要花鑽</b>'):st.dia==='no'?T('<b>不花鑽</b>'):T('<span class="red">還沒選</span>');
+  [].forEach.call(document.querySelectorAll('[data-dia]'),function(b){b.classList.toggle('on',b.getAttribute('data-dia')===st.dia);});
+  $('modeNm').textContent=st.mode==='full'?T('🔰 第一次使用（解釋版）'):T('⚡ 之後使用（最簡易）');
+  $('sec-q6').classList.toggle('hide',st.mode==='full');
+  var simp=st.mode!=='full',op=curOpen();
+  document.body.classList.toggle('simple',simp);
+  $('chipsBar').innerHTML=simp?chipsBar(res):'';
+  ['q1','q2','q3','q4','q5','q6'].forEach(function(id){var e=$('sec-'+id);e.classList.toggle('col',simp?false:!!st.col[id]);e.classList.toggle('open',simp&&op===id);$('sum-'+id).innerHTML=sm[id];});
+  var n=res.errors.map(function(e){return '<div class="note wn">'+e+'</div>';});
+  if(st.copyCos&&st.copyChan){n.push(T('<div class="note wn">同時勾了參謀長和總理大臣，請確認。</div>'));}
+  $('notices').innerHTML=n.join('');
+}
+
+/* ===== 畫面：結果 ===== */
+function CD(ts){return st.showCd?' '+cdB(ts):'';}
+function memoT(ts,tz,now){var p=parts(ts,tz),dn=dayName(ts,tz,now);return dw(p)+(dn?T('（')+dn+T('）'):'')+(LANG==='zh'?'':' ')+hm(ts,tz);}
+function memoS(ts,tz){return md(ts,tz)+' '+hm(ts,tz);}
+function tl(ts,tz,now){var dn=dayName(ts,tz,now);return fmt(ts,tz)+(dn?T('（')+dn+T('）'):'');}
+function tlu(ts,tz,now){return '<b>'+tl(ts,tz,now)+'</b><small>'+fmtU(ts)+'</small>';}
+function slotTxt(r,tz){return md(r.slot,tz)+' '+hm(r.slot,tz)+T('～')+hm(r.slot+1800-60,tz);}
+function cardLine(r,tz,now){
+  var a=[];
+  a.push('⏰ '+(r.off?slotTxt(r,tz)+T(' 時段'):md(r.s,tz)+' '+hm(r.s,tz)+T(' 開練')));
+  if(r.off){a.push('📋 '+(r.book<=now?T('現在就能預約'):md(r.book,tz)+' '+hm(r.book,tz)+T(' 起預約')));}
+  else{a.push(T('📋 不用預約'));}
+  a.push(r.accel>0?T('<span class="bd2">⚡ 加速 ')+hmS(r.accel)+'</span>':T('⚡ 零加速'));
+  return '<span>'+a.join('</span><span>')+'</span>';
+}
+function boxLine(score,H){
+  if(actKey()!=='sg'||score==null){return '';}
+  var dl=dayLabel(H);if(!dl.stage){return '';}
+  var bx=CFG.SG_BOX[dl.stage],k=0,i;for(i=0;i<bx.length;i++){if(score>=bx[i]){k=i+1;}}
+  return T('<div class="ql">🎁 第 ')+dl.stage+T(' 階段箱子（暫定 ')+bx.map(fmtN).join(T('／'))+T('）：練兵這項就')+(k?T('到第 <b>')+k+T('</b> 箱')+(k<4?T('，第 ')+(k+1)+T(' 箱還差 ')+fmtN(bx[k]-score):T('（4 箱滿了）')):T('還沒到第 1 箱，差 ')+fmtN(bx[0]-score))+'</div>';
+}
+function detailHtml(res,r){
+  var tz=res.tz,now=res.now,H=res.H,c=res.c,p=r.p,h='',ev=[];
+  h+='<div class="dt" id="detail"><div class="dh">'+p.n+'</div>';
+  h+='<div class="vtg"><button type="button" class="chip'+(st.showU?' on':'')+T('" data-vt="showU">🌐 遊戲 UTC 時間：')+(st.showU?T('顯示'):T('不顯示'))+'</button><button type="button" class="chip'+(st.showCd?' on':'')+T('" data-vt="showCd">⏳ 倒數：')+(st.showCd?T('顯示'):T('不顯示'))+'</button></div>';
+  h+=T('<div class="ql">🏆 最高分 <b>')+fmtN(r.score)+T('</b>＝')+fmtN(r.C)+T(' 個 × ')+c.nb+T(' 營 × ')+c.pts+T(' 分</div>')+boxLine(r.score,H);
+  if(r.mode==='late'){h+=T('<div class="note bad">原本的開練時間已經過了。現在開練，每個兵營要加速 <b>')+hmAcc(r.accel)+'</b>'+(c.nb>1?T('（')+c.nb+T(' 營共 ')+hmAcc(r.accel*c.nb)+T('）'):'')+T('，才能在換日後 15 分鐘內練好。</div>');}
+  if(r.mode==='wake'){h+=T('<div class="note wn">理想開練時間在你睡覺中，改成起床後開練，每個兵營要加速 <b>')+hmAcc(r.accel)+'</b>'+(c.nb>1?T('（')+c.nb+T(' 營共 ')+hmAcc(r.accel*c.nb)+T('）'):'')+T('。</div>');
+    if(r.alt){h+=T('<div class="note in">不想用加速：也可以 <b>')+tl(r.alt.s,tz,now)+T('</b> 睡前開練')+(r.off?T('（時段 ')+md(r.alt.slot,tz)+' '+hm(r.alt.slot,tz)+T('～')+hm(r.alt.slot+1740,tz)+T('）'):'')+T('，<b>')+tl(r.alt.f,tz,now)+T('</b> 練好。但那時你醒著，要忍 ')+hmAcc(r.alt.aw)+T(' 不收，等到 ')+hm(H,tz)+T(' 換日後才收，按到就沒分。</div>');}
+  }
+  if(r.mode==='early'){h+=T('<div class="note ok">理想開練時間在你睡覺中，改成睡前開練：練好時你還在睡，起床（')+hm(H,tz)+T(' 換日後）再收就好，零加速。</div>');}
+  if(c.nb>1&&r.accel===0){}
+  h+=T('<div class="kv"><span>每個兵營一批</span><b>')+fmtN(r.C)+T(' 個')+(p.dia?T('（含 3000鑽 ×3）'):'')+'</b></div>';
+  h+=T('<div class="kv"><span>總速度</span><b>')+(r.S/100)+'%'+(r.off?T('（含')+r.off.name+' +'+r.off.pct+T('%）'):'')+'</b></div>';
+  h+=T('<div class="kv"><span>這批要練</span><b>')+durT(r.T)+'</b></div>';
+  if(r.off){
+    h+=T('<div class="kv"><span>🏅 官職時段（')+r.off.name+T('）</span><b>')+md(r.slot,tz)+T('（')+wk(parts(r.slot,tz).y,parts(r.slot,tz).m,parts(r.slot,tz).d)+T('）')+hm(r.slot,tz)+T('～')+hm(r.slot+1800-60,tz)+'<small>UTC '+md(r.slot,'UTC')+' '+hm(r.slot,'UTC')+T('～')+hm(r.slot+1800-60,'UTC')+'</small></b></div>';
+    h+=T('<div class="kv"><span>📋 預約開放（開練前 24 小時）</span><b>')+(r.book<=now?T('現在就能預約<small>時段還有空的話</small>'):tl(r.book,tz,now)+CD(r.book)+'<small>'+fmtU(r.book)+'</small>')+'</b></div>';
+  }
+  h+=T('<div class="kv"><span>⏰ 開練</span><b>')+tl(r.s,tz,now)+CD(r.s)+'<small>'+fmtU(r.s)+'</small></b></div>';
+  if(r.mode==='ok'&&r.rHi>r.rLo){h+=T('<div class="kv"><span>可開練範圍</span><b>')+hm(r.rLo,tz)+T('～')+hm(r.rHi,tz)+T('<small>這段內開練都會在換日後 0～15 分鐘練好</small></b></div>');}
+  h+=T('<div class="kv"><span>⚡ 加速</span><b>')+(r.accel>0?T('每營 ')+hmAcc(r.accel)+(c.nb>1?'<small>'+c.nb+T(' 營共 ')+hmAcc(r.accel*c.nb)+'</small>':''):T('0（零加速）'))+'</b></div>';
+  h+=T('<div class="kv"><span>📦 練好</span><b>')+tl(r.f,tz,now)+CD(r.f)+'<small>'+fmtU(r.f)+'</small></b></div>';
+  /* 步驟 */
+  if(r.off){ev.push({t:Math.max(now,r.book),ic:'📋',ti:T('預約官職：')+r.off.name,sub:T('時段 ')+slotTxt(r,tz)+T('（只能提前 24 小時預約，要搶）')});}
+  if(p.dia){ev.push({t:r.s-1,ic:'💎',ti:T('開 3000鑽（城鎮增益）'),sub:T('開練時一起開，數量 ×3、時間 ×3')});}
+  ev.push({t:r.s,ic:'⏰',ti:T('開練 ')+fmtN(r.C)+T(' 個／營'),sub:(r.off?T('要在官職時段內，'):'')+(r.accel>0?T('開練後每營用加速 ')+hmAcc(r.accel):T('不用加速'))});
+  if(r.f<H){ev.push({t:r.f,ic:'💤',ti:T('練好了，先別收'),sub:T('等換日後再收')});}
+  ev.push({t:Math.max(H,r.f),ic:'📦',ti:T('換日後收成，領分數'),sub:T('換日 ')+hm(H,tz)+T('，')+hm(H,tz)+T('～')+hm(H+CFG.WIN-60,tz)+T(' 之間收')+(r.f<H?T('（醒來再收也可以）'):'')});
+  ev.sort(function(a,b){return a.t-b.t;});
+  h+='<ol class="stps">'+ev.map(function(e,i){var past=e.t<now-60;return '<li class="stp'+(past?' past':'')+'"><div class="sn">'+(i+1)+'</div><div class="sbd"><div class="sti">'+e.ic+' '+e.ti+'</div><div class="stw">'+tl(Math.round(e.t/60)*60,tz,now)+CD(Math.round(e.t/60)*60)+'</div><small>'+fmtU(Math.round(e.t/60)*60)+'</small><small>'+e.sub+'</small></div></li>';}).join('')+'</ol>';
+  if(p.k==='chanD'&&!r.off.cap){var T2=batchTime(c.base,c.N*3,c.sp+c.base100);h+=T('<div class="hint">💡 總理大臣只加速度、不加容量：分數跟「④ 不排官職＋3000鑽」一樣，差別是這批少練 ')+hmAcc(T2-r.T)+T('。好處是開練時間晚一點、比較好配合作息。</div>');}
+  h+=T('<button class="btn" type="button" data-copy="1" style="width:100%;margin-top:8px">📋 複製作法提醒自己</button>');
+  if(!st.showU){h=h.replace(/<small>UTC [^<]*<\/small>/g,'');}
+  return h+'</div>';
+}
+function copyText(res,r){
+  var tz=res.tz,now=res.now,H=res.H,L=[],dia=r.p.dia?T('開三千鑽＋'):'';
+  L.push(T('練兵｜')+ACTS[actKey()]+' '+dayLabel(H).lb+T('｜')+r.p.n.replace(/^[①②③④⑤] /,''));
+  if(r.off){L.push(memoT(Math.max(now,r.book),tz,now)+T(' 預約：')+memoS(r.slot,tz)+' '+r.off.name);}
+  L.push(memoT(r.s,tz,now)+' '+dia+T('開練')+(r.accel>0?T('（每營加速 ')+hmAcc(r.accel)+T('）'):''));
+  L.push(memoT(Math.max(H,r.f),tz,now)+T(' 收成'));
+  L.push(T('（時區 ')+offStr(offMin(now,tz))+T('）'));
+  return L.join('\n');
+}
+
+
+/* ===== 階段二：收成日當天第二波 ===== */
+function maxCount(base,avail,S){
+  if(avail<=0){return 0;}
+  var c=Math.floor(avail*(10000+S)/(base*10000));
+  while(c>0&&batchTime(base,c,S)>avail){c--;}
+  while(batchTime(base,c+1,S)<=avail){c++;}
+  return c;
+}
+function w2Begin(res){
+  var H=res.H,tz=res.tz,e=null,i;
+  if(st.w2.start){var a=st.w2.start.split(':'),p=parts(H,tz);
+    for(i=0;i<2;i++){var ts=zonedToTs(p.y,p.m,p.d+i,+a[0],+a[1],tz);if(ts>=H&&ts<H+86400){e=ts;break;}}}
+  if(e==null){e=Math.max(res.now,H+CFG.WIN);}
+  return Math.ceil(e/60)*60;
+}
+function w2Deadline(res,e){
+  var D=res.H+86400-60,tz=res.tz,w=res.wins;
+  if(w.length&&asleep(D,tz,w)){var t=Math.floor(D/60)*60;while(t>e&&asleep(t,tz,w)){t-=60;}return t;}
+  return D;
+}
+function wave2(res,B,offK,dia){
+  var c=res.c,tz=res.tz,w=res.wins,off=offK&&offK!=='none'?c.O[offK]:null;
+  var e=w2Begin(res),De=w2Deadline(res,e),b=B,t=e,list=[],first=true,i;
+  for(i=0;i<200;i++){
+    if(w.length&&asleep(t,tz,w)){t=nextAwake(t,tz,w);}
+    if(t>=De){break;}
+    var cnt=(c.N+(first&&off?off.cap:0))*(first&&dia?3:1),S=c.sp+c.base100+(first&&off?off.speed:0),T=batchTime(c.base,cnt,S),acc=0,cut=false;
+    if(T-b<=De-t){acc=Math.min(b,T);}
+    else{cnt=maxCount(c.base,De-t+b,S);if(cnt<1){break;}T=batchTime(c.base,cnt,S);acc=Math.min(b,T);cut=true;}
+    b-=acc;
+    list.push({s:t,cnt:cnt,T:T,acc:acc,f:t+T-acc,first:first,S:S,cut:cut,off:first&&off,dia:first&&dia});
+    t=t+T-acc;first=false;
+    if(cut||(t>=De-60&&b<60)){break;}
+  }
+  var tot=list.reduce(function(a,x){return a+x.cnt;},0);
+  var r={e:e,De:De,list:list,tot:tot,score:Math.round(tot*c.nb*c.pts),used:B-b,left:b,off:off};
+  if(off){r.slot=Math.floor(e/1800)*1800;r.book=r.slot-86400;}
+  return r;
+}
+function bVal(){var x=num(st.w2.B);return x==null||x<0?0:x;}
+function w2Html(res){
+  var tz=res.tz,now=res.now,H=res.H,w=st.w2,pre=now<H;
+  var h=T('<h2>階段二：收成日當天的第二波</h2>');
+  h+=T('<div class="hint">第一波收完，兵營就空了。當天換日前收成的每一批都算分，所以從第一波收完開始一直接著練。拉桿＝你願意用多少加速（每個兵營）。</div>');
+  if(pre){h+=T('<div class="note in">收成日還沒到，先用「換日後 15 分鐘收完第一波」（')+tl(H+CFG.WIN,tz,now)+T('）試算。到了當天，會改用現在時間算。</div>');}
+  h+=T('<label for="w2start">第一波收完、第二波開練時間（選填）</label><input type="time" id="w2start" step="60" value="')+esc(w.start)+T('" aria-label="第二波開練時間"><div class="hint">空著＝')+(pre?T('換日後 15 分鐘'):T('現在'))+T('。時間用目前使用時區。</div>');
+  h+=T('<div class="lb">第二波第一批要當官職嗎？</div><div class="chips">')+[['none',T('不當')],['cos',T('參謀長')],['chan',T('總理大臣')]].map(function(o){return '<button type="button" class="chip'+(w.off===o[0]?' on':'')+'" data-w2off="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>';
+  h+=T('<div class="hint">官職一樣要提前 24 小時預約；同一天同一人能不能再當一次官職：待確認。官職只加在第一批。</div>');
+  h+='<label class="opt"><input type="checkbox" id="w2dia"'+(w.dia?' checked':'')+T('><span>第一批也開 3000鑽（通常不用）</span></label>');
+  h+=T('<div class="lb">加速預算（每個兵營）</div><div class="sl"><input type="range" id="w2range" min="0" max="48" step="0.5" value="')+Math.min(48,bVal())+T('" aria-label="加速小時拉桿"><input type="text" id="w2B" inputmode="decimal" autocomplete="off" value="')+esc(w.B)+T('" aria-label="加速小時"><span>小時</span></div>');
+  h+=T('<div class="hint">拉桿到 48 小時；要更多直接在框裡打。</div>');
+  return h+'<div id="w2out"></div>';
+}
+function w2Out(){
+  var res=window.__res,el=$('w2out');if(!el||!res||res.errors.length){return;}
+  var tz=res.tz,now=res.now,H=res.H,c=res.c,w=st.w2,B=Math.round(bVal()*3600);
+  var r=wave2(res,B,w.off,w.dia),r0=wave2(res,0,w.off,w.dia),r1=wave2(res,B+3600,w.off,w.dia);
+  var h='';
+  if(r.e>=r.De){el.innerHTML=T('<div class="note bad">當天已經沒有時間練第二波了（要在 ')+tl(H+86400-60,tz,now)+T(' 前收成）。</div>');return;}
+  var add=r.score-r0.score,ph=B>0?Math.round(add/(B/3600)):0,nx=r1.score-r.score;
+  h+=T('<div class="w2big"><div><span>第二波分數</span><b>')+fmtN(r.score)+T('</b></div><div><span>比不加速多</span><b>+')+fmtN(add)+T('</b></div><div><span>每 1 小時加速換</span><b>')+(B>0?fmtN(ph):fmtN(nx))+T(' 分</b></div></div>');
+  h+=T('<div class="hint">再多加 1 小時，還能多 <b>')+fmtN(nx)+T('</b> 分')+(nx<=0?T('（加了也沒用）'):'')+T('。分數＝')+fmtN(r.tot)+T(' 個 × ')+c.nb+T(' 營 × ')+c.pts+T(' 分。</div>');
+  if(r.left>=60&&B>0){h+=T('<div class="note wn">有 ')+hmAcc(r.left)+T(' 加速用不到：卡在睡覺時間或當天已經練滿。</div>');}
+  if(r.off){h+='<div class="note in">🏅 '+r.off.name+T('時段 <b>')+md(r.slot,tz)+' '+hm(r.slot,tz)+T('～')+hm(r.slot+1740,tz)+T('</b>，要在 <b>')+tl(r.book,tz,now)+T('</b> 預約')+(r.book<=now?T('（已經過了，沒預約到就選「不當」）'):'')+T('。</div>');}
+  var L=r.list[r.list.length-1];
+  if(L){var lat=r.De-L.T+L.acc;h+=T('<div class="ql">⏰ 最後一批最晚開練：<b>')+tl(Math.min(lat,r.De),tz,now)+T('</b>（')+fmtU(Math.min(lat,r.De))+T('）</div>');}
+  h+=T('<div class="ql">📦 全部要在 <b>')+tl(r.De,tz,now)+T('</b> 前收完（')+fmtU(r.De)+T('）')+(r.De<H+86400-60?T('，再晚你在睡覺'):'')+'</div>';
+  h+='<ol class="stps">'+r.list.map(function(x,i){
+    var tag=(x.off?'🏅'+x.off.name+' ':'')+(x.dia?T('💎3000鑽 '):'');
+    return '<li class="stp'+(x.f<now-60?' past':'')+'"><div class="sn">'+(i+1)+T('</div><div class="sbd"><div class="sti">⏰ 第 ')+(i+1)+T(' 批 ')+fmtN(x.cnt)+T(' 個／營 ')+tag+(x.cut?T('<span class="bd2">（練不滿，少練一些）</span>'):'')+'</div><div class="stw">'+tl(x.s,tz,now)+T(' 開練</div><small>')+fmtU(x.s)+T('・要練 ')+durT(x.T)+'</small>'+(x.acc>0?T('<small class="bd2">⚡ 每營加速 ')+hmAcc(x.acc)+'</small>':'')+'<small>📦 '+tl(x.f,tz,now)+T(' 練好就收</small></div></li>');
+  }).join('')+'</ol>';
+  if(!r.list.length){h+=T('<div class="note bad">時間不夠練任何一批。</div>');}
+  var hs=[0,1,2,4,8,12,24],cur=bVal();if(hs.indexOf(cur)<0){hs.push(cur);hs.sort(function(a,b){return a-b;});}
+  var base0=r0.score,prev=null;
+  h+=T('<details class="inl" open><summary>加速划不划算（每個兵營）</summary><table class="cmp"><tr><th>加速</th><th>分數</th><th>比不加速</th><th>每小時換</th></tr>')+hs.map(function(x){var q=wave2(res,Math.round(x*3600),w.off,w.dia);var s='<tr'+(x===cur?' class="sc"':'')+'><td>'+x+T(' 小時</td><td>')+fmtN(q.score)+'</td><td>+'+fmtN(q.score-base0)+'</td><td>'+(x>0?fmtN(Math.round((q.score-base0)/x)):T('－'))+'</td></tr>';return s;}).join('')+'</table><div class="hint">'+c.nb+T(' 個兵營要各用一次，總共要 ')+c.nb+T(' 倍的加速。</div></details>');
+  h+=T('<details class="inl"><summary>第一批當不當官職比一比（同樣加速 ')+bVal()+T(' 小時）</summary><table class="cmp"><tr><th></th><th>分數</th><th>比不當</th></tr>')+[['none',T('不當')],['cos',T('參謀長')],['chan',T('總理大臣')]].map(function(o){var q=wave2(res,B,o[0],w.dia),z=wave2(res,B,'none',w.dia);return '<tr'+(o[0]===w.off?' class="sc"':'')+'><td>'+o[1]+'</td><td>'+fmtN(q.score)+'</td><td>'+(o[0]==='none'?T('－'):'+'+fmtN(q.score-z.score))+'</td></tr>';}).join('')+'</table></details>';
+  h+=T('<div class="hint">算法：加速一開練就用掉，後面的批次跟著提早；練好時你在睡覺，下一批等起床才開。</div>');
+  el.innerHTML=h;
+}
+
+/* ===== 最簡易版 ===== */
+function simplePick(res){
+  var d=st.dia==='yes',g=function(k){return res.plans.filter(function(r){return r.p.k===k;})[0];};
+  return d?[g('cosD'),g('chanD'),g('noneD')]:[g('cos'),g('chan'),g('none')];
+}
+function latestStart(r){return r.mode==='ok'?r.rHi:r.s;}
+
+
+function cdTxt(ts){
+  var s=ts-nowSec();if(s<=60){return s>-60?T('就是現在'):T('已過');}
+  var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  return T('還有 ')+(d?d+T(' 天 '):'')+(h?h+T(' 小時 '):'')+(d?'':m+T(' 分'));
+}
+function cdB(ts){return '<span class="cdx'+(ts-nowSec()<=60?' past':'')+'" data-ts="'+ts+'">⏳ '+cdTxt(ts)+'</span>';}
+function laterSlots(res,A,B){
+  if(!A||!A.off||!B||!B.off){return [];}
+  var c=res.c,o=[],sl;
+  for(sl=A.slot+1800;sl<B.slot&&o.length<6;sl+=1800){
+    var acc=Math.max(0,Math.ceil((sl+A.T-(res.H+CFG.AIM))/60)*60);o.push({sl:sl,acc:acc});
+  }
+  return o;
+}
+function simpleHtml(res){
+  var tz=res.tz,now=res.now,H=res.H,dl=dayLabel(H),d=st.dia==='yes';
+  var h='<section class="card" id="res">';
+  if(!st.dia){return h+T('<h2>答案</h2><div class="note wn">請在上面按「💎 花鑽？」選要不要花 3000鑽。</div></section>');}
+  var P=simplePick(res),A=P[0],B=P[1],C=P[2],ans=st.ans==='long'?'long':'short';
+  h+='<div class="tabs"><button type="button" class="tab'+(ans==='short'?' on':'')+T('" data-ans="short"><b>簡答</b><small>時間軸＋倒數</small></button><button type="button" class="tab')+(ans==='long'?' on':'')+T('" data-ans="long"><b>詳答</b><small>每個選擇的細節</small></button></div>');
+  if(ans==='long'){return h+longHtml(res,P)+'</section>';}
+  var ev=[];
+  function add(t,cls,ic,ti,sub){ev.push({t:t,cls:cls,ic:ic,ti:ti,sub:sub||''});}
+  var ls=laterSlots(res,A,B);
+  var note=ls.length?T('搶不到這格，也可以搶晚一點的參謀長時段（要加速）：')+ls.map(function(x){return hm(x.sl,tz)+T(' 時段 每營加速 ')+hmAcc(x.acc);}).join(T('、'))+T('。搶到更早的時段也可以，不用加速，練好先別收、換日後再收。不想加速 → 改排總理大臣。'):'';
+  add(Math.max(now,A.book),'c1','📋',T('🥇 搶參謀長'),T('時段 ')+md(A.slot,tz)+' '+hm(A.slot,tz)+T('～')+hm(A.slot+1740,tz)+(A.book<=now?T('（現在就能搶）'):''));
+  add(Math.max(now,B.book),'c2','📋',T('🥈 沒搶到 → 搶總理大臣'),T('時段 ')+md(B.slot,tz)+' '+hm(B.slot,tz)+T('～')+hm(B.slot+1740,tz)+(B.score===C.score?T('・分數跟不排官職一樣，只是能晚一點開練'):''));
+  add(A.s,'c1','⏰',T('🥇 參謀長：')+(d?T('開三千鑽＋'):'')+T('開練'),(A.accel>0?T('每營加速 ')+hmAcc(A.accel)+T('・'):'')+fmtN(A.score)+T(' 分'));
+  add(B.s,'c2','⏰',T('🥈 總理大臣：')+(d?T('開三千鑽＋'):'')+T('開練'),(B.accel>0?T('每營加速 ')+hmAcc(B.accel)+T('・'):'')+fmtN(B.score)+T(' 分'));
+  add(latestStart(C),'c3','⏰',T('🥉 都沒排到：最晚開練'),(d?T('開三千鑽＋開練・'):'')+(C.accel>0?T('每營加速 ')+hmAcc(C.accel)+T('・'):'')+fmtN(C.score)+T(' 分'));
+  add(H,'c4','📦',T('換日收成'),hm(H,tz)+T('～')+hm(H+CFG.WIN-60,tz)+T(' 之間收'));
+  ev.sort(function(x,y){return x.t-y.t;});
+  h+='<div class="hint">'+ACTS[actKey()]+' '+dl.lb+T('・')+(d?T('💎 花鑽'):T('不花鑽'))+T('・換日 ')+tl(H,tz,now)+'</div>';
+  h+='<ol class="tlx">'+ev.map(function(e){
+    var x='<li class="'+e.cls+'"><div class="tlt"><b>'+tl(e.t,tz,now)+'</b>'+cdB(e.t)+'</div><div class="tli">'+e.ic+' '+e.ti+'</div><small>'+e.sub+'</small>';
+    if(e.cls==='c1'&&e.ic==='📋'&&note){x+='<div class="tln">💡 '+note+'</div>';}
+    return x+'</li>';}).join('')+'</ol>';
+  h+=T('<div class="tlg2"><span class="k c1"></span>參謀長　<span class="k c2"></span>總理大臣　<span class="k c3"></span>不排官職</div>');
+  h+=T('<button class="btn" type="button" data-copys="1" style="width:100%;margin-top:10px">📋 複製作法提醒自己</button>');
+  return h+'</section>';
+}
+function longHtml(res,P){
+  var tz=res.tz,now=res.now,H=res.H,d=st.dia==='yes',A=P[0],B=P[1],C=P[2],h='';
+  function acc(r){return r.accel>0?T('<div class="ql bd2">⚡ 開練後每營要加速 ')+hmAcc(r.accel)+'</div>':'';}
+  function blk(cls,ttl,r,kind){
+    var x='<div class="sa '+cls+'"><div class="sat">'+ttl+'</div>';
+    if(kind==='off'){
+      x+=T('<div class="sar"><span>📋 排隊</span><b>')+(r.book<=now?T('現在就去搶'):tl(r.book,tz,now)+'<br>'+cdB(r.book))+'</b></div>';
+      x+=T('<div class="sar"><span>🏅 時段</span><b>')+md(r.slot,tz)+' '+hm(r.slot,tz)+T('～')+hm(r.slot+1740,tz)+'</b></div>';
+      x+=T('<div class="sar"><span>⏰ 開練</span><b>')+tl(r.s,tz,now)+'<br>'+cdB(r.s)+'</b></div>';
+    }else{x+=T('<div class="sar"><span>⏰ 最晚開練</span><b>')+tl(latestStart(r),tz,now)+'<br>'+cdB(latestStart(r))+'</b></div>';}
+    x+=T('<div class="sar"><span>📦 練好</span><b>')+tl(r.f,tz,now)+'<br>'+cdB(r.f)+'</b></div>';
+    x+=T('<div class="ql">🪖 每營一批 ')+fmtN(r.C)+T(' 個・要練 ')+durT(r.T)+'</div>';
+    if(d){x+=T('<div class="ql">💎 開練時一起開 3000鑽</div>');}
+    x+=acc(r);
+    if(r.mode==='early'){x+=T('<div class="ql">💤 你睡著時練好，換日後再收</div>');}
+    if(r.mode==='late'){x+=T('<div class="ql bd2">原本的時間已經過了</div>');}
+    return x+'<div class="ql">🏆 '+fmtN(r.score)+T(' 分＝')+fmtN(r.C)+' × '+res.c.nb+T(' 營 × ')+res.c.pts+T(' 分</div></div>');
+  }
+  h+=blk('s1',T('🥇 第一選擇：排參謀長'),A,'off');
+  var ls=laterSlots(res,A,B);
+  if(ls.length){h+=T('<div class="sa"><div class="sat">搶到晚一點的參謀長時段</div>')+ls.map(function(x){return '<div class="sar"><span>'+hm(x.sl,tz)+T('～')+hm(x.sl+1740,tz)+T('</span><b>每營加速 ')+hmAcc(x.acc)+'</b></div>';}).join('')+T('<div class="hint">分數一樣是 ')+fmtN(A.score)+T('。不想加速就改排總理大臣。</div></div>');}
+  h+=T('<div class="sarw">搶不到參謀長 ⬇</div>');
+  h+=blk('s2',T('🥈 第二選擇：排總理大臣'),B,'off');
+  if(B.score===C.score){h+=T('<div class="hint">總理大臣不加容量，分數跟不排官職一樣，好處是可以晚 ')+hmAcc(B.s-latestStart(C))+T(' 開練。</div>');}
+  h+=T('<div class="sarw">都沒排到 ⬇</div>');
+  h+=blk('s3',T('🥉 不排官職'),C,'none');
+  h+=T('<div class="sa"><div class="sar"><span>📦 收成</span><b>')+hm(H,tz)+T('～')+hm(H+CFG.WIN-60,tz)+'<br>'+cdB(H)+T('</b></div><div class="ql">換日後馬上收，第一波分數就拿到了。</div></div>');
+  h+=T('<button class="btn" type="button" data-copys="1" style="width:100%;margin-top:10px">📋 複製作法提醒自己</button>');
+  h+=T('<div class="hint">想看五種做法比一比：按「🏠 回首頁」→「第一次使用」。</div>');
+  return h;
+}
+function chipsBar(res){
+  var c=res.c,O=c.O,a=[];
+  var d1=st.target?(function(){var H=keyTs(st.target),p=parts(H,'UTC');return ACTS[actKey()]+T('・')+dayLabel(H).lb+' '+dw(p);})():null;
+  a.push(['q1',d1?d1+(actKey()==='duel'?T('・威爾森 Lv.')+st.wil:''):T('選活動和收成日'),!d1]);
+  a.push(['q2','T'+c.tier+T('、')+c.lv.name+' × '+c.nb+T(' 個兵營'),false]);
+  a.push(['q3',c.N&&c.base100!=null?T('一批 ')+fmtN(c.N)+T(' 個・速度 ')+((c.lv.sp+c.base100)/100)+'%':T('填容量、速度綠字'),!(c.N&&c.base100!=null)]);
+  a.push(['q4',T('官職：參謀長 +')+O.cos.pct+T('%／+')+O.cos.cap+T('、總理大臣 +')+O.chan.pct+'%',false]);
+  a.push(['q5',winList().length?T('睡覺 ')+st.sleepFrom+T('～')+st.sleepTo:T('睡覺：沒填'),false]);
+  a.push(['q6',st.dia==='yes'?T('💎 花 3000鑽'):st.dia==='no'?T('不花鑽'):T('💎 花鑽？'),!st.dia]);
+  return a.map(function(x){return '<button type="button" class="cb'+(x[2]?' miss':'')+(curOpen()===x[0]?' on':'')+'" data-open="'+x[0]+'">'+esc(x[1])+' <span class="ed">✏️</span></button>';}).join('');
+}
+function curOpen(){
+  if(st.mode==='full'){return '';}
+  if(st.open==='-'){return '';}
+  if(st.open){return st.open;}
+  if(!st.target){return 'q1';}
+  var c=ctxOf();if(!(c.N&&c.base100!=null)){return 'q3';}
+  if(!st.dia){return 'q6';}
+  return '';
+}
+function simpleText(res){
+  var tz=res.tz,now=res.now,H=res.H,d=st.dia==='yes',P=simplePick(res),A=P[0],B=P[1],C=P[2],L=[],dia=d?T('開三千鑽＋'):'';
+  function ac(r){return r.accel>0?T('（每營加速 ')+hmAcc(r.accel)+T('）'):'';}
+  L.push(T('練兵｜')+ACTS[actKey()]+' '+dayLabel(H).lb);
+  L.push(memoT(Math.max(now,A.book),tz,now)+T(' 預約：')+memoS(A.slot,tz)+T(' 參謀長'));
+  L.push(memoT(A.s,tz,now)+' '+dia+T('開練')+ac(A));
+  L.push(T('沒搶到：')+memoT(Math.max(now,B.book),tz,now)+T(' 預約：')+memoS(B.slot,tz)+T(' 總理大臣 → ')+memoT(B.s,tz,now)+' '+dia+T('開練')+ac(B));
+  L.push(T('都沒排到：最晚 ')+memoT(latestStart(C),tz,now)+' '+dia+T('開練')+ac(C));
+  L.push(memoT(H,tz,now)+T(' 收成'));
+  L.push(T('（時區 ')+offStr(offMin(now,tz))+T('）'));
+  return L.join('\n');
+}
+
+var LAST=null;
+function tabsHtml(){
+  return ''; /* 階段二 12/14 若若：先當備案，暫不顯示 */
+  return '<div class="tabs"><button type="button" class="tab'+(st.tab!=='p2'?' on':'')+T('" data-tab="p1"><b>階段一</b><small>收成日之前：第一波怎麼排</small></button><button type="button" class="tab')+(st.tab==='p2'?' on':'')+T('" data-tab="p2"><b>階段二</b><small>收成日當天：第二波要不要加速</small></button></div>');
+}
+function render(res){
+  var el=$('results');
+  st.tab='p1';
+  if(st.tab==='p2'){LAST=null;el.innerHTML='<section class="card" id="res">'+tabsHtml()+(res.errors.length?T('<div class="hint">上面填完就會出現。</div>'):w2Html(res))+'</section>';if(!res.errors.length){w2Out();}return;}
+  if(res.errors.length){el.innerHTML='<section class="card" id="res">'+tabsHtml()+T('<div class="hint">上面填完就會出現。</div></section>');LAST=null;return;}
+  if(!res.plans){el.innerHTML='<section class="card" id="res">'+tabsHtml()+T('<div class="note in">收成日已經換日了，第一波的前置計算用不到了。請改選下一個收成日。</div></section>');LAST=null;return;}
+  var tz=res.tz,now=res.now,H=res.H,c=res.c,dl=dayLabel(H),PL=res.plans.filter(function(r){return !r.p.hide;});
+  if(st.mode!=='full'){el.innerHTML=simpleHtml(res);LAST=null;return;}
+  var mx=Math.max.apply(null,PL.map(function(r){return r.score||0;}));
+  var pick=st.pick;if(!PL.some(function(r){return r.p.k===pick;})){pick=PL[0].p.k;}
+  var h='<section class="card" id="res">'+tabsHtml()+T('<h2>五種做法：第一波收成</h2>');
+  h+='<div class="hint">'+ACTS[actKey()]+' <b>'+dl.lb+T('</b>・換日 <b>')+tl(H,tz,now)+T('</b>（')+fmtU(H)+T('）。點圖卡看細節。</div>');
+  h+='<div class="pg">'+PL.map(function(r){
+    var w=mx?Math.max(2,Math.round(r.score/mx*100)):0;
+    return '<button type="button" class="pc'+(r.p.k===pick?' on':'')+'" data-pick="'+r.p.k+'"><span class="pn">'+r.p.n+(r.score===mx?T('<span class="top">最高</span>'):'')+'</span><span class="pv">'+fmtN(r.score)+T(' <small>分</small></span><span class="pb"><i style="width:')+w+'%"></i></span><span class="pl">'+cardLine(r,tz,now)+'</span></button>';
+  }).join('')+'</div>';
+  var sel=PL.filter(function(r){return r.p.k===pick;})[0];
+  h+=detailHtml(res,sel);
+  h+=T('<div class="note in">看懂了？下次從首頁按「⚡ 之後使用」，填好就直接給時間。</div>');
+  h+=T('<details class="inl"><summary>五種一起比（表格）</summary><table class="cmp"><tr><th></th>')+PL.map(function(r){return '<th>'+r.p.n.charAt(0)+'</th>';}).join('')+'</tr>';
+  h+=T('<tr class="sc"><td>分數</td>')+PL.map(function(r){return '<td>'+fmtN(r.score)+'</td>';}).join('')+'</tr>';
+  h+=T('<tr><td>一批（每營）</td>')+PL.map(function(r){return '<td>'+fmtN(r.C)+'</td>';}).join('')+'</tr>';
+  h+=T('<tr><td>開練</td>')+PL.map(function(r){return '<td>'+md(r.s,tz)+'<br>'+hm(r.s,tz)+'</td>';}).join('')+'</tr>';
+  h+=T('<tr><td>預約開放</td>')+PL.map(function(r){return '<td>'+(r.off?(r.book<=now?T('現在'):md(r.book,tz)+'<br>'+hm(r.book,tz)):T('－'))+'</td>';}).join('')+'</tr>';
+  h+=T('<tr><td>加速／營</td>')+PL.map(function(r){return '<td>'+(r.accel>0?hmS(r.accel):'0')+'</td>';}).join('')+'</tr></table>';
+  h+=T('<div class="hint">① 參謀長＋3000鑽 ② 總理大臣＋3000鑽 ③ 參謀長不用鑽 ④ 不排官職＋3000鑽 ⑤ 不排官職不用鑽</div></details>');
+  el.innerHTML=h+'</section>';
+  LAST={res:res,r:sel};
+}
+function refresh(){
+  var now=nowSec(),res=compute(now);
+  derive(now,res);render(res);
+  window.__res=res;
+}
+
+/* ===== 事件 ===== */
+function onChange(){readForm();save();refresh();}
+document.addEventListener('input',function(e){var t=e.target;if(!(t.closest&&t.closest('.wrap'))){return;}
+  if(t.id==='w2range'){st.w2.B=t.value;$('w2B').value=t.value;save();w2Out();return;}
+  if(t.id==='w2B'){st.w2.B=t.value;var v=num(t.value);if(v!=null){$('w2range').value=Math.min(48,Math.max(0,v));}save();w2Out();return;}
+  if(t.id==='w2start'){st.w2.start=t.value;save();w2Out();return;}if(t.id==='tz'||t.id==='tzOff'){return;}if(t.tagName==='INPUT'&&t.type==='text'){onChange();}});
+document.addEventListener('change',function(e){
+  var t=e.target;if(!(t.closest&&t.closest('.wrap'))){return;}
+  if(t.id==='w2range'||t.id==='w2B'){return;}
+  if(t.id==='w2start'){st.w2.start=t.value;save();w2Out();return;}
+  if(t.id==='w2dia'){st.w2.dia=t.checked;save();w2Out();return;}
+  if(t.id==='tz'||t.id==='tzOff'){var was=st.tz==='custom';readForm();if(st.tz==='custom'&&!was){st.tzOff=devOff();}if(st.tz!=='custom'||t.id==='tzOff'){st.hdrCol=true;}save();writeForm();refresh();return;}
+  onChange();
+});
+document.addEventListener('click',function(e){
+  var t=e.target,el;
+  el=t.closest&&t.closest('[data-enter]');if(el){st.mode=el.getAttribute('data-enter');save();$('splash').classList.add('hide');$('app').classList.remove('hide');refresh();window.scrollTo(0,0);return;}
+  el=t.closest&&t.closest('[data-lang]');if(el){st.lang=el.getAttribute('data-lang');st.reopen=!$('app').classList.contains('hide');save();location.reload();return;}
+  el=t.closest&&t.closest('[data-hdr]');if(el){st.hdrCol=el.getAttribute('data-hdr')==='close';save();refresh();return;}
+  el=t.closest&&t.closest('[data-vt]');if(el){var vk=el.getAttribute('data-vt');st[vk]=!st[vk];save();refresh();return;}
+  el=t.closest&&t.closest('[data-open]');if(el){var oid=el.getAttribute('data-open');st.open=curOpen()===oid?'-':oid;save();refresh();var se=$('sec-'+oid);if(st.open===oid&&se&&se.scrollIntoView){se.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+  el=t.closest&&t.closest('[data-ans]');if(el){st.ans=el.getAttribute('data-ans');save();refresh();return;}
+  el=t.closest&&t.closest('[data-home]');if(el){$('app').classList.add('hide');$('splash').classList.remove('hide');window.scrollTo(0,0);return;}
+  el=t.closest&&t.closest('[data-dia]');if(el){st.dia=el.getAttribute('data-dia');if(st.mode!=='full'){st.open='-';}save();refresh();var rr=$('res');if(rr&&rr.scrollIntoView){rr.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+  if(t.getAttribute&&t.getAttribute('data-copys')){var tx=simpleText(window.__res);var dn=function(){t.textContent=T('✓ 已複製');setTimeout(function(){t.textContent=T('📋 複製作法提醒自己');},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(dn,function(){fb(tx,dn);});}else{fb(tx,dn);}return;}
+  el=t.closest&&t.closest('[data-tab]');if(el){st.tab=el.getAttribute('data-tab');save();refresh();return;}
+  el=t.closest&&t.closest('[data-w2off]');if(el){st.w2.off=el.getAttribute('data-w2off');save();refresh();return;}
+  if(t.id==='themeBtn'){st.theme=st.theme==='auto'?'light':st.theme==='light'?'dark':'auto';save();writeForm();return;}
+  if(t.id==='clrSleep'){st.sleepFrom='';st.sleepTo='';save();writeForm();refresh();return;}
+  if(t.id==='offReset'){st.off={cosSp:OFF_DEF.cosSp,cosCap:OFF_DEF.cosCap,chanSp:OFF_DEF.chanSp,chanCap:OFF_DEF.chanCap};save();writeForm();refresh();return;}
+  el=t.closest&&t.closest('[data-day]');if(el){st.target=el.getAttribute('data-day');save();writeForm();refresh();return;}
+  el=t.closest&&t.closest('[data-pick]');if(el){st.pick=el.getAttribute('data-pick');save();refresh();var d=$('detail');if(d&&d.scrollIntoView){d.scrollIntoView({behavior:'smooth',block:'nearest'});}return;}
+  el=t.closest&&t.closest('[data-go]');if(el){var g=$(el.getAttribute('data-go'));if(g&&g.scrollIntoView){g.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+  el=t.closest&&t.closest('[data-tog]');if(el&&st.mode!=='full'){st.open='-';save();refresh();return;}
+  if(el){var id=el.getAttribute('data-tog');st.col[id]=!st.col[id];save();refresh();return;}
+  if(t.getAttribute&&t.getAttribute('data-done')&&st.mode!=='full'){st.open='-';save();refresh();window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(t.getAttribute&&t.getAttribute('data-done')){var dn=t.getAttribute('data-done');st.col[dn]=true;save();refresh();$('sec-'+dn).scrollIntoView({block:'start'});return;}
+  if(t.getAttribute&&t.getAttribute('data-copy')&&LAST){
+    var txt=copyText(LAST.res,LAST.r),done=function(){t.textContent=T('✓ 已複製');setTimeout(function(){t.textContent=T('📋 複製作法提醒自己');},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb(txt,done);});}else{fb(txt,done);}
+  }
+});
+function fb(txt,done){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){window.prompt(T('請手動複製：'),txt);}document.body.removeChild(ta);}
+setInterval(function(){$('clock').textContent=fmt(nowSec(),TZ());[].forEach.call(document.querySelectorAll('.cdx'),function(e){var ts=+e.getAttribute('data-ts');e.textContent='⏳ '+cdTxt(ts);e.classList.toggle('past',ts-nowSec()<=60);});},15000);
+setInterval(function(){var a=document.activeElement;if(!a||a.tagName!=='INPUT'){refresh();}},60000);
+
+st.lang=LANG;i18nDom();buildStatic();writeForm();refresh();
+if(st.reopen){st.reopen=false;save();$('splash').classList.add('hide');$('app').classList.remove('hide');}
+window.TB={state:function(){return st;},set:function(s){st=s;save();writeForm();refresh();},def:defState,copy:function(){return st.mode!=='full'?simpleText(window.__res):(LAST?copyText(LAST.res,LAST.r):'');}};
+})();
+</script>
+</body>
+</html>
