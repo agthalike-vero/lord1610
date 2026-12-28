@@ -146,7 +146,8 @@ var EV=[
 ];
 var TOOLS=[
  {ico:'🛡️',t:['練兵精簡版','Troop Training Quick Guide','Guide express d\'entraînement'],n:['幾點排官職、幾點開練，幫你算好','Which office to book and when to start — worked out for you','Quel poste réserver et quand lancer — on calcule pour vous'],href:'/train/'},
- {ico:'🧭',t:['尋寶練習','Finders Practice','Entraînement Finders'],n:['尋寶・計分挑戰','Treasure search · Scoring challenge','Chasse au trésor · défi de score'],href:'/finders'}
+ {ico:'🧭',t:['尋寶練習','Finders Practice','Entraînement Finders'],n:['尋寶・計分挑戰','Treasure search · Scoring challenge','Chasse au trésor · défi de score'],href:'/finders'},
+ {ico:'⛏️',t:['冬幕尋寶 題庫','Winter Treasure Hunt Maps','Winter Treasure Hunt'],n:['1–30 關寶物位置，少挖空格','Treasure spots for stages 1–30, fewer wasted shovels','Emplacements des trésors, niveaux 1 à 30'],href:'/hunt/'}
 ];
 var S={
  sub:['Kingshot 活動攻略入口','Kingshot event guides','Guides des événements Kingshot'],
@@ -156,7 +157,7 @@ var S={
  start:['%s 開始','Starts %s','Début : %s'],left:['剩下 ','Time left: ','Reste : '],none:['目前沒有進行中的活動','Nothing is running right now','Aucun événement en cours'],
  d:[' 天 ',' d ',' j '],h:[' 小時',' h',' h'],m:[' 分',' min',' min']
 };
-var UPD=Date.UTC(2026,11,28,4,0);
+var UPD=Date.UTC(2026,11,28,5,52);
 function sg(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var LN=(function(){try{var v=JSON.parse(localStorage.getItem('lord1610:lang'));if(v==='zh'||v==='en'||v==='fr')return v}catch(e){}var n=(navigator.language||'').toLowerCase();return n.indexOf('zh')===0?'zh':n.indexOf('fr')===0?'fr':'en'})();
