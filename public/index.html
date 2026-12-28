@@ -157,7 +157,7 @@ var S={
  start:['%s 開始','Starts %s','Début : %s'],left:['剩下 ','Time left: ','Reste : '],none:['目前沒有進行中的活動','Nothing is running right now','Aucun événement en cours'],
  d:[' 天 ',' d ',' j '],h:[' 小時',' h',' h'],m:[' 分',' min',' min']
 };
-var UPD=Date.UTC(2026,11,28,5,52);
+var UPD=Date.UTC(2026,11,28,6,18);
 function sg(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var LN=(function(){try{var v=JSON.parse(localStorage.getItem('lord1610:lang'));if(v==='zh'||v==='en'||v==='fr')return v}catch(e){}var n=(navigator.language||'').toLowerCase();return n.indexOf('zh')===0?'zh':n.indexOf('fr')===0?'fr':'en'})();
