@@ -38,8 +38,9 @@ h1 span{display:inline-block}.drift .d1{fill:var(--sky)}.drift .d2{fill:var(--dr
 .sub{color:var(--sub);font-size:15px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 /* 木牌＋木板 */
-.sign{position:relative;z-index:1;width:max-content;margin:2px auto -14px;background:var(--wood);color:#fff;border:3px solid var(--wood2);border-top:6px solid #fff;border-radius:8px;padding:4px 12px;font-size:21px;font-weight:800;transform:rotate(-1deg)}
+.sign{position:relative;z-index:1;width:max-content;margin:2px auto -14px;background:var(--wood);color:#fff;border:3px solid var(--wood2);border-top:6px solid #fff;border-radius:8px;padding:4px 12px;font-size:21px;font-weight:800}
 .sign select{background:var(--wood2);color:#fff;border:0;font-weight:800;min-height:40px;padding:2px 8px}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:8px}.ar{width:44px;height:44px;padding:0;flex:none;border:0;border-radius:50%;background:var(--gold)}.ar svg{width:26px;height:26px;display:block;margin:auto;fill:none;stroke:#3b1d0c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ar:disabled{background:var(--wood2);cursor:default}.ar:disabled svg{stroke:#c79a7c}
 .plank{background-color:var(--wood);background-image:linear-gradient(var(--wood2) 3px,transparent 3px);background-size:100% 62px;border:3px solid var(--wood2);border-radius:10px 10px 0 0;padding:22px 10px 12px;color:#fff;text-align:center}
 .its{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .it{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;min-width:64px;padding:10px 5px 4px;color:var(--tin);background:var(--paper);font-size:14px;line-height:1.2;border:0;border-radius:3px;border-bottom:5px solid var(--t)}
@@ -124,7 +125,7 @@ h1 span:first-child{color:#ffd54a}
 <svg class="drift" viewBox="0 0 480 74" preserveAspectRatio="none" aria-hidden="true"><path class="d2" d="M0 34c70-26 130-8 200 4s120-8 280 6v30H0z"/><path class="d1" d="M0 54c90-20 170 6 250 4s150-22 230-6v22H0z"/></svg>
 </header>
 <main>
-<div class="sign"><label><span data-t="st1"></span> <select id="stage"></select> <span data-t="st2"></span></label><div class="need" id="need"></div></div>
+<div class="sign"><div class="sr"><button id="sPrev" class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label><span data-t="st1"></span> <select id="stage"></select> <span data-t="st2"></span></label><button id="sNext" class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="need" id="need"></div></div>
 <div class="plank"><div class="nd" id="needS"></div><div id="itHint"></div><div class="its" id="its"></div></div>
 <div class="pit">
 <div class="big" id="advice" aria-live="polite"></div>
@@ -160,7 +161,7 @@ kick:['冬日盛典・冬幕尋寶','Winter Treasure Hunt'],h1:['1–30 關寶�
 result:['挖的結果：','showed:'],miss:['✕ 沒東西','✕ Nothing'],hit:['✓ 挖到寶','✓ Treasure'],
 bomb:['炸彈\u200b（周圍）','Bomb (3×3)'],rrow:['火箭\u200b（整橫排）','Rocket (row)'],rcol:['火箭\u200b（整直排）','Rocket (column)'],
 crack:['冰裂了，還沒開','Ice cracked, not open'],erase:['清除這格','Clear this square'],blok:['記錄好了','Save these squares'],home:['回首頁','Home'],howH:['怎麼用','How to'],srcH:['版本哪裡來？','Where do the maps come from?'],cancel:['取消','Cancel'],
-undo:['↶ 上一步','↶ Undo'],reset:['整盤重來','Reset board'],next:['下一關','Next stage'],
+undo:['↶ 上一步','↶ Undo'],reset:['整盤重來','Reset board'],next:['下一關','Next stage'],prev:['上一關','Previous stage'],
 versH:['這關的固定版本','Fixed maps for this stage'],tmp:['　第 21–30 關是暫定版本。',' Maps for stages 21–30 are provisional.'],versS:['紅框是下一格。看哪一版跟你的盤面一樣，不像的可以排除。','The red box is the next square. Pick the map that looks like yours, or rule maps out.'],isIt:['就是這版','This is it'],notIt:['✕ 排除','✕ Rule out'],unpick:['取消選擇','Unselect'],goneA:['已不符：','Ruled out by your marks: '],goneM:['你排除的：','Ruled out by you: '],back:['恢復我排除的','Bring mine back'],then:['挖到什麼，就剩哪幾版：','What you find tells you the map:'],empty:['沒東西','Nothing'],same:['剩下的版本這格都一樣，先挖不會浪費。','Every remaining map is the same here, so this dig is never wasted.'],first:['想先分出版本？改挖 ','Rather find your map first? Dig '],
 copy:['複製給隊友','Copy for your teammate'],tz:['目前使用時區','Time zone'],
 itHint:['挖到哪一件？點那張紙','Found one? Tap its note'],itSure:['這關要找的寶物','Treasures on this stage'],
@@ -271,7 +272,7 @@ function gamble(ok){const G=$('gam');G.innerHTML='';if(!ok)return;const k=cands[
 const SPL=[2,6,8,13,17,18,20];
 const NEED={};function need(){if(!NEED[stage]){const m=marks;marks={};const x=EXTRA[stage]||[];NEED[stage]=worst(keys().filter(k=>!x.includes(k)))+(SPL.includes(stage)?1:0);marks=m}return NEED[stage]}
 function draw(){
- $('stage').value=stage;$('need').innerHTML=t('needA')+'<b>'+need()+'</b>'+t('needB');$('needS').textContent=t('needS');
+ $('stage').value=stage;$('sPrev').disabled=stage<=1;$('sNext').disabled=stage>=30;$('need').innerHTML=t('needA')+'<b>'+need()+'</b>'+t('needB');$('needS').textContent=t('needS');
  const xt=EXTRA[stage]||[],can=keys().filter(k=>fits(k,marks)),all=can.filter(k=>!ex.includes(k)),mainV=all.filter(k=>!xt.includes(k));if(pick&&!all.includes(pick))pick='';
  cands=pick?[pick]:mainV.length?mainV:all;
   const one=cands.length===1,n=flat('A').length;
@@ -320,7 +321,7 @@ function clock(){const r=END-Date.now();
  $('hand').style.transform='rotate('+s%60*-6+'deg)'}
 function words(){document.documentElement.lang=lang?'en':'zh-Hant';document.title=t('title');
  document.querySelectorAll('[data-t]').forEach(e=>{const x=t(e.dataset.t);if(e.tagName==='H1')e.innerHTML=x.split('|').map(q=>'<span>'+q+'</span>').join(' ');else e.textContent=x});
- $('home').setAttribute('aria-label',t('home'));$('lzh').setAttribute('aria-pressed',!lang);$('len').setAttribute('aria-pressed',!!lang);
+ $('sPrev').setAttribute('aria-label',t('prev'));$('sNext').setAttribute('aria-label',t('next'));$('home').setAttribute('aria-label',t('home'));$('lzh').setAttribute('aria-pressed',!lang);$('len').setAttribute('aria-pressed',!!lang);
  $('how').innerHTML=HOW[lang].map(x=>'<li>'+x+'</li>').join('');$('src').innerHTML=SRC[lang];$('copied').textContent='';$('copyBox').hidden=true;
  const z=load('tz','');$('tz').innerHTML='';$('tz').add(new Option(t('auto')+' ('+autoTz+')',''));TZ.forEach(a=>$('tz').add(new Option(a[lang+1],a[0])));$('tz').value=z;
  clock();draw()}
@@ -328,6 +329,7 @@ const setLang=l=>{lang=l;try{localStorage.setItem('lord1610:lang',JSON.stringify
 $('lzh').onclick=()=>setLang(0);$('len').onclick=()=>setLang(1);
 $('tz').onchange=()=>{save('tz',$('tz').value);clock()};
 $('stage').onchange=e=>{stage=+e.target.value;save('stage',stage);open_()};
+const go=d=>{if(M[stage+d]){stage+=d;save('stage',stage);open_()}};$('sPrev').onclick=()=>go(-1);$('sNext').onclick=()=>go(1);
 $('bMiss').onclick=()=>set('miss');$('bHit').onclick=()=>set('hit');$('bCrack').onclick=()=>set('crack');$('bErase').onclick=()=>set(null);
 $('bBomb').onclick=()=>blast('bomb');$('bRow').onclick=()=>blast('rr');$('bCol').onclick=()=>blast('rc');
 $('blOk').onclick=blastOk;$('blNo').onclick=()=>{bl=null;draw()};
